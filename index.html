@@ -34,6 +34,10 @@
   .top nav a:hover { opacity: 1; }
   .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: end; padding: 88px 0 140px; }
   h1 { font-weight: 900; font-size: clamp(44px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 0 0 22px; max-width: 11ch; }
+  /* The changing end of the headline. All phrases share one grid cell, so the page never jumps. */
+  .swap { display: grid; color: var(--gold); }
+  .swap span { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(.25em); }
+  .swap span.on { visibility: visible; opacity: 1; transform: none; }
   .lede { font-size: 20px; line-height: 1.5; color: rgba(255,255,255,.82); max-width: 34ch; margin: 0; }
   .ridges { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 46%; z-index: 1; }
   .sun { position: absolute; z-index: 0; right: 30%; bottom: 36%; width: 320px; height: 320px; border-radius: 50%;
@@ -56,8 +60,8 @@
   .fine { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
   .msg { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
   .msg.ok { color: #1F7A52; } .msg.err { color: #B4391F; }
-  .done { text-align: left; }
-  .done img { width: 64px; height: 64px; border-radius: 16px; display: block; margin-bottom: 8px; }
+  .done { text-align: center; padding: 28px 0; }
+  .card .done h2 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.025em; margin: 0; }
 
   /* Below the fold */
   section { padding: 96px 0; }
@@ -107,6 +111,9 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .card { animation: rise .7s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .swap span { transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+    /* The next phrase waits for the last one to leave, so they never overlap. */
+    .swap span.on { transition-duration: .4s; transition-delay: .25s; }
     @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   }
 </style>
@@ -126,7 +133,13 @@
     </div>
     <div class="hero-grid">
       <div>
-        <h1>Climb with people who know the trail.</h1>
+        <h1 aria-label="Climb with people who know the trail.">Climb with
+          <span class="swap" aria-hidden="true">
+            <span class="on">your barkada.</span>
+            <span>verified organizers.</span>
+            <span>people who know the trail.</span>
+          </span>
+        </h1>
         <p class="lede">Trekly helps you find hiking trips across the Philippines, book with verified organizers, and pay in one app. Launching soon on iPhone.</p>
       </div>
       <div class="card" id="join">
@@ -222,6 +235,14 @@
 
 <script src="config.js"></script>
 <script>
+// Rotate the end of the headline, unless the visitor asked for less motion.
+(function () {
+  var words = document.querySelectorAll('.swap span'), i = 0;
+  if (!words.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () {
+    words[i].classList.remove('on'); i = (i + 1) % words.length; words[i].classList.add('on');
+  }, 2600);
+})();
 (function () {
   var form = document.getElementById('signup'), msg = document.getElementById('msg');
   var role = 'hiker';
@@ -254,11 +275,7 @@
           var code = (res.j && res.j.message) || '';
           throw new Error(ERR[code] || 'We couldn’t add you. Check your connection and try again.');
         }
-        var first = (form.name.value.trim().split(' ')[0]) || '';
-        form.innerHTML = '<div class="done"><img src="icon.png" alt=""><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list' + (first ? ', ' + first.replace(/[<>&"]/g, '') : '')) +
-          '</h2><p class="note" style="margin:0">' + (role === 'organizer'
-            ? 'We’ll message you at launch with how to set up your organizer account and verify.'
-            : 'We’ll message you the day Trekly is ready to download.') + '</p></div>';
+        form.innerHTML = '<div class="done"><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list') + '</h2></div>';
       })
       .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Notify me at launch'; });
   });
