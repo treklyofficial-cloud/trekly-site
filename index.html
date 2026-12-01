@@ -57,7 +57,7 @@
   .msg { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
   .msg.ok { color: #1F7A52; } .msg.err { color: #B4391F; }
   .done { text-align: left; }
-  .done img { width: 84px; height: auto; display: block; margin-bottom: 8px; }
+  .done img { width: 64px; height: 64px; border-radius: 16px; display: block; margin-bottom: 8px; }
 
   /* Below the fold */
   section { padding: 96px 0; }
@@ -255,7 +255,7 @@
           throw new Error(ERR[code] || 'We couldn’t add you. Check your connection and try again.');
         }
         var first = (form.name.value.trim().split(' ')[0]) || '';
-        form.innerHTML = '<div class="done"><img src="mascot.png" alt=""><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list' + (first ? ', ' + first.replace(/[<>&"]/g, '') : '')) +
+        form.innerHTML = '<div class="done"><img src="icon.png" alt=""><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list' + (first ? ', ' + first.replace(/[<>&"]/g, '') : '')) +
           '</h2><p class="note" style="margin:0">' + (role === 'organizer'
             ? 'We’ll message you at launch with how to set up your organizer account and verify.'
             : 'We’ll message you the day Trekly is ready to download.') + '</p></div>';
