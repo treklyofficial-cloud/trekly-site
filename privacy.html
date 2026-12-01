@@ -3,168 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trekly — Legal</title>
+  <title>Privacy &amp; terms · Trekly</title>
+  <link rel="icon" href="icon.png">
+  <meta name="theme-color" content="#032D23">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --teal:    #1AABB0;
-      --green:   #2D9B6F;
-      --bg:      #040D18;
-      --surface: #0C2535;
-      --border:  rgba(255,255,255,0.08);
-      --text:    #E8F4F8;
-      --muted:   rgba(232,244,248,0.55);
-      --dim:     rgba(232,244,248,0.35);
-      --warn:    #E07A3D;
+      --forest: #032D23; --forest-2: #0B3B2E; --orange: #E8843D; --gold: #E8B84B;
+      --mist: #EEF3EC; --ink: #10211A; --ink-2: #44574D; --line: rgba(16,33,26,0.12);
     }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--mist); color: var(--ink); font-family: 'Satoshi', -apple-system, 'Segoe UI', sans-serif;
+      font-size: 17px; line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    a { color: var(--forest); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
+    /* Header: the same dusk green and ridgeline as the home page */
+    header { position: relative; color: #fff; overflow: hidden; padding: max(20px, env(safe-area-inset-top)) 24px 118px;
+      background: linear-gradient(180deg, #021E17 0%, var(--forest-2) 62%, #6A4A2E 100%); }
+    header .bar, header .heading { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+    header .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    header .bar img { height: 34px; width: auto; display: block; }
+    header .bar a.back { color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; opacity: .85; }
+    header .bar a.back:hover { opacity: 1; }
+    header .heading { margin-top: 56px; }
+    header h1 { font-weight: 900; font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -0.03em; }
+    header .heading p { color: rgba(255,255,255,.82); font-size: 18px; margin: 12px 0 0; }
+    .ridges { position: absolute; left: 0; bottom: -1px; width: 100%; height: 92px; }
 
-    /* ── Header ── */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, var(--teal), var(--green));
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    header h1 { font-size: 18px; font-weight: 800; color: var(--text); }
-    header span { font-size: 13px; color: var(--muted); margin-left: 4px; }
+    /* Tabs */
+    .tabs { position: sticky; top: 0; z-index: 10; background: var(--mist); padding: 12px 16px; }
+    .tabs div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 460px; margin: 0 auto; background: #fff;
+      border: 1px solid var(--line); padding: 5px; border-radius: 999px; }
+    .tab-btn { font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 8px; cursor: pointer;
+      background: transparent; color: var(--ink-2); }
+    .tab-btn.active { background: var(--forest); color: #fff; }
+    .tab-btn:hover:not(.active) { color: var(--ink); }
 
-    /* ── Tab bar ── */
-    .tabs {
-      display: flex;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 77px;
-      z-index: 99;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 14px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
-    .tab-btn:hover:not(.active) { color: var(--text); }
-
-    /* ── Content ── */
-    .content { display: none; max-width: 780px; margin: 0 auto; padding: 36px 24px 80px; }
+    /* Content */
+    .content { display: none; max-width: 780px; margin: 12px auto 64px; background: #fff; border-radius: 22px; padding: 44px 48px;
+      box-shadow: 0 24px 48px -32px rgba(2,30,23,.35); }
     .content.active { display: block; }
+    .doc-title { color: var(--ink); font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 6px; }
+    .effective-date { font-size: 14px; color: var(--ink-2); margin-bottom: 24px; }
+    hr { border: none; border-top: 1px solid var(--line); margin-bottom: 28px; }
 
-    .doc-title { font-size: 28px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
-    .effective-date { font-size: 13px; color: var(--dim); margin-bottom: 28px; }
-    hr { border: none; border-top: 1px solid var(--border); margin-bottom: 32px; }
+    .warn-banner { background: #FDF1E7; border: 1px solid rgba(232,132,61,.45); border-radius: 14px; padding: 16px 18px;
+      margin-bottom: 28px; display: flex; gap: 12px; align-items: flex-start; }
+    .warn-banner .icon { font-size: 20px; flex-shrink: 0; }
+    .warn-banner p { font-size: 15px; color: #8A4413; margin: 0; }
+    .warn-banner strong { color: #8A4413; font-weight: 900; }
 
-    /* ── Warning banner ── */
-    .warn-banner {
-      background: rgba(224,122,61,0.1);
-      border: 1px solid rgba(224,122,61,0.35);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 32px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-    .warn-banner .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-    .warn-banner p { font-size: 14px; color: var(--warn); line-height: 1.6; }
-    .warn-banner strong { font-weight: 800; }
+    section { margin-top: 36px; }
+    h2 { font-size: 21px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; color: var(--forest); margin-bottom: 12px; }
+    p { color: var(--ink-2); margin-bottom: 12px; }
+    ul { list-style: none; margin-bottom: 12px; }
+    ul li { position: relative; padding-left: 20px; margin-bottom: 10px; color: var(--ink-2); }
+    ul li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    strong { color: var(--ink); font-weight: 700; }
+    em { color: #A04E14; font-style: normal; font-weight: 700; }
+    .caps { background: #FDF1E7; border-left: 4px solid var(--orange); border-radius: 0 12px 12px 0; padding: 16px 18px;
+      margin: 12px 0; font-size: 13px; color: #7A3D12; line-height: 1.65; font-weight: 700; }
 
-    /* ── Sections ── */
-    section { margin-bottom: 36px; }
-    h2 {
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--teal);
-      margin-bottom: 12px;
-    }
-    p { color: var(--muted); margin-bottom: 12px; font-size: 15px; }
-    ul { list-style: none; padding: 0; margin-bottom: 12px; }
-    ul li {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 8px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    ul li::before { content: "•"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
-    strong { color: var(--text); font-weight: 700; }
-    em { color: var(--warn); font-style: normal; font-weight: 600; }
-
-    /* ── Caps block (all-caps disclaimer) ── */
-    .caps {
-      background: rgba(224,122,61,0.07);
-      border-left: 3px solid var(--warn);
-      border-radius: 0 8px 8px 0;
-      padding: 14px 16px;
-      margin: 12px 0;
-      font-size: 13px;
-      color: rgba(224,122,61,0.9);
-      line-height: 1.65;
-      font-weight: 600;
-    }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--dim);
-    }
-    footer a { color: var(--teal); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer { padding: 36px 24px max(36px, env(safe-area-inset-bottom)); text-align: center; font-size: 15px; color: var(--ink-2);
+      border-top: 1px solid var(--line); }
 
     @media (max-width: 600px) {
-      .content { padding: 24px 16px 60px; }
-      .doc-title { font-size: 22px; }
+      body { font-size: 16px; }
+      header { padding-bottom: 96px; }
+      header .heading { margin-top: 36px; }
+      .ridges { height: 68px; }
+      .content { margin: 8px 12px 48px; padding: 28px 20px; border-radius: 18px; }
+      .doc-title { font-size: 25px; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🏔</div>
-  <div>
-    <h1>Trekly <span>Legal</span></h1>
+  <div class="bar">
+    <a href="index.html" aria-label="Trekly home"><img src="logo-white.png" alt="Trekly"></a>
+    <a class="back" href="index.html">Back to home</a>
   </div>
+  <div class="heading">
+    <h1>Privacy &amp; terms</h1>
+    <p>How Trekly handles your information, and the rules for using it.</p>
+  </div>
+  <svg class="ridges" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 62 L150 22 L290 58 L470 8 L640 54 L820 18 L1010 60 L1200 24 L1330 48 L1440 30 L1440 120 L0 120Z" fill="#06291F" opacity=".8"/>
+    <path d="M0 96 L180 68 L330 88 L520 62 L700 86 L880 66 L1060 90 L1240 70 L1440 88 L1440 120 L0 120Z" fill="#EEF3EC"/>
+  </svg>
 </header>
 
-<div class="tabs">
+<div class="tabs"><div>
   <button class="tab-btn active" onclick="showTab('privacy')">Privacy Policy</button>
   <button class="tab-btn" onclick="showTab('terms')">Terms of Service</button>
-</div>
+</div></div>
 
 <!-- ═══════════════════════════════════════════════════════════════════
      PRIVACY POLICY
@@ -287,7 +223,7 @@
 
   <section>
     <h2>9. Children's Privacy</h2>
-    <p>Trekly is not directed to children under <strong>16 years of age</strong>. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe your child has provided us with personal information without your consent, please contact us immediately at <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a> and we will delete such information promptly. Users between 16 and 18 should obtain parental consent before registering.</p>
+    <p>Trekly is not directed to children under <strong>16 years of age</strong>. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe your child has provided us with personal information without your consent, please contact us immediately at <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> and we will delete such information promptly. Users between 16 and 18 should obtain parental consent before registering.</p>
   </section>
 
   <section>
@@ -302,7 +238,7 @@
       <li><strong>Right to data portability</strong> — you may request a machine-readable export of your personal data and hike records.</li>
       <li><strong>Right to lodge a complaint</strong> — you have the right to file a complaint with the National Privacy Commission of the Philippines (privacy.gov.ph) if you believe your rights have been violated.</li>
     </ul>
-    <p>To exercise any of these rights, contact our Data Protection Officer at <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a>. We will respond within 15 business days.</p>
+    <p>To exercise any of these rights, contact our Data Protection Officer at <a href="mailto:support@treklytrail.com">support@treklytrail.com</a>. We will respond within 15 business days.</p>
   </section>
 
   <section>
@@ -318,7 +254,7 @@
   <section>
     <h2>13. Contact & Data Protection Officer</h2>
     <p>For privacy-related questions, data access requests, or complaints, contact us at:</p>
-    <p><strong>Email:</strong> <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a><br>
+    <p><strong>Email:</strong> <a href="mailto:support@treklytrail.com">support@treklytrail.com</a><br>
     <strong>Subject line:</strong> Privacy Request – [your request type]<br>
     <strong>Response time:</strong> Within 15 business days</p>
   </section>
@@ -350,7 +286,7 @@
     <ul>
       <li>Provide accurate and truthful registration information and keep it current.</li>
       <li>Not share your password or account access with any other person.</li>
-      <li>Notify us immediately at <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a> if you become aware of any unauthorised access to your account.</li>
+      <li>Notify us immediately at <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> if you become aware of any unauthorised access to your account.</li>
       <li>Accept full responsibility for all activity conducted through your account, whether or not authorised by you.</li>
     </ul>
     <p>We are not liable for any loss or damage arising from your failure to maintain adequate account security.</p>
@@ -505,7 +441,7 @@
   <section>
     <h2>15. Governing Law and Disputes</h2>
     <p>These Terms are governed exclusively by the laws of the <strong>Republic of the Philippines</strong>, without regard to conflict of law principles.</p>
-    <p>Before initiating any formal legal action, you agree to first contact us at <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a> and attempt to resolve the dispute informally for at least 30 days. If informal resolution is not achieved, any dispute shall be submitted to the exclusive jurisdiction of the competent courts of the Philippines.</p>
+    <p>Before initiating any formal legal action, you agree to first contact us at <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> and attempt to resolve the dispute informally for at least 30 days. If informal resolution is not achieved, any dispute shall be submitted to the exclusive jurisdiction of the competent courts of the Philippines.</p>
     <p>You agree that any claim or cause of action arising from or related to your use of the App must be filed within <strong>one (1) year</strong> after the cause of action arose. Claims filed after this period are permanently barred.</p>
   </section>
 
@@ -522,7 +458,7 @@
   <section>
     <h2>18. Contact Us</h2>
     <p>For questions about these Terms of Service, contact us at:</p>
-    <p><strong>Email:</strong> <a href="mailto:support@treklytrail.com" style="color:var(--teal)">support@treklytrail.com</a><br>
+    <p><strong>Email:</strong> <a href="mailto:support@treklytrail.com">support@treklytrail.com</a><br>
     <strong>Response time:</strong> Within 5 business days</p>
   </section>
 </div>
