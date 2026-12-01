@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trekly · Hiking trips with organizers you can trust</title>
+<meta name="description" content="Find hiking trips across the Philippines, book with verified organizers and pay in one app. Join the launch list.">
+<meta property="og:title" content="Trekly · Hiking trips with organizers you can trust">
+<meta property="og:description" content="Find hiking trips across the Philippines, book with verified organizers and pay in one app.">
+<meta property="og:image" content="icon.png">
+<meta name="theme-color" content="#032D23">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #032D23; --forest-2: #0B3B2E; --orange: #E8843D; --gold: #E8B84B; --teal: #3AACB2;
+    --mist: #EEF3EC; --ink: #10211A; --ink-2: #44574D; --line: rgba(16,33,26,0.12);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: 'Satoshi', -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--mist);
+    font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero: dusk sky over three ridgelines; the sign-up card stands on the top ridge. */
+  .hero { position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(180deg, #021E17 0%, #0B3B2E 46%, #6A4A2E 78%, #E8843D 100%); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: max(20px, env(safe-area-inset-top)) 0 0; }
+  .top img { height: 34px; width: auto; display: block; }
+  .top nav a { font-weight: 700; font-size: 16px; text-decoration: none; opacity: .85; margin-left: 22px; }
+  .top nav a:hover { opacity: 1; }
+  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: end; padding: 88px 0 140px; }
+  h1 { font-weight: 900; font-size: clamp(44px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 0 0 22px; max-width: 11ch; }
+  .lede { font-size: 20px; line-height: 1.5; color: rgba(255,255,255,.82); max-width: 34ch; margin: 0; }
+  .ridges { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 46%; z-index: 1; }
+  .sun { position: absolute; z-index: 0; right: 30%; bottom: 36%; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,184,75,.85) 0%, rgba(232,132,61,.35) 45%, rgba(232,132,61,0) 70%); }
+
+  .card { background: #fff; color: var(--ink); border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px -20px rgba(2,30,23,.55); }
+  .card h2 { font-size: 22px; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .card p.note { margin: 0 0 18px; font-size: 15px; color: var(--ink-2); }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--mist); padding: 5px; border-radius: 14px; margin-bottom: 14px; }
+  .roles button { font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 10px; padding: 11px 8px; cursor: pointer; background: transparent; color: var(--ink-2); }
+  .roles button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(16,33,26,.15); }
+  label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+  input, select { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
+  input:focus, select:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(58,172,178,.2); }
+  .submit { width: 100%; margin-top: 18px; font: inherit; font-weight: 900; font-size: 17px; color: #fff; background: var(--orange);
+    border: 0; border-radius: 999px; padding: 16px; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+  .submit:hover { background: #D9752F; }
+  .submit:active { transform: scale(.98); }
+  .submit[disabled] { opacity: .6; cursor: default; }
+  .fine { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
+  .msg { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
+  .msg.ok { color: #1F7A52; } .msg.err { color: #B4391F; }
+  .done { text-align: left; }
+  .done img { width: 84px; height: auto; display: block; margin-bottom: 8px; }
+
+  /* Below the fold */
+  section { padding: 96px 0; }
+  .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+  h3.big { font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 16px; max-width: 14ch; }
+  .muted { color: var(--ink-2); max-width: 46ch; }
+  .points { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .points li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+  .points svg { width: 44px; height: 44px; }
+  .points b { display: block; font-size: 19px; font-weight: 900; margin-bottom: 2px; }
+  .points span { color: var(--ink-2); }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 40px 0 0; padding: 0; list-style: none; position: relative; }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, var(--ink-2) 0 6px, transparent 6px 12px); opacity: .35; }
+  .steps li { counter-increment: s; position: relative; padding-right: 20px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--forest); color: #fff; font-weight: 900; margin-bottom: 14px; position: relative; }
+  .steps li:last-child::before { background: var(--orange); }
+  .steps b { display: block; font-weight: 900; font-size: 18px; }
+  .steps span { color: var(--ink-2); font-size: 16px; }
+
+  .org { background: var(--forest); color: #fff; }
+  .org .muted, .org .points span { color: rgba(255,255,255,.72); }
+  .org .ghost { display: inline-block; margin-top: 26px; font-weight: 900; color: var(--forest); background: var(--gold); text-decoration: none; padding: 14px 22px; border-radius: 999px; }
+
+  .faq { max-width: 760px; }
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 900; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-weight: 500; font-size: 26px; line-height: 1; color: var(--ink-2); transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 10px 0 0; color: var(--ink-2); max-width: 62ch; }
+
+  footer { padding: 40px 0 max(40px, env(safe-area-inset-bottom)); font-size: 15px; color: var(--ink-2); border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    body { font-size: 17px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 120px; }
+    .split { grid-template-columns: 1fr; gap: 32px; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .steps::before { display: none; }
+    section { padding: 72px 0; }
+    .top nav a:not(.keep) { display: none; }
+    .sun { right: -40px; bottom: 34%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { animation: rise .7s cubic-bezier(.2,.8,.2,1) .15s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="ridges" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 230 L120 170 L230 210 L360 120 L470 190 L610 90 L720 160 L860 70 L990 150 L1110 100 L1250 170 L1440 110 L1440 400 L0 400Z" fill="#0B3B2E" opacity=".55"/>
+    <path d="M0 290 L150 220 L280 260 L420 200 L560 250 L700 180 L850 240 L1000 190 L1150 250 L1300 205 L1440 240 L1440 400 L0 400Z" fill="#06291F" opacity=".85"/>
+    <path d="M0 340 L180 290 L330 320 L520 270 L700 310 L880 280 L1060 320 L1240 285 L1440 315 L1440 400 L0 400Z" fill="#EEF3EC"/>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <a href="#top" aria-label="Trekly home"><img src="logo-white.png" alt="Trekly"></a>
+      <nav><a href="#hikers">For hikers</a><a href="#organizers" class="keep">For organizers</a></nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Climb with people who know the trail.</h1>
+        <p class="lede">Trekly helps you find hiking trips across the Philippines, book with verified organizers, and pay in one app. Launching soon on iPhone.</p>
+      </div>
+      <div class="card" id="join">
+        <form id="signup" novalidate>
+          <h2>Get it on launch day</h2>
+          <p class="note">We’ll send you one message when Trekly is ready to download.</p>
+          <div class="roles" role="group" aria-label="I want to">
+            <button type="button" data-role="hiker" aria-pressed="true">Join hikes</button>
+            <button type="button" data-role="organizer" aria-pressed="false">Organize hikes</button>
+          </div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Juan Dela Cruz">
+          <label for="contact">Email or mobile number</label>
+          <input id="contact" name="contact" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@email.com or 0917 123 4567" required>
+          <label for="region">Where do you usually hike? <span style="font-weight:500;color:var(--ink-2)">(optional)</span></label>
+          <select id="region" name="region">
+            <option value="">Choose a region</option>
+            <option>Negros</option><option>Cebu</option><option>Bohol</option><option>Iloilo / Panay</option><option>Benguet / Cordillera</option>
+            <option>Rizal / Metro Manila</option><option>Batangas / Laguna / Quezon</option><option>Central Luzon</option><option>Mindoro / Palawan</option>
+            <option>Leyte / Samar</option><option>Davao</option><option>Northern Mindanao</option><option>Somewhere else</option>
+          </select>
+          <button class="submit" type="submit">Notify me at launch</button>
+          <p class="fine">We only use this to tell you when Trekly launches. See our <a href="privacy.html">privacy policy</a>.</p>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="hikers">
+    <div class="wrap split">
+      <div>
+        <h3 class="big">Every trip, from people we’ve checked.</h3>
+        <p class="muted">No more paying a stranger from a Facebook post and hoping they show up. On Trekly you can see who is running the climb before you join.</p>
+      </div>
+      <ul class="points">
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><path d="M22 11l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" fill="none" stroke="#032D23" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 22l3 3 5-6" fill="none" stroke="#E8843D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Verified organizers</b><span>Every organizer’s ID is checked by Trekly before their first trip goes live, and their profile shows real completed trips.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><rect x="11" y="15" width="22" height="15" rx="3" fill="none" stroke="#032D23" stroke-width="2.2"/><path d="M11 20h22" stroke="#032D23" stroke-width="2.2"/><path d="M15 26h6" stroke="#E8843D" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div><b>Book and pay in one place</b><span>GCash, Maya or card, with your receipts in the app. If the organizer cancels, you get your money back.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><path d="M12 16h20v11H21l-5 4v-4h-4z" fill="none" stroke="#032D23" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="21.5" r="1.4" fill="#E8843D"/><circle cx="22" cy="21.5" r="1.4" fill="#E8843D"/><circle cx="26" cy="21.5" r="1.4" fill="#E8843D"/></svg>
+          <div><b>Your trip’s group chat</b><span>Meet the group, ask about pick-up points and gear, and get updates from the organizer before the climb.</span></div></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <ol class="steps" aria-label="How booking works">
+        <li><b>Find a trip</b><span>Browse by mountain, date and difficulty.</span></li>
+        <li><b>Ask to join</b><span>The organizer accepts you into the group.</span></li>
+        <li><b>Pay in the app</b><span>Downpayment or full, tracked in My Trips.</span></li>
+        <li><b>Climb</b><span>Meet at the pick-up point and go.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="org" id="organizers">
+    <div class="wrap split">
+      <div>
+        <h3 class="big">Run your climbs without the spreadsheet.</h3>
+        <p class="muted">Post your trips, take bookings and downpayments, and keep every joiner in one place. Organizers pay no commission.</p>
+        <a class="ghost" href="#join" data-pick="organizer">Join as an organizer</a>
+      </div>
+      <ul class="points">
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><path d="M14 30V14h16v16z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M18 19h8M18 23h8M18 27h5" stroke="#E8B84B" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div><b>Bookings and payments</b><span>Joiners pay in the app or in cash. You see who has paid, and your payouts are tracked.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><circle cx="18" cy="19" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="27" cy="20" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 31c1-5 4-7 7-7s6 2 7 7M24 30c.5-3 2-5 4-5 2.5 0 4 2 4.5 5" fill="none" stroke="#E8B84B" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div><b>Your joiner list, sorted</b><span>Requests, pick-up points, attendance on the day, and a group chat with everyone going.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><path d="M22 11l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 22l3 3 5-6" fill="none" stroke="#E8B84B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>A badge hikers trust</b><span>Verify once with your ID and a live selfie. Your profile shows the trips you’ve actually completed.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h3 class="big">Questions</h3>
+      <details><summary>When does Trekly launch?</summary><p>We’re rolling out on iPhone first. Join the list above and we’ll message you the day it’s ready to download.</p></details>
+      <details><summary>How much does it cost?</summary><p>Browsing trips is free. When you book, Trekly adds a 10% booking fee for hikers. Organizers don’t pay a commission on their trips.</p></details>
+      <details><summary>What if a trip is cancelled?</summary><p>If the organizer or Trekly cancels, you get a full refund, booking fee included. Each trip also shows its own refund policy before you book.</p></details>
+      <details><summary>Can I still pay the organizer in cash?</summary><p>Yes, if the organizer allows it. You still book through Trekly so your slot, the group chat and trip updates are in one place.</p></details>
+      <details><summary>Is it on Android?</summary><p>Not yet. Trekly is launching on iPhone first.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Trekly · Made in the Philippines</span>
+    <span><a href="privacy.html">Privacy &amp; terms</a></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('signup'), msg = document.getElementById('msg');
+  var role = 'hiker';
+  var roleBtns = form.querySelectorAll('.roles button');
+  function setRole(r) { role = r; roleBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === r)); }); }
+  roleBtns.forEach(function (b) { b.addEventListener('click', function () { setRole(b.dataset.role); }); });
+  document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { setRole(a.dataset.pick); setTimeout(function () { document.getElementById('name').focus(); }, 400); }); });
+  if (location.hash === '#organizers') setRole('organizer');
+  var src = (new URLSearchParams(location.search).get('src') || '').slice(0, 40);
+
+  var ERR = {
+    invalid_contact: 'Enter an email address or a PH mobile number like 0917 123 4567.',
+    busy: 'Lots of people are signing up right now. Try again in a few minutes.',
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var contact = form.contact.value.trim();
+    msg.className = 'msg'; msg.textContent = '';
+    if (!contact) { msg.className = 'msg err'; msg.textContent = 'Add your email or mobile number so we can tell you when it launches.'; form.contact.focus(); return; }
+    var cfg = window.TREKLY || {};
+    if (!cfg.url || !cfg.anonKey) { msg.className = 'msg err'; msg.textContent = 'Sign-ups aren’t open yet on this copy of the site.'; return; }
+    var btn = form.querySelector('.submit'); btn.disabled = true; btn.textContent = 'Adding you…';
+    fetch(cfg.url + '/rest/v1/rpc/join_launch_list', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey },
+      body: JSON.stringify({ p_name: form.name.value.trim(), p_contact: contact, p_role: role, p_region: form.region.value || null, p_source: src || null }),
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          var code = (res.j && res.j.message) || '';
+          throw new Error(ERR[code] || 'We couldn’t add you. Check your connection and try again.');
+        }
+        var first = (form.name.value.trim().split(' ')[0]) || '';
+        form.innerHTML = '<div class="done"><img src="mascot.png" alt=""><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list' + (first ? ', ' + first.replace(/[<>&"]/g, '') : '')) +
+          '</h2><p class="note" style="margin:0">' + (role === 'organizer'
+            ? 'We’ll message you at launch with how to set up your organizer account and verify.'
+            : 'We’ll message you the day Trekly is ready to download.') + '</p></div>';
+      })
+      .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Notify me at launch'; });
+  });
+})();
+</script>
+</body>
+</html>

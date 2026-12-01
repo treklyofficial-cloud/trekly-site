@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a crew hike · Trekly</title>
+<meta name="description" content="A friend invited you to a hike on Trekly.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  :root { --forest: #032D23; --forest-2: #0B3B2E; --orange: #E8843D; --gold: #E8B84B; --mist: #EEF3EC; --ink: #10211A; --ink-2: #44574D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: 'Satoshi', -apple-system, 'Segoe UI', sans-serif; background: var(--forest); color: #fff;
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px; -webkit-font-smoothing: antialiased; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  img.logo { width: 120px; margin-bottom: 28px; }
+  h1 { font-weight: 900; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; }
+  p { color: rgba(255,255,255,.8); font-size: 17px; line-height: 1.5; margin: 0 0 24px; }
+  .code { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+  .code small { display: block; color: rgba(255,255,255,.65); font-size: 14px; margin-bottom: 6px; }
+  .code strong { font-size: 32px; letter-spacing: 6px; font-weight: 900; }
+  a.btn { display: block; background: var(--orange); color: #fff; text-decoration: none; font-weight: 900; font-size: 18px; padding: 16px; border-radius: 16px; margin-bottom: 12px; }
+  a.alt { display: block; color: var(--gold); font-weight: 700; text-decoration: none; padding: 10px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo-white.png" alt="Trekly">
+  <h1>You're invited to a crew hike</h1>
+  <p>Open Trekly to see the plan, who's going, and the packing list.</p>
+  <div class="code" id="codebox" hidden><small>Your crew code</small><strong id="code"></strong></div>
+  <a class="btn" id="open" href="trekly://crew">Open in Trekly</a>
+  <a class="alt" href="index.html">Don't have Trekly yet? Get notified at launch</a>
+</main>
+<script>
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (c) {
+    document.getElementById('code').textContent = c;
+    document.getElementById('codebox').hidden = false;
+    document.getElementById('open').href = 'trekly://crew/' + c;
+  }
+</script>
+</body>
+</html>
