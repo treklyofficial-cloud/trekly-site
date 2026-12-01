@@ -151,7 +151,7 @@
             <button type="button" data-role="organizer" aria-pressed="false">Organize hikes</button>
           </div>
           <label for="name">Your name</label>
-          <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Juan Dela Cruz">
+          <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Juan Dela Cruz" required>
           <label for="contact">Email or mobile number</label>
           <input id="contact" name="contact" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@email.com or 0917 123 4567" required>
           <label for="region">Where do you usually hike? <span style="font-weight:500;color:var(--ink-2)">(optional)</span></label>
@@ -259,8 +259,10 @@
   };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var nameInput = document.getElementById('name'), name = nameInput.value.trim();
     var contact = form.contact.value.trim();
     msg.className = 'msg'; msg.textContent = '';
+    if (!name) { msg.className = 'msg err'; msg.textContent = 'Add your name to join the list.'; nameInput.focus(); return; }
     if (!contact) { msg.className = 'msg err'; msg.textContent = 'Add your email or mobile number so we can tell you when it launches.'; form.contact.focus(); return; }
     var cfg = window.TREKLY || {};
     if (!cfg.url || !cfg.anonKey) { msg.className = 'msg err'; msg.textContent = 'Sign-ups aren’t open yet on this copy of the site.'; return; }
@@ -268,7 +270,7 @@
     fetch(cfg.url + '/rest/v1/rpc/join_launch_list', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey },
-      body: JSON.stringify({ p_name: form.name.value.trim(), p_contact: contact, p_role: role, p_region: form.region.value || null, p_source: src || null }),
+      body: JSON.stringify({ p_name: name, p_contact: contact, p_role: role, p_region: form.region.value || null, p_source: src || null }),
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) {
