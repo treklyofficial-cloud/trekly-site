@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trekly</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#032D23">
+<link rel="icon" href="/icon.png">
+<!-- PRINTED QR LINK: https://treklytrail.com/bgs/ (camp BGS). Never move or delete this page.
+     To change where the QR leads, change TARGET below. "src=bgs" is how sign-ups from this QR are tagged. -->
+<meta http-equiv="refresh" content="1; url=/?src=bgs">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #032D23; color: #fff;
+    font-family: -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; }
+  img { width: 120px; height: auto; display: block; margin: 0 auto 20px; }
+  a { color: #E8B84B; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo-white.png" alt="Trekly">
+  <p>Taking you to Trekly… <a href="/?src=bgs">Tap here if nothing happens</a></p>
+</main>
+<script>
+  var TARGET = '/?src=bgs';
+  location.replace(TARGET + location.hash);
+</script>
+</body>
+</html>
