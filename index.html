@@ -80,6 +80,7 @@
   .submit:hover { background: #F0954F; }
   .submit:active { transform: scale(.98); }
   .submit[disabled] { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fine { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
   .msg { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
   .msg.ok { color: #1F7A52; } .msg.err { color: #B4391F; }
@@ -185,6 +186,8 @@
             <option>Rizal / Metro Manila</option><option>Batangas / Laguna / Quezon</option><option>Central Luzon</option><option>Mindoro / Palawan</option>
             <option>Leyte / Samar</option><option>Davao</option><option>Northern Mindanao</option><option>Somewhere else</option>
           </select>
+          <!-- Spam trap: people never see or fill this; form-filling bots do, and are quietly ignored. -->
+          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <button class="submit" type="submit">Notify me at launch</button>
           <p class="fine">We only use this to tell you when Trekly launches. See our <a href="privacy.html">privacy policy</a>.</p>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -288,6 +291,8 @@
     msg.className = 'msg'; msg.textContent = '';
     if (!name) { msg.className = 'msg err'; msg.textContent = 'Add your name to join the list.'; nameInput.focus(); return; }
     if (!contact) { msg.className = 'msg err'; msg.textContent = 'Add your email or mobile number so we can tell you when it launches.'; form.contact.focus(); return; }
+    // A filled spam trap means a bot: show the usual success and send nothing.
+    if (form.website.value) { form.innerHTML = '<div class="done" role="status"><h2>You’re on the list</h2></div>'; return; }
     var cfg = window.TREKLY || {};
     if (!cfg.url || !cfg.anonKey) { msg.className = 'msg err'; msg.textContent = 'Sign-ups aren’t open yet on this copy of the site.'; return; }
     var btn = form.querySelector('.submit'); btn.disabled = true; btn.textContent = 'Adding you…';
