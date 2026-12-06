@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Trekly</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trekly">
+<meta property="og:url" content="https://treklytrail.com/open.html">
+<meta property="og:title" content="Open in Trekly">
+<meta property="og:description" content="Trekly is the hiking app for the Philippines. Open this link on the phone that has Trekly installed.">
+<meta property="og:image" content="https://treklytrail.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trekly, the hiking app for the Philippines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://treklytrail.com/share.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #032D23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 40px 20px; text-align: center; -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 0 auto; }
+  img { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 20px; }
+  h1 { font-size: 26px; line-height: 32px; margin: 0 0 12px; }
+  p { font-size: 16px; line-height: 25px; color: #2f3a36; margin: 0 0 24px; }
+  a.btn { display: block; background: #1E6B3A; color: #fff; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 10px; margin-bottom: 14px; }
+  a.alt { color: #1E6B3A; }
+  :focus-visible { outline: 3px solid #E8B84B; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Open this in Trekly</h1>
+  <p>Tap the button on the phone that has Trekly installed.</p>
+  <a class="btn" id="open" href="trekly://explore">Open Trekly</a>
+  <a class="alt" href="index.html">About Trekly</a>
+</main>
+<script>
+  // Only places the emails link to; anything else opens Explore.
+  var to = new URLSearchParams(location.search).get('to') || '';
+  if (/^(explore|organize|(trip|mountain|user)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(to)) {
+    var link = document.getElementById('open');
+    link.href = 'trekly://' + to;
+    location.href = link.href;
+  }
+</script>
+</body>
+</html>

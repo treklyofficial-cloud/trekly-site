@@ -3,14 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trekly · Hiking trips with organizers you can trust</title>
-<meta name="description" content="Find hiking trips across the Philippines, book with verified organizers and pay in one app. Join the launch list.">
-<meta property="og:title" content="Trekly · Hiking trips with organizers you can trust">
-<meta property="og:description" content="Find hiking trips across the Philippines, book with verified organizers and pay in one app.">
-<meta property="og:image" content="icon.png">
+<title>Trekly · Hiking app Philippines: trips by verified organizers</title>
+<meta name="description" content="Trekly is the hiking app for the Philippines. Find hiking trips and book with verified organizers. Launching soon on iPhone. Join the launch list.">
+<link rel="canonical" href="https://treklytrail.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trekly">
+<meta property="og:locale" content="en_PH">
+<meta property="og:url" content="https://treklytrail.com/">
+<meta property="og:title" content="Trekly · Hiking app for the Philippines">
+<meta property="og:description" content="Find hiking trips across the Philippines and book with verified organizers. Launching soon on iPhone.">
+<meta property="og:image" content="https://treklytrail.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trekly, the hiking app for the Philippines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trekly · Hiking app for the Philippines">
+<meta name="twitter:description" content="Find hiking trips across the Philippines and book with verified organizers. Launching soon on iPhone.">
+<meta name="twitter:image" content="https://treklytrail.com/share.png">
 <meta name="theme-color" content="#032D23">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://treklytrail.com/#org","name":"Trekly","url":"https://treklytrail.com/","logo":"https://treklytrail.com/icon.png","email":"support@treklytrail.com","areaServed":"PH"},
+ {"@type":"WebSite","@id":"https://treklytrail.com/#site","url":"https://treklytrail.com/","name":"Trekly","alternateName":["Trekly Philippines","Trekly hiking app"],"publisher":{"@id":"https://treklytrail.com/#org"},"inLanguage":"en-PH"}
+]}
+</script>
 <link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -33,6 +54,8 @@
   .top nav a { font-weight: 700; font-size: 16px; text-decoration: none; opacity: .85; margin-left: 22px; }
   .top nav a:hover { opacity: 1; }
   .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; padding: 56px 0 140px; }
+  /* Small line above the headline: says what Trekly is, for people and for search. */
+  h1 .kicker { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.78); margin: 0 0 16px; max-width: none; white-space: nowrap; }
   h1 { font-weight: 900; font-size: clamp(44px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.035em; margin: 0 0 22px; max-width: 11ch; }
   /* The changing end of the headline. All phrases share one grid cell, so the page never jumps. */
   .swap { display: grid; color: var(--gold); }
@@ -52,21 +75,22 @@
   label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
   input, select { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
   input:focus, select:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(58,172,178,.2); }
-  .submit { width: 100%; margin-top: 18px; font: inherit; font-weight: 900; font-size: 17px; color: #fff; background: var(--orange);
+  .submit { width: 100%; margin-top: 18px; font: inherit; font-weight: 900; font-size: 17px; color: var(--forest); background: var(--orange);
     border: 0; border-radius: 999px; padding: 16px; cursor: pointer; transition: transform .15s ease, background .15s ease; }
-  .submit:hover { background: #D9752F; }
+  .submit:hover { background: #F0954F; }
   .submit:active { transform: scale(.98); }
   .submit[disabled] { opacity: .6; cursor: default; }
   .fine { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
   .msg { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
   .msg.ok { color: #1F7A52; } .msg.err { color: #B4391F; }
   .done { text-align: center; padding: 28px 0; }
+  .done h2:focus { outline: none; }
   .card .done h2 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.025em; margin: 0; }
 
   /* Below the fold */
   section { padding: 96px 0; }
   .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
-  h3.big { font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 16px; max-width: 14ch; }
+  .big { font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 16px; max-width: 14ch; }
   .muted { color: var(--ink-2); max-width: 46ch; }
   .points { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
   .points li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
@@ -128,19 +152,19 @@
   </svg>
   <div class="wrap">
     <div class="top">
-      <a href="#top" aria-label="Trekly home"><img src="logo-white.png" alt="Trekly"></a>
+      <a href="#top" aria-label="Trekly home"><img src="logo-white.png" alt="Trekly" width="99" height="34"></a>
       <nav><a href="#hikers">For hikers</a><a href="#organizers" class="keep">For organizers</a></nav>
     </div>
     <div class="hero-grid">
       <div>
-        <h1 aria-label="Climb with people who know the trail.">Climb with
+        <h1 aria-label="Hiking trips in the Philippines. Climb with people who know the trail."><span class="kicker" aria-hidden="true">Hiking trips in the Philippines</span>Climb with
           <span class="swap" aria-hidden="true">
             <span class="on">your barkada.</span>
             <span>verified organizers.</span>
             <span>people who know the trail.</span>
           </span>
         </h1>
-        <p class="lede">Trekly helps you find hiking trips across the Philippines, book with verified organizers, and pay in one app. Launching soon on iPhone.</p>
+        <p class="lede">Trekly helps you find hiking trips across the Philippines, and reserve your slot with verified organizers. Launching soon on iPhone.</p>
       </div>
       <div class="card" id="join">
         <form id="signup" novalidate>
@@ -174,14 +198,14 @@
   <section id="hikers">
     <div class="wrap split">
       <div>
-        <h3 class="big">Every trip, from people we’ve checked.</h3>
+        <h2 class="big">Every trip, from people we’ve checked.</h2>
         <p class="muted">No more paying a stranger from a Facebook post and hoping they show up. On Trekly you can see who is running the climb before you join.</p>
       </div>
       <ul class="points">
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><path d="M22 11l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" fill="none" stroke="#032D23" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 22l3 3 5-6" fill="none" stroke="#E8843D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div><b>Verified organizers</b><span>Every organizer’s ID is checked by Trekly before their first trip goes live, and their profile shows real completed trips.</span></div></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><rect x="11" y="15" width="22" height="15" rx="3" fill="none" stroke="#032D23" stroke-width="2.2"/><path d="M11 20h22" stroke="#032D23" stroke-width="2.2"/><path d="M15 26h6" stroke="#E8843D" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <div><b>Book and pay in one place</b><span>GCash, Maya or card, with your receipts in the app. If the organizer cancels, you get your money back.</span></div></li>
+          <div><b>Reserve your slot in the app</b><span>See the price, pick-up points and cancellation terms before you join. You pay the organizer directly, and Trekly adds no fee.</span></div></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3EFEA"/><path d="M12 16h20v11H21l-5 4v-4h-4z" fill="none" stroke="#032D23" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="21.5" r="1.4" fill="#E8843D"/><circle cx="22" cy="21.5" r="1.4" fill="#E8843D"/><circle cx="26" cy="21.5" r="1.4" fill="#E8843D"/></svg>
           <div><b>Your trip’s group chat</b><span>Meet the group, ask about pick-up points and gear, and get updates from the organizer before the climb.</span></div></li>
       </ul>
@@ -190,7 +214,7 @@
       <ol class="steps" aria-label="How booking works">
         <li><b>Find a trip</b><span>Browse by mountain, date and difficulty.</span></li>
         <li><b>Ask to join</b><span>The organizer accepts you into the group.</span></li>
-        <li><b>Pay in the app</b><span>Downpayment or full, tracked in My Trips.</span></li>
+        <li><b>Pay your organizer</b><span>Arrange payment with them in the trip chat.</span></li>
         <li><b>Climb</b><span>Meet at the pick-up point and go.</span></li>
       </ol>
     </div>
@@ -199,13 +223,13 @@
   <section class="org" id="organizers">
     <div class="wrap split">
       <div>
-        <h3 class="big">Run your climbs without the spreadsheet.</h3>
-        <p class="muted">Post your trips, take bookings and downpayments, and keep every joiner in one place. Organizers pay no commission.</p>
+        <h2 class="big">Run your climbs without the spreadsheet.</h2>
+        <p class="muted">Post your trips, take reservations, and keep every joiner in one place. Organizers pay no commission.</p>
         <a class="ghost" href="#join" data-pick="organizer">Join as an organizer</a>
       </div>
       <ul class="points">
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><path d="M14 30V14h16v16z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M18 19h8M18 23h8M18 27h5" stroke="#E8B84B" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <div><b>Bookings and payments</b><span>Joiners pay in the app or in cash. You see who has paid, and your payouts are tracked.</span></div></li>
+          <div><b>Reservations in one list</b><span>Joiners reserve in the app and pay you directly, the way you already collect. Trekly takes no cut.</span></div></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><circle cx="18" cy="19" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="27" cy="20" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 31c1-5 4-7 7-7s6 2 7 7M24 30c.5-3 2-5 4-5 2.5 0 4 2 4.5 5" fill="none" stroke="#E8B84B" stroke-width="2.2" stroke-linecap="round"/></svg>
           <div><b>Your joiner list, sorted</b><span>Requests, pick-up points, attendance on the day, and a group chat with everyone going.</span></div></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#0F4A3A"/><path d="M22 11l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 22l3 3 5-6" fill="none" stroke="#E8B84B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -216,11 +240,11 @@
 
   <section>
     <div class="wrap faq">
-      <h3 class="big">Questions</h3>
+      <h2 class="big">Questions</h2>
       <details><summary>When does Trekly launch?</summary><p>We’re rolling out on iPhone first. Join the list above and we’ll message you the day it’s ready to download.</p></details>
-      <details><summary>How much does it cost?</summary><p>Browsing trips is free. When you book, Trekly adds a 10% booking fee for hikers. Organizers don’t pay a commission on their trips.</p></details>
-      <details><summary>What if a trip is cancelled?</summary><p>If the organizer or Trekly cancels, you get a full refund, booking fee included. Each trip also shows its own refund policy before you book.</p></details>
-      <details><summary>Can I still pay the organizer in cash?</summary><p>Yes, if the organizer allows it. You still book through Trekly so your slot, the group chat and trip updates are in one place.</p></details>
+      <details><summary>How much does it cost?</summary><p>Trekly is free at launch. You pay the trip price straight to the organizer and Trekly adds no fee. Organizers don’t pay a commission on their trips.</p></details>
+      <details><summary>What if a trip is cancelled?</summary><p>Each trip shows the organizer’s cancellation terms before you reserve. Because you pay the organizer directly, refunds are arranged with them, so check the terms and ask in the trip chat before you pay.</p></details>
+      <details><summary>How do I pay for a trip?</summary><p>Directly to the organizer, by whatever they accept, such as GCash, bank transfer or cash. You reserve through Trekly so your slot, the group chat and trip updates are in one place. Trekly doesn’t handle or hold the payment.</p></details>
       <details><summary>Is it on Android?</summary><p>Not yet. Trekly is launching on iPhone first.</p></details>
     </div>
   </section>
@@ -229,7 +253,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Trekly · Made in the Philippines</span>
-    <span><a href="privacy.html">Privacy &amp; terms</a></span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy &amp; terms</a></span>
   </div>
 </footer>
 
@@ -267,19 +291,24 @@
     var cfg = window.TREKLY || {};
     if (!cfg.url || !cfg.anonKey) { msg.className = 'msg err'; msg.textContent = 'Sign-ups aren’t open yet on this copy of the site.'; return; }
     var btn = form.querySelector('.submit'); btn.disabled = true; btn.textContent = 'Adding you…';
+    var FAIL = 'We couldn’t add you. Check your connection and try again.';
+    // Give up after 12 seconds so a stalled connection never leaves the button stuck.
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
     fetch(cfg.url + '/rest/v1/rpc/join_launch_list', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey },
       body: JSON.stringify({ p_name: name, p_contact: contact, p_role: role, p_region: form.region.value || null, p_source: src || null }),
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      signal: ctl ? ctl.signal : undefined,
+    }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok) {
-          var code = (res.j && res.j.message) || '';
-          throw new Error(ERR[code] || 'We couldn’t add you. Check your connection and try again.');
-        }
-        form.innerHTML = '<div class="done"><h2>' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list') + '</h2></div>';
+        clearTimeout(timer);
+        if (!res.ok) { var code = (res.j && res.j.message) || ''; var e = new Error(ERR[code] || FAIL); e.shown = true; throw e; }
+        form.innerHTML = '<div class="done" role="status"><h2 tabindex="-1">' + (res.j === 'already' ? 'You’re already on the list' : 'You’re on the list') + '</h2></div>';
+        form.querySelector('h2').focus();
       })
-      .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Notify me at launch'; });
+      // Only our own messages are shown; a browser's raw network error never is.
+      .catch(function (err) { clearTimeout(timer); msg.className = 'msg err'; msg.textContent = err && err.shown ? err.message : FAIL; btn.disabled = false; btn.textContent = 'Notify me at launch'; });
   });
 })();
 </script>
