@@ -1,0 +1,1 @@
+const a=t=>{const[n,o]=t.split(":").map(Number);return n*60+o},u=(t,n)=>{const o=(a(t)+n+1440)%1440;return`${String(Math.floor(o/60)).padStart(2,"0")}:${String(o%60).padStart(2,"0")}:00`},c=(t,n)=>(a(n)-a(t)+1440)%1440<=720;function i(t,n){const o={};let r=t;return n.forEach((s,e)=>{e===0||!s||(c(r,s)?r=s:o[e]=r)}),o}export{u as a,c as f,i as p};
