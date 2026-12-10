@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(localStorage.getItem('trekly-organizer-web-auth'))["/organizer/assets/App-kyvA7xa2.js","/organizer/assets/index-AAFKvap2.js","/organizer/assets/react-CCFjjJPC.js","/organizer/assets/supabase-BNl0ngID.js","/organizer/assets/supabase-hTqyd7Yf.js","/organizer/assets/Overview-uV0bdLjL.js","/organizer/assets/applicationLeft-CFdndPwJ.js","/organizer/assets/tripStatus-t_szb_Om.js","/organizer/assets/kit-D3StvFSn.js","/organizer/assets/api-C2Sg014g.js"].forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.appendChild(l)})}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1E6B3A" />
     <meta name="robots" content="noindex" />
@@ -10,10 +11,29 @@
     <meta name="description" content="Post and run your Trekly trips from a browser: join requests, joiners and your organizer application." />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
-    <script type="module" crossorigin src="/organizer/assets/index-DBN8gf-y.js"></script>
-    <link rel="stylesheet" crossorigin href="/organizer/assets/index-B1cpKwr0.css">
+    <script type="module" crossorigin src="/organizer/assets/index-AAFKvap2.js"></script>
+    <link rel="modulepreload" crossorigin href="/organizer/assets/react-CCFjjJPC.js">
+    <link rel="stylesheet" crossorigin href="/organizer/assets/index-B0TBXk7G.css">
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown the moment the page arrives, before the app's code has loaded; React replaces it. -->
+    <style>
+      .boot { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; max-width: 720px; margin: 0 auto;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F3F4F1; color: #1A1D1B; }
+      [data-theme='dark'] .boot { background: #0F1311; color: #E3E7E4; }
+      .boot-head { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; }
+      .boot-head img { border-radius: 12px; }
+      .boot-line { height: 18px; border-radius: 9px; background: rgba(127, 140, 132, 0.18); }
+      .boot-card { height: 132px; border-radius: 16px; background: rgba(127, 140, 132, 0.12); }
+      @media (prefers-reduced-motion: no-preference) { .boot-line, .boot-card { animation: boot 1.2s ease-in-out infinite alternate; } }
+      @keyframes boot { to { opacity: 0.55; } }
+    </style>
+    <div id="root"><div class="boot" aria-busy="true" aria-label="Loading">
+      <div class="boot-head"><img src="./icon-192.png" alt="" width="40" height="40" /><span>Trekly for Organizers</span></div>
+      <div class="boot-line" style="width: 70%; margin-top: 18px"></div>
+      <div class="boot-line" style="width: 45%"></div>
+      <div class="boot-card"></div>
+      <div class="boot-card"></div>
+    </div></div>
   </body>
 </html>
