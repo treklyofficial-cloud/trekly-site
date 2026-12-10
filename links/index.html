@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trekly · Hiking app for the Philippines</title>
-<meta name="description" content="Trekly links: join the launch list, sign up as an organizer, and get help.">
+<meta name="description" content="Trekly links: download the app, organize hikes, and get help.">
 <link rel="canonical" href="https://treklytrail.com/links/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trekly">
 <meta property="og:url" content="https://treklytrail.com/links/">
 <meta property="og:title" content="Trekly · Hiking app for the Philippines">
-<meta property="og:description" content="Hiking trips across the Philippines, with verified organizers. Join the launch list.">
+<meta property="og:description" content="Hiking trips across the Philippines, with verified organizers. Now on iPhone.">
 <meta property="og:image" content="https://treklytrail.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,21 +46,22 @@
 <main>
   <a href="/" aria-label="Trekly home"><img class="logo" src="/logo-white.png" alt="Trekly" width="120" height="41"></a>
   <h1>Hiking trips across the Philippines</h1>
-  <p>With verified organizers. Launching soon on iPhone.</p>
-  <!-- AT LAUNCH: put "Download on the App Store" first, and keep the list for Android ("Android: get notified"). -->
-  <a class="btn main" data-to="/#join" href="/#join">Join the launch list</a>
+  <p>With verified organizers. Now on iPhone.</p>
+  <a class="btn main" data-to="/app/" href="/app/">Download on the App Store</a>
+  <a class="btn" data-to="/#android" href="/#android">On Android? Get told when it’s ready</a>
   <a class="btn" data-to="/#organizers" data-suffix="_org" href="/#organizers">I organize hikes</a>
+  <a class="btn" href="/organizer/">Organizer login (web)</a>
   <a class="btn" data-to="/#hikers" href="/#hikers">How Trekly works</a>
   <a class="btn" href="/support">Questions or help</a>
   <!-- SOCIAL: add the profile links here once the accounts exist. -->
   <p class="small">© 2026 Trekly · Made in the Philippines · <a href="/privacy">Privacy &amp; terms</a></p>
 </main>
 <script>
-  // Pass ?src= through to the sign-up page, so each bio link's sign-ups are tagged (ig_bio, tt_bio, ...).
+  // Pass ?src= through, so downloads and sign-ups from each bio link are tagged (ig_bio, tt_bio, ...).
   var src = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 30);
   if (src) document.querySelectorAll('a[data-to]').forEach(function (a) {
     var parts = a.getAttribute('data-to').split('#');
-    a.href = parts[0] + '?src=' + src + (a.getAttribute('data-suffix') || '') + '#' + parts[1];
+    a.href = parts[0] + '?src=' + src + (a.getAttribute('data-suffix') || '') + (parts[1] ? '#' + parts[1] : '');
   });
 </script>
 </body>

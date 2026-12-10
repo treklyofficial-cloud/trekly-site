@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join a crew hike · Trekly</title>
 <meta name="description" content="A friend invited you to a hike on Trekly, the hiking app for the Philippines.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://treklytrail.com/join.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trekly">
@@ -46,7 +47,7 @@
   <p>Open Trekly to see the plan, who's going, and the packing list.</p>
   <div class="code" id="codebox" hidden><small>Your crew code</small><strong id="code"></strong></div>
   <a class="btn" id="open" href="trekly://crew">Open in Trekly</a>
-  <a class="alt" href="index.html">Don't have Trekly yet? Get notified at launch</a>
+  <a class="alt" href="/app/?src=crew_invite">Don't have Trekly yet? Download it free</a>
 </main>
 <script>
   var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);

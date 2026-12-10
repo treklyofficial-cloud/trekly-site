@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Trekly</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#032D23">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- https://treklytrail.com/app/ is the one download link. Every "Download" button, QR code and post points here,
+     so the App Store address only ever lives in this file.
+     ?src=bgs (or fb, ig_bio, ...) is passed to Apple as a campaign, so App Store Connect → App Analytics →
+     Acquisition → Campaigns shows downloads per source. -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #032D23; color: #fff;
+    font-family: -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; }
+  img { width: 120px; height: auto; display: block; margin: 0 auto 20px; }
+  p { font-size: 17px; line-height: 1.5; max-width: 30ch; margin: 0 auto 14px; color: rgba(255,255,255,.85); }
+  a { color: #E8B84B; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo-white.png" alt="Trekly">
+  <p id="text">Opening the App Store… <a id="go" href="/">Tap here if nothing happens</a></p>
+</main>
+<script>
+  // FILL IN ON LAUNCH DAY, from App Store Connect:
+  //   APP_ID: the number in the app's App Store address (apps.apple.com/ph/app/.../id1234567890 → '1234567890').
+  //   PROVIDER: your provider token, shown in App Analytics → "Campaign link" generator as pt=... (optional,
+  //             but without it Apple does not count downloads per campaign).
+  var APP_ID = '6841294982'; // from eas.json submit.production.ios.ascAppId
+  var PROVIDER = '';
+  // Where Android visitors go: the "tell me when it's on Android" sign-up on the home page.
+  var ANDROID = '/#android';
+
+  var src = (new URLSearchParams(location.search).get('src') || 'web').replace(/[^a-z0-9_]/gi, '').slice(0, 40);
+  var go = document.getElementById('go');
+  if (/Android/i.test(navigator.userAgent)) {
+    go.href = ANDROID.replace('#', '?src=' + encodeURIComponent(src) + '#');
+    document.getElementById('text').innerHTML = 'Trekly is on iPhone for now. <a href="' + go.href + '">Get told when it’s on Android</a>';
+    location.replace(go.href);
+  } else if (!APP_ID) {
+    document.getElementById('text').innerHTML = 'Trekly will be on the App Store very soon. <a href="/">Back to Trekly</a>';
+  } else {
+    var url = 'https://apps.apple.com/ph/app/id' + APP_ID + '?ct=' + encodeURIComponent(src) + (PROVIDER ? '&pt=' + encodeURIComponent(PROVIDER) : '') + '&mt=8';
+    go.href = url;
+    location.replace(url);
+  }
+</script>
+</body>
+</html>
