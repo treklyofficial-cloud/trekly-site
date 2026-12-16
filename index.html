@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trekly · Hiking Philippines: mountains, trips and groups</title>
+<title>Hiking in the Philippines: mountains, trips and groups | Trekly</title>
 <meta name="description" content="Find hiking trails, upcoming climbs and hiking organizers in the Philippines. Explore 100+ mountains and record your hikes with Trekly. Free on iPhone.">
 <link rel="canonical" href="https://treklytrail.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trekly">
 <meta property="og:locale" content="en_PH">
 <meta property="og:url" content="https://treklytrail.com/">
-<meta property="og:title" content="Trekly · Find your trail. Find your people.">
+<meta property="og:title" content="Trekly, the hiking app for the Philippines">
 <meta property="og:description" content="Discover Philippine mountains, find upcoming climbs from verified organizers, and record your hikes. Free on iPhone.">
 <meta property="og:image" content="https://treklytrail.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Trekly, the hiking app for the Philippines">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trekly · Find your trail. Find your people.">
+<meta name="twitter:title" content="Trekly, the hiking app for the Philippines">
 <meta name="twitter:description" content="Discover Philippine mountains, find upcoming climbs from verified organizers, and record your hikes. Free on iPhone.">
 <meta name="twitter:image" content="https://treklytrail.com/share.png">
 <meta name="theme-color" content="#121512">
@@ -34,24 +34,23 @@
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=gambetta@400,500,400i&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=gambetta@400,500,400i&display=swap"></noscript>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"></noscript>
 <style>
   :root {
     --black: #121512;      /* volcanic black */
     --black-2: #1B201C;
     --forest: #0E3A2B;     /* forest green */
     --forest-2: #164A37;
-    --paper: #F3EFE7;      /* warm off-white */
-    --paper-2: #E8E1D4;
+    --paper: #FFFFFF;
+    --paper-2: #F1F3F1;
     --sand: #CDBE9F;
     --clay: #B5592A;       /* earth accent */
     --sun: #E8843D;        /* Trekly orange */
     --ink: #161A17;
     --ink-2: #545B53;
     --line: rgba(22,26,23,.14);
-    --line-light: rgba(243,239,231,.16);
-    --serif: 'Gambetta', Georgia, 'Times New Roman', serif;
+    --line-light: rgba(255,255,255,.16);
     --sans: 'Satoshi', -apple-system, 'Segoe UI', Roboto, sans-serif;
     --ease: cubic-bezier(.2,.75,.2,1);
   }
@@ -62,10 +61,7 @@
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
   .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 22px; display: flex; align-items: center; gap: 12px; }
-  .eyebrow::before { content: ''; width: 28px; height: 1.5px; background: currentColor; opacity: .6; }
   .display { font-weight: 900; letter-spacing: -0.035em; line-height: .95; margin: 0; }
-  .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
   .skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 100; }
   .skip:focus { left: 8px; }
 
@@ -80,17 +76,14 @@
   .btn-sun { background: var(--sun); color: var(--black); }
   .btn-sun:hover { background: #F09552; }
   .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-outline { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(243,239,231,.6); }
-  .btn-outline:hover { background: rgba(243,239,231,.1); box-shadow: inset 0 0 0 1.5px var(--paper); }
-  .nav ul a.org-login { opacity: 1; padding: 8px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px rgba(243,239,231,.55); }
+  .btn-outline { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+  .btn-outline:hover { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--paper); }
+  .nav ul a.org-login { opacity: 1; padding: 8px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
   .nav ul a.org-login:hover { box-shadow: inset 0 0 0 1.5px var(--paper); }
   .nav ul { align-items: center; }
   .btn .small { display: block; font-size: 11px; font-weight: 500; letter-spacing: .02em; opacity: .7; line-height: 1.1; }
   .btn .big { display: block; font-size: 17px; line-height: 1.15; }
   .link-arrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; padding: 16px 4px; }
-  .link-arrow span { display: inline-block; transition: transform .25s var(--ease); }
-  .link-arrow:hover span { transform: translateY(3px); }
-  .link-arrow.right:hover span { transform: translateX(4px); }
 
   /* ---------- Navigation ---------- */
   .nav { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--paper); transition: background-color .3s ease, box-shadow .3s ease, transform .35s var(--ease); padding-top: env(safe-area-inset-top); }
@@ -112,26 +105,22 @@
   /* ---------- Hero ---------- */
   .hero { position: relative; min-height: 100svh; background: var(--black); color: var(--paper); overflow: hidden; display: flex; align-items: flex-end; padding: 0; }
   .hero-sky { position: absolute; inset: 0; background:
-      radial-gradient(60% 55% at 70% 62%, rgba(232,132,61,.32), rgba(232,132,61,0) 70%),
       linear-gradient(180deg, #0D100E 0%, #141A15 40%, #2A2A1F 70%, #4A3524 100%); }
-  .hero-grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
   .ridge { position: absolute; left: -2%; width: 104%; will-change: transform; }
   .ridge svg { display: block; width: 100%; height: auto; }
   .hero-inner { position: relative; z-index: 3; width: min(1240px, 100% - 48px); margin: 0 auto; display: grid; grid-template-columns: 1.4fr .6fr; gap: 40px; align-items: end; padding: 140px 0 0; }
-  .hero h1 { font-size: clamp(50px, 6vw, 96px); }
+  .hero h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1; max-width: 16ch; }
   .hero h1 span { display: block; }
-  .hero h1 .l2 { color: var(--sand); }
-  .hero .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: rgba(243,239,231,.78); max-width: 40ch; margin: 30px 0 34px; }
+  .hero .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: rgba(255,255,255,.78); max-width: 40ch; margin: 30px 0 34px; }
   .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding-bottom: 72px; }
   .hero .phone-wrap { align-self: end; justify-self: end; width: min(310px, 100%); transform: translateY(12%); }
   .hero-facts { position: relative; z-index: 4; background: var(--paper); color: var(--ink); }
-  .hero-facts ul { list-style: none; margin: 0 auto; padding: 26px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .hero-facts li { display: grid; gap: 2px; border-left: 1px solid var(--line); padding-left: 18px; }
+  .hero-facts ul { list-style: none; margin: 0 auto; padding: 26px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .hero-facts li { display: grid; gap: 2px; }
   .hero-facts b { font-size: 28px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
   .hero-facts span { font-size: 14px; color: var(--ink-2); }
 
-  /* iPhone frame around real screenshots */
+  /* iPhone frame around app screenshots */
   .phone { position: relative; aspect-ratio: 1206 / 2622; border-radius: 15% / 7%; background: #0A0C0B; padding: 3.2%;
     box-shadow: 0 0 0 1.5px #3A3F3B, 0 40px 80px -30px rgba(0,0,0,.65); }
   .phone .screen { position: relative; width: 100%; height: 100%; border-radius: 12% / 5.6%; overflow: hidden; background: var(--paper-2); }
@@ -140,7 +129,7 @@
   /* ---------- Sections ---------- */
   section { padding: clamp(88px, 11vw, 160px) 0; }
   .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(48px, 6vw, 84px); }
-  .head h2 { font-size: clamp(42px, 5.6vw, 84px); }
+  .head h2 { font-size: clamp(36px, 4.4vw, 64px); }
   .head > p { color: var(--ink-2); max-width: 44ch; margin: 0; justify-self: end; }
 
   /* App showcase: sticky phone on wide screens, a phone per step on small screens */
@@ -148,11 +137,8 @@
   .steps { list-style: none; margin: 0; padding: 0; }
   .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); padding: 40px 0; }
   .step:first-child { border-top: 0; }
-  .step .num { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--clay); }
   .step h3 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 900; letter-spacing: -.03em; line-height: 1; margin: 10px 0 16px; max-width: 14ch; }
   .step p { color: var(--ink-2); max-width: 42ch; margin: 0; }
-  .step .tags { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 700; }
-  .step .tags li::before { content: '— '; color: var(--clay); }
   .step .phone { display: none; }
   .stage { position: sticky; top: calc(50vh - 330px); height: 660px; display: flex; align-items: center; }
   .stage .phone { width: 100%; max-width: 300px; margin: 0 auto; }
@@ -161,7 +147,7 @@
 
   /* Mountains: a magazine index */
   .mtn { background: var(--black); color: var(--paper); }
-  .mtn .eyebrow, .mtn .head > p { color: rgba(243,239,231,.66); }
+  .mtn .head > p { color: rgba(255,255,255,.66); }
   .plates { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
   .plate { grid-column: span 3; position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; padding: 22px; border-radius: 4px;
     text-decoration: none; color: var(--paper); overflow: hidden; isolation: isolate; background: var(--black-2); }
@@ -171,23 +157,20 @@
   .plate:hover .art svg, .plate:focus-visible .art svg { transform: scale(1.06); }
   .plate .top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
   .plate h3 { font-size: clamp(28px, 2.6vw, 40px); font-weight: 900; letter-spacing: -.03em; line-height: 1; margin: 0 0 4px; }
-  .plate .local { font-family: var(--serif); font-style: italic; font-size: 18px; opacity: .8; min-height: 1.3em; }
+  .plate .local { font-size: 16px; opacity: .8; min-height: 1.3em; }
   .plate dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 22px; margin: 16px 0 0; font-size: 14px; }
   .plate dt { opacity: .6; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
   .plate dd { margin: 0; font-weight: 700; }
   .plate .elev { font-size: clamp(64px, 7vw, 110px); font-weight: 900; letter-spacing: -.05em; line-height: .85; opacity: .1; position: absolute; right: 14px; top: 48px; z-index: -1; transition: opacity .4s ease; }
   .plate:hover .elev { opacity: .22; }
-  .plate .go { position: absolute; right: 20px; bottom: 22px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(243,239,231,.4); display: grid; place-items: center;
-    transform: translateX(-6px); opacity: 0; transition: transform .35s var(--ease), opacity .35s ease; }
-  .plate:hover .go, .plate:focus-visible .go { transform: none; opacity: 1; }
-  .mtn-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 36px; font-size: 14px; color: rgba(243,239,231,.6); }
+  .mtn-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 36px; font-size: 14px; color: rgba(255,255,255,.6); }
   .mtn-foot span { max-width: 62ch; }
   .mtn-foot a { color: var(--paper); }
 
   /* Upcoming hikes (live from Trekly, never invented) */
   .hikes { background: var(--paper-2); }
   .hike-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .hike-list li a { display: grid; grid-template-columns: 110px 1.4fr 1fr 1fr 120px 28px; gap: 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease), background-color .3s ease; }
+  .hike-list li a { display: grid; grid-template-columns: 110px 1.6fr 1fr 140px; gap: 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease), background-color .3s ease; }
   .hike-list li a:hover { padding-left: 14px; padding-right: 14px; background: rgba(255,255,255,.45); }
   .hike-date b { display: block; font-size: 36px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
   .hike-date span { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
@@ -202,34 +185,30 @@
   /* For hikers */
   .hikers-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
   .hikers-grid .sticky { position: sticky; top: 110px; }
-  .hikers-grid h2 { font-size: clamp(42px, 5.6vw, 84px); margin-bottom: 26px; }
+  .hikers-grid h2 { font-size: clamp(36px, 4.4vw, 64px); margin-bottom: 26px; }
   .hikers-grid .intro { color: var(--ink-2); max-width: 38ch; }
-  .benefits { list-style: none; margin: 0; padding: 0; counter-reset: b; }
-  .benefits li { counter-increment: b; display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .benefits { list-style: none; margin: 0; padding: 0; }
+  .benefits li { display: block; padding: 28px 0; border-top: 1px solid var(--line); }
   .benefits li:last-child { border-bottom: 1px solid var(--line); }
-  .benefits li::before { content: counter(b, decimal-leading-zero); font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--clay); padding-top: 4px; }
   .benefits b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 6px; }
   .benefits span { color: var(--ink-2); }
 
   /* For organizers */
   .org { background: var(--forest); color: var(--paper); position: relative; overflow: hidden; }
-  .org .eyebrow { color: rgba(243,239,231,.7); }
   .org-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 7vw, 120px); align-items: start; position: relative; z-index: 1; }
-  .org h2 { font-size: clamp(44px, 5.8vw, 88px); }
-  .org h2 em { color: var(--sand); }
-  .org .lead { color: rgba(243,239,231,.78); max-width: 44ch; margin: 28px 0 36px; }
+  .org h2 { font-size: clamp(36px, 4.4vw, 64px); }
+  .org .lead { color: rgba(255,255,255,.78); max-width: 44ch; margin: 28px 0 36px; }
   .org-list { list-style: none; margin: 0; padding: 0; }
   .org-list li { padding: 20px 0; border-top: 1px solid var(--line-light); display: grid; gap: 4px; }
   .org-list li:last-child { border-bottom: 1px solid var(--line-light); }
   .org-list b { font-size: 20px; font-weight: 900; letter-spacing: -.01em; }
-  .org-list span { color: rgba(243,239,231,.7); font-size: 16px; }
-  .org .how { margin-top: 26px; font-size: 15px; color: rgba(243,239,231,.7); max-width: 46ch; }
+  .org-list span { color: rgba(255,255,255,.7); font-size: 16px; }
+  .org .how { margin-top: 26px; font-size: 15px; color: rgba(255,255,255,.7); max-width: 46ch; }
   .org .how b { color: var(--paper); }
-  .org-contours { position: absolute; right: -10%; top: -10%; width: 70%; opacity: .12; pointer-events: none; }
 
   /* Android */
-  .android-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .android h2 { font-size: clamp(40px, 5vw, 76px); }
+  .android-grid { display: grid; grid-template-columns: 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .android h2 { font-size: clamp(36px, 4.4vw, 64px); }
   .android p.lead { color: var(--ink-2); max-width: 42ch; margin: 24px 0 32px; }
   .notify { display: grid; grid-template-columns: 1fr auto; gap: 10px; max-width: 520px; }
   .notify label { grid-column: 1 / -1; font-size: 14px; font-weight: 700; }
@@ -244,30 +223,28 @@
   .notify-done b { display: block; font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
   .notify-done span { color: var(--ink-2); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .droid { position: relative; aspect-ratio: 1 / 1; max-width: 500px; justify-self: center; width: 100%; }
-  .droid .phone { position: absolute; width: 44%; left: 28%; top: 7%; border-radius: 10% / 5%; background: #1E2420; }
-  .droid .screen { background: var(--forest); display: grid; place-items: center; text-align: center; color: var(--paper); border-radius: 8% / 4%; }
-  .droid .screen img { position: static; width: 50%; height: auto; margin: 0 auto 12px; }
-  .droid .screen span { display: block; font-size: clamp(10px, 1vw, 13px); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
-  .droid .cam { position: absolute; top: 3.2%; left: 50%; width: 4.5%; aspect-ratio: 1; transform: translateX(-50%); background: #000; border-radius: 50%; z-index: 2; }
-  .droid .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--line); }
-  .droid .ring.r2 { inset: 13%; }
-  .droid .soon { position: absolute; right: 4%; bottom: 16%; background: var(--black); color: var(--paper); font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 8px; }
+
+
+
+
+
+
+
+
 
   /* Community */
   .comm { background: var(--black); color: var(--paper); }
-  .comm .eyebrow, .comm .head > p { color: rgba(243,239,231,.66); }
+  .comm .head > p { color: rgba(255,255,255,.66); }
   .comm-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-light); }
   .comm-grid > div { padding: 32px 32px 32px 0; border-right: 1px solid var(--line-light); }
   .comm-grid > div + div { padding-left: 32px; }
   .comm-grid > div:last-child { border-right: 0; }
   .comm-grid b { display: block; font-size: 22px; font-weight: 900; letter-spacing: -.01em; margin-bottom: 8px; }
-  .comm-grid span { color: rgba(243,239,231,.7); font-size: 16px; }
-  .comm .quote { font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.15; max-width: 22ch; margin: 80px 0 0; }
+  .comm-grid span { color: rgba(255,255,255,.7); font-size: 16px; }
 
   /* FAQ */
   .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
-  .faq-grid h2 { font-size: clamp(42px, 5.6vw, 84px); }
+  .faq-grid h2 { font-size: clamp(36px, 4.4vw, 64px); }
   .faq-grid .side { position: sticky; top: 110px; }
   .faq-grid .side p { color: var(--ink-2); margin-top: 22px; }
   .qa { border-top: 1px solid var(--line); }
@@ -285,8 +262,7 @@
 
   /* Closing call to action + footer */
   .final { background: var(--black); color: var(--paper); text-align: center; padding-bottom: 0; }
-  .final h2 { font-size: clamp(52px, 8vw, 128px); }
-  .final h2 span { display: block; color: var(--sand); }
+  .final h2 { font-size: clamp(36px, 4.4vw, 64px); }
   .final .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 26px; margin: 40px 0 0; }
   .final svg.r { display: block; width: 100%; height: auto; margin-top: 90px; }
   footer { background: var(--paper); padding: 40px 0 max(40px, env(safe-area-inset-bottom)); font-size: 15px; color: var(--ink-2); }
@@ -294,22 +270,12 @@
   footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
   footer a { text-decoration: none; } footer a:hover { color: var(--ink); text-decoration: underline; }
 
-  /* The first screen animates in on load, so it never waits for scrolling or scripts. */
-  @media (prefers-reduced-motion: no-preference) {
-    .rise { animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
-    .phone-wrap.rise { animation-name: rise-phone; animation-duration: 1.3s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
-    @keyframes rise-phone { from { opacity: 0; transform: translateY(26%); } }
-  }
-  /* Reveal on scroll (only when scripts run) */
-  .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
-  .js .rv.in { opacity: 1; transform: none; }
 
   @media (max-width: 1080px) {
     .plate { grid-column: span 6; }
     .plate.wide { grid-column: span 12; }
-    .hike-list li a { grid-template-columns: 90px 1fr 1fr 28px; }
-    .hike-list .hike-meta.org, .hike-list .hike-slots { display: none; }
+    .hike-list li a { grid-template-columns: 90px 1fr 1fr; }
+    .hike-list .hike-slots { display: none; }
   }
   @media (max-width: 900px) {
     body { font-size: 17px; }
@@ -323,7 +289,7 @@
     .hero .actions { padding-bottom: 36px; }
     .hero .phone-wrap { width: min(240px, 62vw); transform: translateY(16%); justify-self: center; }
     .ridge svg { height: 26vh; }
-    .hero-facts ul { grid-template-columns: 1fr 1fr; }
+    .hero-facts ul { grid-template-columns: 1fr; gap: 10px; }
     .head, .hikers-grid, .org-grid, .android-grid, .faq-grid, .empty { grid-template-columns: 1fr; }
     .head > p { justify-self: start; }
     .hikers-grid .sticky, .faq-grid .side { position: static; }
@@ -334,11 +300,10 @@
     .comm-grid { grid-template-columns: 1fr; }
     .comm-grid > div, .comm-grid > div + div { padding: 26px 0; border-right: 0; border-bottom: 1px solid var(--line-light); }
     .empty .act { justify-self: start; }
-    .droid { max-width: 340px; }
   }
   @media (max-width: 620px) {
     .plate, .plate.wide { grid-column: span 12; min-height: 320px; }
-    .hike-list li a { grid-template-columns: 70px 1fr 24px; gap: 14px; }
+    .hike-list li a { grid-template-columns: 88px 1fr; gap: 14px; }
     .hike-list .hike-meta { display: none; }
     .notify { grid-template-columns: 1fr; }
     .notify .btn { justify-content: center; }
@@ -346,7 +311,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .rv { opacity: 1; transform: none; transition: none; }
     .stage .phone img, .plate .art svg { transition: none !important; }
   }
 </style>
@@ -397,37 +361,34 @@
   <div class="ridge" data-depth="0.5" aria-hidden="true" style="bottom:-2px">
     <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120 L150 80 L290 104 L430 62 L570 98 L720 56 L880 96 L1040 70 L1190 108 L1320 84 L1440 100 L1440 200 L0 200Z" fill="#121512"/></svg>
   </div>
-  <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-inner">
     <div>
-      <p class="eyebrow rise" style="color:rgba(243,239,231,.66)">The hiking app for the Philippines</p>
-      <h1 class="display"><span class="rise" style="--d:.05s">Find your trail.</span> <span class="l2 rise" style="--d:.18s">Find your people.</span></h1>
-      <p class="lede rise" style="--d:.3s">Discover hiking trails, explore upcoming climbs, and connect with hiking organizers across the Philippines. Your next adventure starts with Trekly.</p>
-      <div class="actions rise" style="--d:.42s">
+      <h1 class="display">Find hiking trails, trips and groups in the Philippines</h1>
+      <p class="lede">Trekly is a free iPhone app with 100+ Philippine mountains, trips from verified organizers, and GPS recording for your own hikes.</p>
+      <div class="actions">
         <a class="btn btn-light" data-dl href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.6c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.5zM14 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a>
-        <a class="link-arrow" href="#app">Explore Trekly <span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="#app">See the app</a>
       </div>
     </div>
-    <div class="phone-wrap rise" style="--d:.25s">
+    <div class="phone-wrap">
       <div class="phone"><div class="screen"><img src="shots/explore.jpg" alt="The Explore screen in Trekly, listing Philippine mountains with their difficulty and elevation" width="645" height="1398" fetchpriority="high"></div></div>
     </div>
   </div>
 </section>
 <div class="hero-facts">
   <ul class="wrap">
-    <li class="rv"><b>100+</b><span>Philippine mountains to explore</span></li>
-    <li class="rv" style="--d:.08s"><b>18</b><span>regions, Luzon to Mindanao</span></li>
-    <li class="rv" style="--d:.16s"><b>45</b><span>mountains rated easy or minor climbs</span></li>
-    <li class="rv" style="--d:.24s"><b>Free</b><span>to download on iPhone</span></li>
+    <li><b>100+</b><span>Philippine mountains to explore</span></li>
+    <li><b>18</b><span>regions, Luzon to Mindanao</span></li>
+    <li><b>45</b><span>mountains rated easy or minor climbs</span></li>
   </ul>
 </div>
 
-<!-- APP SHOWCASE: real screens from the current app (files in /shots/). -->
+<!-- APP SHOWCASE: screens from the current app (files in /shots/). -->
 <section id="app">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow rv">Inside the app</p><h2 class="display rv" style="--d:.08s">Everything for the climb, <span class="serif">in your pocket.</span></h2></div>
-      <p class="rv" style="--d:.16s">From choosing a mountain to the walk back down. These are real screens from Trekly on iPhone.</p>
+      <div><h2 class="display">What you can do in the app</h2></div>
+      <p>Screens from Trekly on iPhone, from choosing a mountain to the walk back down.</p>
     </div>
     <div class="show-grid">
       <ol class="steps" id="steps"><!-- filled from SHOTS below so the list and the phone always match --></ol>
@@ -436,17 +397,17 @@
   </div>
 </section>
 
-<!-- MOUNTAINS: real entries from Trekly's mountain data. -->
+<!-- MOUNTAINS: entries from Trekly's mountain data. -->
 <section class="mtn" id="mountains">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow rv">Explore Philippine mountains</p><h2 class="display rv" style="--d:.08s">From the sea of clouds <span class="serif">to Taal views.</span></h2></div>
-      <p class="rv" style="--d:.16s">A few of the mountains in Trekly, with difficulty, elevation and trail length from the app. Tap one for its trails and details.</p>
+      <div><h2 class="display">Mountains in Trekly</h2></div>
+      <p>A few of the mountains in Trekly, with difficulty, elevation and trail length from the app. Tap one for its trails and details.</p>
     </div>
     <div class="plates" id="plates"></div>
-    <div class="mtn-foot rv">
+    <div class="mtn-foot">
       <span>Difficulty uses Trekly’s 1–9 scale. Distance is for the trail named on each card. Always check access rules, permits and weather before you go.</span>
-      <a class="link-arrow right" data-dl data-suffix="_mtn" href="/app/">See all mountains in the app <span aria-hidden="true">→</span></a>
+      <a class="link-arrow right" data-dl data-suffix="_mtn" href="/app/">See all mountains in the app</a>
     </div>
   </div>
 </section>
@@ -455,13 +416,13 @@
 <section class="hikes" id="hikes">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow rv">Upcoming hikes</p><h2 class="display rv" style="--d:.08s">Your next climb <span class="serif">is on the calendar.</span></h2></div>
-      <p class="rv" style="--d:.16s">Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly.</p>
+      <div><h2 class="display">Upcoming hikes</h2></div>
+      <p>Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly.</p>
     </div>
     <div id="hike-box" aria-live="polite">
-      <div class="empty rv">
+      <div class="empty">
         <p>Organizers are setting up their first trips. New climbs appear here and in the app as soon as they’re published.</p>
-        <div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike <span aria-hidden="true">→</span></a></div>
+        <div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>
       </div>
     </div>
   </div>
@@ -471,45 +432,42 @@
 <section id="hikers">
   <div class="wrap hikers-grid">
     <div class="sticky">
-      <p class="eyebrow rv">For hikers</p>
-      <h2 class="display rv" style="--d:.08s">Less guessing. <span class="serif">More summits.</span></h2>
-      <p class="intro rv" style="--d:.16s">Whether it’s your first climb or your fiftieth, Trekly puts the trail, the people and your own hiking record in one place.</p>
-      <a class="btn btn-dark rv" style="--d:.24s;margin-top:18px" data-dl href="/app/">Get Trekly for iPhone</a>
+      <h2 class="display">For hikers</h2>
+      <p class="intro">Whether it’s your first climb or your fiftieth, Trekly puts the trail, the people and your own hiking record in one place.</p>
+      <a class="btn btn-dark" style="margin-top:18px" data-dl href="/app/">Get Trekly for iPhone</a>
     </div>
     <ul class="benefits">
-      <li class="rv"><div><b>Discover trails</b><span>Browse 100+ mountains by region and difficulty, with maps and the trails up each one.</span></div></li>
-      <li class="rv"><div><b>Find upcoming hikes</b><span>See trips from organizers with the date, meeting point, requirements and cancellation terms up front.</span></div></li>
-      <li class="rv"><div><b>Explore mountains</b><span>Elevation, typical duration, permits and weather for each mountain, plus trail reports from hikers.</span></div></li>
-      <li class="rv"><div><b>Connect with organizers</b><span>Look for the verified mark: it means Trekly checked the organizer’s ID. Ask questions in the trip chat before you go.</span></div></li>
-      <li class="rv"><div><b>Access trail information</b><span>Trails, permits and conditions on each mountain, and maps you can download for places with no signal.</span></div></li>
-      <li class="rv"><div><b>Track your hikes</b><span>Record your route by GPS with distance, time and elevation. It keeps going while your phone is locked.</span></div></li>
-      <li class="rv"><div><b>Start with beginner-friendly climbs</b><span>New to hiking? Show easy mountains only, and plan a Crew Hike with friends.</span></div></li>
+      <li><div><b>Discover trails</b><span>Browse 100+ mountains by region and difficulty, with maps and the trails up each one.</span></div></li>
+      <li><div><b>Find upcoming hikes</b><span>See trips from organizers with the date, meeting point, requirements and cancellation terms up front.</span></div></li>
+      <li><div><b>Explore mountains</b><span>Elevation, typical duration, permits and weather for each mountain, plus trail reports from hikers.</span></div></li>
+      <li><div><b>Connect with organizers</b><span>Look for the verified mark: it means Trekly checked the organizer’s ID. Ask questions in the trip chat before you go.</span></div></li>
+      <li><div><b>Access trail information</b><span>Trails, permits and conditions on each mountain, and maps you can download for places with no signal.</span></div></li>
+      <li><div><b>Track your hikes</b><span>Record your route by GPS with distance, time and elevation. It keeps going while your phone is locked.</span></div></li>
+      <li><div><b>Start with beginner-friendly climbs</b><span>New to hiking? Show easy mountains only, and plan a Crew Hike with friends.</span></div></li>
     </ul>
   </div>
 </section>
 
 <!-- FOR ORGANIZERS -->
 <section class="org" id="organizers">
-  <svg class="org-contours" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="#F3EFE7" stroke-width="1.2"><path d="M300 80c120 0 220 90 220 210s-110 230-230 230S70 420 70 300 180 80 300 80z"/><path d="M300 130c95 0 175 72 175 165s-90 180-185 180-175-85-175-180 90-165 185-165z"/><path d="M302 180c70 0 128 52 128 120s-65 130-135 130-128-62-128-130 65-120 135-120z"/><path d="M304 228c45 0 82 33 82 76s-42 82-86 82-82-38-82-82 41-76 86-76z"/><path d="M306 272c20 0 36 14 36 32s-18 36-38 36-36-16-36-36 18-32 38-32z"/></g></svg>
   <div class="wrap org-grid">
     <div>
-      <p class="eyebrow rv">For organizers, travel agencies and hiking clubs</p>
-      <h2 class="display rv" style="--d:.08s">Your next group of hikers <em class="serif">is out there.</em></h2>
-      <p class="lead rv" style="--d:.16s">Publish your climbs where hikers are already looking. Take reservations, keep every joiner in one list, and build a profile that shows the trips you’ve actually run.</p>
-      <div class="rv" style="--d:.24s;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center">
+      <h2 class="display">For organizers, travel agencies and hiking clubs</h2>
+      <p class="lead">Publish your climbs where hikers are already looking. Take reservations, keep every joiner in one list, and build a profile that shows the trips you’ve actually run.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center">
         <a class="btn btn-sun" href="mailto:support@treklytrail.com?subject=Partner%20with%20Trekly">Partner with Trekly</a>
         <a class="btn btn-outline" href="/organizer/">Organizer website</a>
-        <a class="link-arrow right" data-dl data-suffix="_org" href="/app/">Apply in the app <span aria-hidden="true">→</span></a>
+        <a class="link-arrow right" data-dl data-suffix="_org" href="/app/">Apply in the app</a>
       </div>
-      <p class="how rv" style="--d:.3s"><b>How to start:</b> download Trekly and tap “Lead hikes? Become an organizer”, or sign up on the <a href="/organizer/" style="color:inherit">organizer website</a> from any phone or computer, Android included. Verify with your ID and a live selfie. Once Trekly approves you, you can publish trips. Agencies and clubs can email us to talk about bringing their team.</p>
+      <p class="how"><b>How to start:</b> download Trekly and tap “Lead hikes? Become an organizer”, or sign up on the <a href="/organizer/" style="color:inherit">organizer website</a> from any phone or computer, Android included. Verify with your ID and a live selfie. Once Trekly approves you, you can publish trips. Agencies and clubs can email us to talk about bringing their team.</p>
     </div>
     <ul class="org-list">
-      <li class="rv"><b>Reach more hikers</b><span>Your trips appear in Trekly’s trip search and on each mountain’s page.</span></li>
-      <li class="rv"><b>Publish upcoming trips</b><span>Date, meeting point, itinerary, inclusions, requirements and your own cancellation terms.</span></li>
-      <li class="rv"><b>Manage participants</b><span>Accept requests, see who’s going and their emergency contacts, and take attendance on the day.</span></li>
-      <li class="rv"><b>Coordinate meetups</b><span>Pick-up points and a trip chat with everyone going.</span></li>
-      <li class="rv"><b>Build a professional profile</b><span>Your schedule of trips and the climbs you’ve completed, in one place.</span></li>
-      <li class="rv"><b>Earn trust with verification</b><span>A verified mark shows hikers that Trekly checked your ID.</span></li>
+      <li><b>Reach more hikers</b><span>Your trips appear in Trekly’s trip search and on each mountain’s page.</span></li>
+      <li><b>Publish upcoming trips</b><span>Date, meeting point, itinerary, inclusions, requirements and your own cancellation terms.</span></li>
+      <li><b>Manage participants</b><span>Accept requests, see who’s going and their emergency contacts, and take attendance on the day.</span></li>
+      <li><b>Coordinate meetups</b><span>Pick-up points and a trip chat with everyone going.</span></li>
+      <li><b>Build a professional profile</b><span>Your schedule of trips and the climbs you’ve completed, in one place.</span></li>
+      <li><b>Earn trust with verification</b><span>A verified mark shows hikers that Trekly checked your ID.</span></li>
     </ul>
   </div>
 </section>
@@ -518,10 +476,9 @@
 <section class="android" id="android">
   <div class="wrap android-grid">
     <div>
-      <p class="eyebrow rv">Android</p>
-      <h2 class="display rv" style="--d:.08s">Your next adventure is coming <span class="serif">to Android.</span></h2>
-      <p class="lead rv" style="--d:.16s">We’re working on bringing Trekly to more hikers. Be among the first to know when we launch on Android.</p>
-      <div id="notify-box" class="rv" style="--d:.24s">
+      <h2 class="display">Trekly for Android is in the works</h2>
+      <p class="lead">Leave your email and we’ll send you one message when Trekly is out on Android.</p>
+      <div id="notify-box">
         <form class="notify" id="notify" novalidate>
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@email.com" required aria-describedby="notify-msg notify-fine">
@@ -532,11 +489,6 @@
         </form>
       </div>
     </div>
-    <div class="droid rv" style="--d:.1s" aria-hidden="true">
-      <div class="ring"></div><div class="ring r2"></div>
-      <div class="phone"><span class="cam"></span><div class="screen"><div><img src="logo-white.png" alt="" width="99" height="34"><span>Coming to Android</span></div></div></div>
-      <div class="soon">Coming soon</div>
-    </div>
   </div>
 </section>
 
@@ -544,15 +496,14 @@
 <section class="comm" id="community">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow rv">Community</p><h2 class="display rv" style="--d:.08s">Built with <span class="serif">Filipino hikers.</span></h2></div>
-      <p class="rv" style="--d:.16s">Trekly gets better every time someone shares what they found on the trail.</p>
+      <div><h2 class="display">Built with Filipino hikers</h2></div>
+      <p>Trekly gets better every time someone shares what they found on the trail.</p>
     </div>
     <div class="comm-grid">
-      <div class="rv"><b>Trail reports</b><span>Hikers report trail conditions, so the next group knows what to expect.</span></div>
-      <div class="rv" style="--d:.08s"><b>Missing a mountain?</b><span>Suggest mountains and places that aren’t in Trekly yet, and help map the walk.</span></div>
-      <div class="rv" style="--d:.16s"><b>Clubs, crews and stories</b><span>Join clubs, plan Crew Hikes, post on the community feed and share photos from the summit.</span></div>
+      <div><b>Trail reports</b><span>Hikers report trail conditions, so the next group knows what to expect.</span></div>
+      <div><b>Missing a mountain?</b><span>Suggest mountains and places that aren’t in Trekly yet, and help map the walk.</span></div>
+      <div><b>Clubs, crews and stories</b><span>Join clubs, plan Crew Hikes, post on the community feed and share photos from the summit.</span></div>
     </div>
-    <p class="quote rv">Every mountain has its people. <span style="color:var(--sand)">Come find yours.</span></p>
   </div>
 </section>
 
@@ -560,9 +511,8 @@
 <section id="faq">
   <div class="wrap faq-grid">
     <div class="side">
-      <p class="eyebrow rv">FAQ</p>
-      <h2 class="display rv" style="--d:.08s">Questions, <span class="serif">answered.</span></h2>
-      <p class="rv" style="--d:.16s">Something else? Email <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> or visit <a href="support.html">Support</a>.</p>
+      <h2 class="display">Frequently asked questions</h2>
+      <p>Something else? Email <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> or visit <a href="support.html">Support</a>.</p>
     </div>
     <div>
       <div class="qa"><h3><button type="button" aria-expanded="false">What is Trekly?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Trekly is a hiking app for the Philippines. Find mountains, join trips run by independent organizers, record your hikes by GPS, plan with friends and share what you saw on the trail.</p></div></div></div>
@@ -580,19 +530,19 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 class="display rv">See you <span class="serif">on the trail.</span></h2>
-    <div class="actions rv" style="--d:.12s">
+    <h2 class="display">Download Trekly</h2>
+    <div class="actions">
       <a class="btn btn-light" data-dl data-suffix="_footer" href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.6c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.5zM14 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a>
-      <a class="link-arrow right" href="#android">On Android? Get notified <span aria-hidden="true">→</span></a>
+      <a class="link-arrow right" href="#android">On Android? Get notified</a>
     </div>
   </div>
-  <svg class="r" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L140 70 L260 98 L400 40 L540 92 L680 30 L820 84 L980 50 L1120 96 L1280 60 L1440 90 L1440 160 L0 160Z" fill="#F3EFE7"/></svg>
+  <svg class="r" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L140 70 L260 98 L400 40 L540 92 L680 30 L820 84 L980 50 L1120 96 L1280 60 L1440 90 L1440 160 L0 160Z" fill="#FFFFFF"/></svg>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Trekly · Made in the Philippines</span>
+    <span>© 2026 Trekly, made in the Philippines</span>
     <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@treklytrail.com">support@treklytrail.com</a></nav>
   </div>
 </footer>
@@ -614,7 +564,7 @@ var SHOTS = [
 
 // Featured mountains, copied from Trekly's mountain data (name, province, elevation, 1–9 difficulty, one trail's length).
 var MOUNTAINS = [
-  { id: 'a1000001-0000-4000-8000-000000000023', slug: 'mt-apo', name: 'Mt. Apo', local: 'Sandawa', where: 'Davao del Sur · Cotabato', elev: 2954, diff: 9, label: 'Major climb', km: 17, trail: 'Kapatagan Trail', wide: true, seed: 3, tone: ['#2F3A2C', '#1A221B'] },
+  { id: 'a1000001-0000-4000-8000-000000000023', slug: 'mt-apo', name: 'Mt. Apo', local: 'Sandawa', where: 'Davao del Sur, Cotabato', elev: 2954, diff: 9, label: 'Major climb', km: 17, trail: 'Kapatagan Trail', wide: true, seed: 3, tone: ['#2F3A2C', '#1A221B'] },
   { id: 'a1000001-0000-4000-8000-000000000007', slug: 'mt-pulag', name: 'Mt. Pulag', local: 'Playground of the Gods', where: 'Benguet', elev: 2928, diff: 8, label: 'Major climb', km: 6.5, trail: 'Ambangeg Trail', seed: 7, tone: ['#3B4A55', '#1E2A30'] },
   { id: '254587a8-d098-4f4f-9588-e4b28011df3c', name: 'Mt. Guiting-Guiting', local: '', where: 'Romblon', elev: 2023, diff: 9, label: 'Major climb', km: 11, trail: 'San Fernando Trail', seed: 11, tone: ['#4A3426', '#24190F'] },
   { id: 'a1000001-0000-4000-8000-000000000010', slug: 'mt-ulap', name: 'Mt. Ulap', local: '', where: 'Benguet', elev: 1845, diff: 3, label: 'Minor climb', km: 13, trail: 'Ampucao–Santa Fe Traverse', seed: 5, tone: ['#2E4A36', '#15281C'] },
@@ -637,8 +587,7 @@ function tagDownloads(root) {
 (function () {
   var steps = document.getElementById('steps'), stage = document.getElementById('stage');
   steps.innerHTML = SHOTS.map(function (s, i) {
-    return '<li class="step" data-i="' + i + '"><span class="num">0' + (i + 1) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
-      '<ul class="tags">' + s.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+    return '<li class="step" data-i="' + i + '"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
       '<div class="phone"><div class="screen"><img src="shots/' + s.img + '.jpg" alt="' + esc(s.alt) + '" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>';
   }).join('');
   stage.innerHTML = SHOTS.map(function (s, i) {
@@ -672,13 +621,13 @@ function tagDownloads(root) {
   var box = document.getElementById('plates'), w = 600, h = 300;
   box.innerHTML = MOUNTAINS.map(function (m, i) {
     var elev = m.elev.toLocaleString('en-PH');
-    return '<a class="plate rv' + (m.wide ? ' wide' : '') + '" style="--d:' + (i % 4) * 0.06 + 's;background:linear-gradient(170deg,' + m.tone[0] + ',' + m.tone[1] + ')" href="' + (m.slug ? '/mountains/' + m.slug + '/' : '/open.html?to=mountain/' + m.id) + '" aria-label="' + esc(m.name + ', ' + m.where + ', ' + elev + ' metres, difficulty ' + m.diff + ' of 9, ' + m.km + ' kilometre ' + m.trail + (m.slug ? '. Trails and details' : '. Open in Trekly')) + '">' +
-      '<div class="art" aria-hidden="true"><svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path d="' + ridge(m.seed + 7, m.elev, w, h) + '" fill="rgba(243,239,231,.06)"/><path d="' + ridge(m.seed, m.elev, w, h) + '" fill="rgba(0,0,0,.35)"/></svg></div>' +
+    return '<a class="plate' + (m.wide ? ' wide' : '') + '" style="background:linear-gradient(170deg,' + m.tone[0] + ',' + m.tone[1] + ')" href="' + (m.slug ? '/mountains/' + m.slug + '/' : '/open.html?to=mountain/' + m.id) + '" aria-label="' + esc(m.name + ', ' + m.where + ', ' + elev + ' metres, difficulty ' + m.diff + ' of 9, ' + m.km + ' kilometre ' + m.trail + (m.slug ? '. Trails and details' : '. Open in Trekly')) + '">' +
+      '<div class="art" aria-hidden="true"><svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path d="' + ridge(m.seed + 7, m.elev, w, h) + '" fill="rgba(255,255,255,.06)"/><path d="' + ridge(m.seed, m.elev, w, h) + '" fill="rgba(0,0,0,.35)"/></svg></div>' +
       '<span class="elev" aria-hidden="true">' + elev + '</span>' +
       '<div class="top" aria-hidden="true"><span>' + esc(m.where) + '</span><span>' + esc(m.label) + '</span></div>' +
       '<div aria-hidden="true"><h3>' + esc(m.name) + '</h3><div class="local">' + esc(m.local) + '</div>' +
       '<dl><div><dt>Elevation</dt><dd>' + elev + ' m</dd></div><div><dt>Difficulty</dt><dd>' + m.diff + ' / 9</dd></div><div><dt>Distance</dt><dd title="' + esc(m.trail) + '">' + m.km + ' km</dd></div></dl></div>' +
-      '<span class="go" aria-hidden="true">→</span></a>';
+      '</a>';
   }).join('');
 })();
 
@@ -688,30 +637,26 @@ function tagDownloads(root) {
   if (!cfg.url || !cfg.anonKey || !window.fetch) return;
   var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // today in the Philippines
   var h = { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey };
-  var q = cfg.url + '/rest/v1/hike_listings?select=id,title,mountain_name,province,municipality,hike_date,difficulty,max_group_size,booked_count,guide_id' +
+  var q = cfg.url + '/rest/v1/hike_listings?select=id,title,mountain_name,province,municipality,hike_date,difficulty,max_group_size,booked_count' +
     '&status=eq.published&hike_date=gte.' + today + '&order=hike_date.asc&limit=6';
   fetch(q, { headers: h }).then(function (r) { return r.ok ? r.json() : []; }).then(function (trips) {
     if (!Array.isArray(trips) || !trips.length) return;
-    var ids = trips.map(function (t) { return t.guide_id; }).filter(Boolean);
-    return fetch(cfg.url + '/rest/v1/profiles?select=id,full_name,first_name,last_name,username&id=in.(' + ids.join(',') + ')', { headers: h })
-      .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-      .then(function (people) {
-        var who = {}, M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        (people || []).forEach(function (p) { who[p.id] = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || p.username || ''; });
+    // Organizer names are not public to logged-out visitors, so the list shows the trip only.
+    (function () {
+        var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         var html = '<ul class="hike-list">' + trips.map(function (t) {
           var d = new Date(t.hike_date + 'T00:00:00'), left = t.max_group_size ? Math.max(0, t.max_group_size - (t.booked_count || 0)) : null;
-          var place = [t.municipality, t.province].filter(Boolean).join(', ');
+          var place = [t.municipality, t.province].map(function (x) { return String(x || '').trim(); }).filter(function (x, i, all) { return x && all.indexOf(x) === i; }).join(', ');
           return '<li><a href="/open.html?to=trip/' + esc(t.id) + '">' +
             '<div class="hike-date"><b>' + d.getDate() + '</b><span>' + M[d.getMonth()] + ' ' + d.getFullYear() + '</span></div>' +
             '<div class="hike-title"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc(place) + '</span></div>' +
-            '<div class="hike-meta org">' + (who[t.guide_id] ? 'by ' + esc(who[t.guide_id]) : '') + '</div>' +
             '<div class="hike-meta">' + esc(t.difficulty ? String(t.difficulty).replace(/^./, function (c) { return c.toUpperCase(); }) : '') + '</div>' +
             '<div class="hike-slots">' + (left === null ? '' : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</div>' +
-            '<span aria-hidden="true">→</span></a></li>';
-        }).join('') + '</ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike <span aria-hidden="true">→</span></a></div>';
+            '</a></li>';
+        }).join('') + '</ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>';
         var box = document.getElementById('hike-box');
         box.innerHTML = html; tagDownloads(box);
-      });
+    })();
   }).catch(function () { /* keep the honest empty state */ });
 })();
 
@@ -779,14 +724,6 @@ document.querySelectorAll('.qa button').forEach(function (b, i) {
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
-})();
-
-// ---------- Reveal on scroll ----------
-(function () {
-  var els = document.querySelectorAll('.rv');
-  if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function (e) { io.observe(e); });
 })();
 
 tagDownloads();
