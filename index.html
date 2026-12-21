@@ -577,7 +577,7 @@ var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var SRC = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 30);
 
 // Mountains with a closure on file. Filled in by scripts/seo/generate_pages.py.
-var CLOSED = {"a1000001-0000-4000-8000-000000000001":1,"a1000001-0000-4000-8000-000000000002":1,"a1000001-0000-4000-8000-000000000004":1,"a1000001-0000-4000-8000-000000000017":1};
+var CLOSED = {"a1000001-0000-4000-8000-000000000001":1,"a1000001-0000-4000-8000-000000000002":1,"a1000001-0000-4000-8000-000000000017":1};
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
