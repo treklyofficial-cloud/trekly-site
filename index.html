@@ -29,7 +29,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://treklytrail.com/#org","name":"Trekly","url":"https://treklytrail.com/","logo":"https://treklytrail.com/icon.png","email":"support@treklytrail.com","areaServed":"PH"},
  {"@type":"WebSite","@id":"https://treklytrail.com/#site","url":"https://treklytrail.com/","name":"Trekly","alternateName":["Trekly Philippines","Trekly hiking app"],"publisher":{"@id":"https://treklytrail.com/#org"},"inLanguage":"en-PH"},
- {"@type":"MobileApplication","name":"Trekly: Hike Philippines","operatingSystem":"iOS","applicationCategory":"HealthApplication","url":"https://apps.apple.com/ph/app/id6841294982","publisher":{"@id":"https://treklytrail.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}
+ {"@type":"MobileApplication","name":"Trekly: Hike Philippines","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Find Philippine mountains, join hiking trips from organizers, and record your hikes with GPS.","url":"https://apps.apple.com/ph/app/id6841294982","image":"https://treklytrail.com/icon.png","publisher":{"@id":"https://treklytrail.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}
 ]}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -391,8 +391,21 @@
       <p>Screens from Trekly on iPhone, from choosing a mountain to the walk back down.</p>
     </div>
     <div class="show-grid">
-      <ol class="steps" id="steps"><!-- filled from SHOTS below so the list and the phone always match --></ol>
-      <div class="stage" aria-hidden="true"><div class="phone"><div class="screen" id="stage"></div></div></div>
+      <!-- Keep this list and the images in #stage in the same order. Files live in /shots/. -->
+      <ol class="steps" id="steps">
+        <li class="step" data-i="0"><h3>Explore 100+ mountains</h3><p>Search by name or browse by region and difficulty. Each mountain shows its elevation, typical duration and whether you need a permit.</p><div class="phone"><div class="screen"><img src="shots/explore.jpg" alt="The Explore screen listing Philippine mountains" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+        <li class="step" data-i="1"><h3>Know the mountain before you go</h3><p>Difficulty, trails, weather and summit conditions, plus reports from hikers who were just there.</p><div class="phone"><div class="screen"><img src="shots/mountain.jpg" alt="A mountain page in Trekly with difficulty and weather" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+        <li class="step" data-i="2"><h3>Plan the hike, or join one</h3><p>Plan a Crew Hike with friends, or reserve a slot on a trip posted by an organizer. Your hikes and reservations stay in one place.</p><div class="phone"><div class="screen"><img src="shots/trips.jpg" alt="The Trips screen in Trekly with a planned crew hike" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+        <li class="step" data-i="3"><h3>Record every step</h3><p>GPS tracking with distance, time and elevation that keeps going while your phone is locked, and maps you can save for places with no signal.</p><div class="phone"><div class="screen"><img src="shots/record.jpg" alt="Recording a hike in Trekly with time, distance and elevation" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+        <li class="step" data-i="4"><h3>Every mountain on one map</h3><p>See the mountains near you on the map, open any of them for details, or start recording right from there.</p><div class="phone"><div class="screen"><img src="shots/map.jpg" alt="The Trekly map of the Philippines with mountain pins" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+      </ol>
+      <div class="stage" aria-hidden="true"><div class="phone"><div class="screen" id="stage">
+        <img src="shots/explore.jpg" alt="" width="645" height="1398" decoding="async" class="on">
+        <img src="shots/mountain.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
+        <img src="shots/trips.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
+        <img src="shots/record.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
+        <img src="shots/map.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
+      </div></div></div>
     </div>
   </div>
 </section>
@@ -404,10 +417,20 @@
       <div><h2 class="display">Mountains in Trekly</h2></div>
       <p>A few of the mountains in Trekly, with difficulty, elevation and trail length from the app. Tap one for its trails and details.</p>
     </div>
-    <div class="plates" id="plates"></div>
+    <!-- Copied from Trekly's mountain data: name, province, elevation, 1-9 difficulty and one trail's length. The ridges are drawn, not photos. -->
+    <div class="plates" id="plates">
+      <a class="plate wide" style="background:linear-gradient(170deg,#2F3A2C,#1A221B)" href="/mountains/mt-apo/" aria-label="Mt. Apo, Davao del Sur, Cotabato, 2,954 metres, difficulty 9 of 9, 17 kilometre Kapatagan Trail. Trails and details"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 217.3 L42.9 253.8 L85.7 202.5 L128.6 154.4 L171.4 139.2 L214.3 118.0 L257.1 75.1 L300.0 56.6 L342.9 60.4 L385.7 73.7 L428.6 111.8 L471.4 154.0 L514.3 157.1 L557.1 161.5 L600.0 196.4 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 191.1 L42.9 179.6 L85.7 140.4 L128.6 130.9 L171.4 93.7 L214.3 78.8 L257.1 41.2 L300.0 45.7 L342.9 83.2 L385.7 109.4 L428.6 130.0 L471.4 173.1 L514.3 195.2 L557.1 253.4 L600.0 266.9 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">2,954</span><div class="top" aria-hidden="true"><span>Davao del Sur, Cotabato</span><span>Major climb</span></div><div aria-hidden="true"><h3>Mt. Apo</h3><div class="local">Sandawa</div><dl><div><dt>Elevation</dt><dd>2,954 m</dd></div><div><dt>Difficulty</dt><dd>9 / 9</dd></div><div><dt>Distance</dt><dd title="Kapatagan Trail">17 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#3B4A55,#1E2A30)" href="/mountains/mt-pulag/" aria-label="Mt. Pulag, Benguet, 2,928 metres, difficulty 8 of 9, 6.5 kilometre Ambangeg Trail. Trails and details"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 261.9 L42.9 270.7 L85.7 239.4 L128.6 214.0 L171.4 149.9 L214.3 138.1 L257.1 109.1 L300.0 63.8 L342.9 35.9 L385.7 61.9 L428.6 86.1 L471.4 108.7 L514.3 151.5 L557.1 183.6 L600.0 229.7 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 250.4 L42.9 194.7 L85.7 189.0 L128.6 166.6 L171.4 124.3 L214.3 97.3 L257.1 61.0 L300.0 35.5 L342.9 62.8 L385.7 102.2 L428.6 103.0 L471.4 181.6 L514.3 172.2 L557.1 193.7 L600.0 242.0 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">2,928</span><div class="top" aria-hidden="true"><span>Benguet</span><span>Major climb</span></div><div aria-hidden="true"><h3>Mt. Pulag</h3><div class="local">Playground of the Gods</div><dl><div><dt>Elevation</dt><dd>2,928 m</dd></div><div><dt>Difficulty</dt><dd>8 / 9</dd></div><div><dt>Distance</dt><dd title="Ambangeg Trail">6.5 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#4A3426,#24190F)" href="/open.html?to=mountain/254587a8-d098-4f4f-9588-e4b28011df3c" aria-label="Mt. Guiting-Guiting, Romblon, 2,023 metres, difficulty 9 of 9, 11 kilometre San Fernando Trail. Open in Trekly"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 260.4 L42.9 260.7 L85.7 259.8 L128.6 253.4 L171.4 213.2 L214.3 212.6 L257.1 173.0 L300.0 145.6 L342.9 117.0 L385.7 99.0 L428.6 117.9 L471.4 149.9 L514.3 180.1 L557.1 234.5 L600.0 267.0 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 270.6 L42.9 261.3 L85.7 272.5 L128.6 212.7 L171.4 189.3 L214.3 170.3 L257.1 143.8 L300.0 111.6 L342.9 108.2 L385.7 143.8 L428.6 176.7 L471.4 184.6 L514.3 219.4 L557.1 252.7 L600.0 260.9 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">2,023</span><div class="top" aria-hidden="true"><span>Romblon</span><span>Major climb</span></div><div aria-hidden="true"><h3>Mt. Guiting-Guiting</h3><div class="local"></div><dl><div><dt>Elevation</dt><dd>2,023 m</dd></div><div><dt>Difficulty</dt><dd>9 / 9</dd></div><div><dt>Distance</dt><dd title="San Fernando Trail">11 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#2E4A36,#15281C)" href="/mountains/mt-ulap/" aria-label="Mt. Ulap, Benguet, 1,845 metres, difficulty 3 of 9, 13 kilometre Ampucao–Santa Fe Traverse. Trails and details"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 274.3 L42.9 272.9 L85.7 263.0 L128.6 224.5 L171.4 211.5 L214.3 194.8 L257.1 149.1 L300.0 121.9 L342.9 110.6 L385.7 135.2 L428.6 177.1 L471.4 205.2 L514.3 234.8 L557.1 240.1 L600.0 260.2 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 266.6 L42.9 266.1 L85.7 240.0 L128.6 186.3 L171.4 184.9 L214.3 154.8 L257.1 131.3 L300.0 109.8 L342.9 147.7 L385.7 173.1 L428.6 200.9 L471.4 244.8 L514.3 264.5 L557.1 262.3 L600.0 265.4 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">1,845</span><div class="top" aria-hidden="true"><span>Benguet</span><span>Minor climb</span></div><div aria-hidden="true"><h3>Mt. Ulap</h3><div class="local"></div><dl><div><dt>Elevation</dt><dd>1,845 m</dd></div><div><dt>Difficulty</dt><dd>3 / 9</dd></div><div><dt>Distance</dt><dd title="Ampucao–Santa Fe Traverse">13 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#3E3A33,#1C1A16)" href="/open.html?to=mountain/be71e807-3ee4-4c85-9995-6a0b77ab68d2" aria-label="Mt. Hibok-Hibok, Camiguin, 1,332 metres, difficulty 5 of 9, 7 kilometre Ardent Hot Springs Trail. Open in Trekly"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 267.8 L42.9 224.9 L85.7 206.2 L128.6 190.7 L171.4 152.0 L214.3 143.9 L257.1 164.0 L300.0 189.0 L342.9 210.8 L385.7 232.8 L428.6 262.3 L471.4 268.6 L514.3 275.4 L557.1 272.5 L600.0 272.2 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 260.0 L42.9 273.8 L85.7 271.4 L128.6 256.2 L171.4 236.0 L214.3 239.7 L257.1 193.2 L300.0 161.3 L342.9 133.9 L385.7 177.5 L428.6 193.4 L471.4 229.5 L514.3 226.4 L557.1 268.9 L600.0 259.4 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">1,332</span><div class="top" aria-hidden="true"><span>Camiguin</span><span>Moderate</span></div><div aria-hidden="true"><h3>Mt. Hibok-Hibok</h3><div class="local">Catarman Volcano</div><dl><div><dt>Elevation</dt><dd>1,332 m</dd></div><div><dt>Difficulty</dt><dd>5 / 9</dd></div><div><dt>Distance</dt><dd title="Ardent Hot Springs Trail">7 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#45503A,#22281C)" href="/open.html?to=mountain/a1000001-0000-4000-8000-000000000019" aria-label="Mt. Maculot, Batangas, 957 metres, difficulty 4 of 9, 5 kilometre Summit Trail. Open in Trekly"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 263.3 L42.9 270.0 L85.7 273.5 L128.6 272.5 L171.4 249.4 L214.3 226.2 L257.1 185.2 L300.0 166.2 L342.9 173.5 L385.7 216.1 L428.6 224.7 L471.4 245.6 L514.3 271.0 L557.1 274.6 L600.0 262.4 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 273.5 L42.9 263.2 L85.7 264.5 L128.6 249.0 L171.4 221.5 L214.3 187.4 L257.1 152.3 L300.0 185.9 L342.9 216.1 L385.7 238.9 L428.6 258.1 L471.4 267.5 L514.3 273.2 L557.1 271.1 L600.0 267.6 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">957</span><div class="top" aria-hidden="true"><span>Batangas</span><span>Minor climb</span></div><div aria-hidden="true"><h3>Mt. Maculot</h3><div class="local"></div><dl><div><dt>Elevation</dt><dd>957 m</dd></div><div><dt>Difficulty</dt><dd>4 / 9</dd></div><div><dt>Distance</dt><dd title="Summit Trail">5 km</dd></div></dl></div></a>
+      <a class="plate" style="background:linear-gradient(170deg,#5A5A3A,#2C2C1A)" href="/mountains/mt-batulao/" aria-label="Mt. Batulao, Batangas, 811 metres, difficulty 2 of 9, 7 kilometre Old–New Traverse. Trails and details"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 271.0 L42.9 258.7 L85.7 260.9 L128.6 261.3 L171.4 266.3 L214.3 261.2 L257.1 221.3 L300.0 213.6 L342.9 188.6 L385.7 182.5 L428.6 211.2 L471.4 240.4 L514.3 268.9 L557.1 260.2 L600.0 275.2 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 263.3 L42.9 270.0 L85.7 273.5 L128.6 272.5 L171.4 258.3 L214.3 235.1 L257.1 194.1 L300.0 175.1 L342.9 182.4 L385.7 225.0 L428.6 233.6 L471.4 254.5 L514.3 271.0 L557.1 274.6 L600.0 262.4 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">811</span><div class="top" aria-hidden="true"><span>Batangas</span><span>Easy</span></div><div aria-hidden="true"><h3>Mt. Batulao</h3><div class="local"></div><dl><div><dt>Elevation</dt><dd>811 m</dd></div><div><dt>Difficulty</dt><dd>2 / 9</dd></div><div><dt>Distance</dt><dd title="Old–New Traverse">7 km</dd></div></dl></div></a>
+      <a class="plate wide" style="background:linear-gradient(170deg,#2C4436,#142219)" href="/mountains/mt-pico-de-loro/" aria-label="Mt. Pico de Loro, Cavite, 688 metres, difficulty 3 of 9, 9 kilometre Maragondon Trail. Trails and details"><div class="art" aria-hidden="true"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L0.0 264.5 L42.9 266.5 L85.7 274.7 L128.6 255.1 L171.4 219.0 L214.3 190.2 L257.1 189.3 L300.0 218.4 L342.9 248.5 L385.7 268.3 L428.6 260.5 L471.4 262.8 L514.3 263.9 L557.1 266.8 L600.0 269.2 L600 300Z" fill="rgba(255,255,255,.06)"/><path d="M0 300 L0.0 274.7 L42.9 259.7 L85.7 269.4 L128.6 264.8 L171.4 273.8 L214.3 268.9 L257.1 241.4 L300.0 224.6 L342.9 197.5 L385.7 192.3 L428.6 224.7 L471.4 252.4 L514.3 259.2 L557.1 263.2 L600.0 274.5 L600 300Z" fill="rgba(0,0,0,.35)"/></svg></div><span class="elev" aria-hidden="true">688</span><div class="top" aria-hidden="true"><span>Cavite</span><span>Minor climb</span></div><div aria-hidden="true"><h3>Mt. Pico de Loro</h3><div class="local">Parrot’s Beak</div><dl><div><dt>Elevation</dt><dd>688 m</dd></div><div><dt>Difficulty</dt><dd>3 / 9</dd></div><div><dt>Distance</dt><dd title="Maragondon Trail">9 km</dd></div></dl></div></a>
+    </div>
     <div class="mtn-foot">
       <span>Difficulty uses Trekly’s 1–9 scale. Distance is for the trail named on each card. Always check access rules, permits and weather before you go.</span>
-      <a class="link-arrow right" data-dl data-suffix="_mtn" href="/app/">See all mountains in the app</a>
+      <a class="link-arrow right" href="/mountains/">See all mountains</a>
     </div>
   </div>
 </section>
@@ -417,7 +440,7 @@
   <div class="wrap">
     <div class="head">
       <div><h2 class="display">Upcoming hikes</h2></div>
-      <p>Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly.</p>
+      <p>Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly. <a href="/trips/" style="color:inherit">See all trips and how to join</a></p>
     </div>
     <div id="hike-box" aria-live="polite">
       <div class="empty">
@@ -543,7 +566,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Trekly, made in the Philippines</span>
-    <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@treklytrail.com">support@treklytrail.com</a></nav>
+    <nav aria-label="Footer"><a href="/mountains/">Mountains</a><a href="/trips/">Hiking trips</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/guides/">Hiking guides</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@treklytrail.com">support@treklytrail.com</a></nav>
   </div>
 </footer>
 
@@ -553,26 +576,8 @@
 var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var SRC = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 30);
 
-// Real app screens, in the order of the story. Files live in /shots/ and come from the current app build.
-var SHOTS = [
-  { img: 'explore', title: 'Explore 100+ mountains', text: 'Search by name or browse by region and difficulty. Each mountain shows its elevation, typical duration and whether you need a permit.', tags: ['Explore', 'Beginner filter'], alt: 'The Explore screen listing Philippine mountains' },
-  { img: 'mountain', title: 'Know the mountain before you go', text: 'Difficulty, trails, weather and summit conditions, plus reports from hikers who were just there.', tags: ['Mountain details', 'Trail information'], alt: 'A mountain page in Trekly with difficulty and weather' },
-  { img: 'trips', title: 'Plan the hike, or join one', text: 'Plan a Crew Hike with friends, or reserve a slot on a trip posted by an organizer. Your hikes and reservations stay in one place.', tags: ['Crew Hikes', 'Organizer trips', 'My Trips'], alt: 'The Trips screen in Trekly with a planned crew hike' },
-  { img: 'record', title: 'Record every step', text: 'GPS tracking with distance, time and elevation that keeps going while your phone is locked, and maps you can save for places with no signal.', tags: ['Activity tracking', 'Offline maps'], alt: 'Recording a hike in Trekly with time, distance and elevation' },
-  { img: 'map', title: 'Every mountain on one map', text: 'See the mountains near you on the map, open any of them for details, or start recording right from there.', tags: ['Map', 'Nearby mountains'], alt: 'The Trekly map of the Philippines with mountain pins' }
-];
-
-// Featured mountains, copied from Trekly's mountain data (name, province, elevation, 1–9 difficulty, one trail's length).
-var MOUNTAINS = [
-  { id: 'a1000001-0000-4000-8000-000000000023', slug: 'mt-apo', name: 'Mt. Apo', local: 'Sandawa', where: 'Davao del Sur, Cotabato', elev: 2954, diff: 9, label: 'Major climb', km: 17, trail: 'Kapatagan Trail', wide: true, seed: 3, tone: ['#2F3A2C', '#1A221B'] },
-  { id: 'a1000001-0000-4000-8000-000000000007', slug: 'mt-pulag', name: 'Mt. Pulag', local: 'Playground of the Gods', where: 'Benguet', elev: 2928, diff: 8, label: 'Major climb', km: 6.5, trail: 'Ambangeg Trail', seed: 7, tone: ['#3B4A55', '#1E2A30'] },
-  { id: '254587a8-d098-4f4f-9588-e4b28011df3c', name: 'Mt. Guiting-Guiting', local: '', where: 'Romblon', elev: 2023, diff: 9, label: 'Major climb', km: 11, trail: 'San Fernando Trail', seed: 11, tone: ['#4A3426', '#24190F'] },
-  { id: 'a1000001-0000-4000-8000-000000000010', slug: 'mt-ulap', name: 'Mt. Ulap', local: '', where: 'Benguet', elev: 1845, diff: 3, label: 'Minor climb', km: 13, trail: 'Ampucao–Santa Fe Traverse', seed: 5, tone: ['#2E4A36', '#15281C'] },
-  { id: 'be71e807-3ee4-4c85-9995-6a0b77ab68d2', name: 'Mt. Hibok-Hibok', local: 'Catarman Volcano', where: 'Camiguin', elev: 1332, diff: 5, label: 'Moderate', km: 7, trail: 'Ardent Hot Springs Trail', seed: 13, tone: ['#3E3A33', '#1C1A16'] },
-  { id: 'a1000001-0000-4000-8000-000000000019', name: 'Mt. Maculot', local: '', where: 'Batangas', elev: 957, diff: 4, label: 'Minor climb', km: 5, trail: 'Summit Trail', seed: 2, tone: ['#45503A', '#22281C'] },
-  { id: 'a1000001-0000-4000-8000-000000000018', slug: 'mt-batulao', name: 'Mt. Batulao', local: '', where: 'Batangas', elev: 811, diff: 2, label: 'Easy', km: 7, trail: 'Old–New Traverse', seed: 9, tone: ['#5A5A3A', '#2C2C1A'] },
-  { id: 'a3000001-0000-4000-8000-000000000007', slug: 'mt-pico-de-loro', name: 'Mt. Pico de Loro', local: 'Parrot’s Beak', where: 'Cavite', elev: 688, diff: 3, label: 'Minor climb', km: 9, trail: 'Maragondon Trail', wide: true, seed: 17, tone: ['#2C4436', '#142219'] }
-];
+// Mountains with a closure on file. Filled in by scripts/seo/generate_pages.py.
+var CLOSED = {"a1000001-0000-4000-8000-000000000001":1,"a1000001-0000-4000-8000-000000000002":1,"a1000001-0000-4000-8000-000000000004":1,"a1000001-0000-4000-8000-000000000017":1};
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -586,13 +591,6 @@ function tagDownloads(root) {
 // ---------- Showcase ----------
 (function () {
   var steps = document.getElementById('steps'), stage = document.getElementById('stage');
-  steps.innerHTML = SHOTS.map(function (s, i) {
-    return '<li class="step" data-i="' + i + '"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
-      '<div class="phone"><div class="screen"><img src="shots/' + s.img + '.jpg" alt="' + esc(s.alt) + '" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>';
-  }).join('');
-  stage.innerHTML = SHOTS.map(function (s, i) {
-    return '<img src="shots/' + s.img + '.jpg" alt="" width="645" height="1398" decoding="async"' + (i ? ' loading="lazy"' : ' class="on"') + '>';
-  }).join('');
   var imgs = stage.querySelectorAll('img');
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
@@ -605,39 +603,13 @@ function tagDownloads(root) {
   steps.querySelectorAll('.step').forEach(function (s) { io.observe(s); });
 })();
 
-// ---------- Mountain plates (the artwork is drawn, not a photo) ----------
-(function () {
-  function ridge(seed, elev, w, h) {
-    // A simple ridge from a seed; taller mountains get a higher peak.
-    var pts = [], n = 14, peak = 0.25 + (elev / 2954) * 0.6, r = seed;
-    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
-    var px = 0.35 + rnd() * 0.3;
-    for (var i = 0; i <= n; i++) {
-      var x = i / n, d = Math.abs(x - px), base = Math.max(0.08, peak - d * (1.1 + rnd() * 0.5));
-      pts.push((x * w).toFixed(1) + ' ' + (h - (base + rnd() * 0.06) * h).toFixed(1));
-    }
-    return 'M0 ' + h + ' L' + pts.join(' L') + ' L' + w + ' ' + h + 'Z';
-  }
-  var box = document.getElementById('plates'), w = 600, h = 300;
-  box.innerHTML = MOUNTAINS.map(function (m, i) {
-    var elev = m.elev.toLocaleString('en-PH');
-    return '<a class="plate' + (m.wide ? ' wide' : '') + '" style="background:linear-gradient(170deg,' + m.tone[0] + ',' + m.tone[1] + ')" href="' + (m.slug ? '/mountains/' + m.slug + '/' : '/open.html?to=mountain/' + m.id) + '" aria-label="' + esc(m.name + ', ' + m.where + ', ' + elev + ' metres, difficulty ' + m.diff + ' of 9, ' + m.km + ' kilometre ' + m.trail + (m.slug ? '. Trails and details' : '. Open in Trekly')) + '">' +
-      '<div class="art" aria-hidden="true"><svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path d="' + ridge(m.seed + 7, m.elev, w, h) + '" fill="rgba(255,255,255,.06)"/><path d="' + ridge(m.seed, m.elev, w, h) + '" fill="rgba(0,0,0,.35)"/></svg></div>' +
-      '<span class="elev" aria-hidden="true">' + elev + '</span>' +
-      '<div class="top" aria-hidden="true"><span>' + esc(m.where) + '</span><span>' + esc(m.label) + '</span></div>' +
-      '<div aria-hidden="true"><h3>' + esc(m.name) + '</h3><div class="local">' + esc(m.local) + '</div>' +
-      '<dl><div><dt>Elevation</dt><dd>' + elev + ' m</dd></div><div><dt>Difficulty</dt><dd>' + m.diff + ' / 9</dd></div><div><dt>Distance</dt><dd title="' + esc(m.trail) + '">' + m.km + ' km</dd></div></dl></div>' +
-      '</a>';
-  }).join('');
-})();
-
 // ---------- Upcoming hikes: published, future trips only, straight from Trekly ----------
 (function () {
   var cfg = window.TREKLY || {};
   if (!cfg.url || !cfg.anonKey || !window.fetch) return;
   var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // today in the Philippines
   var h = { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey };
-  var q = cfg.url + '/rest/v1/hike_listings?select=id,title,mountain_name,province,municipality,hike_date,difficulty,max_group_size,booked_count' +
+  var q = cfg.url + '/rest/v1/hike_listings?select=id,title,mountain_id,mountain_name,province,municipality,hike_date,difficulty,max_group_size,booked_count' +
     '&status=eq.published&hike_date=gte.' + today + '&order=hike_date.asc&limit=6';
   fetch(q, { headers: h }).then(function (r) { return r.ok ? r.json() : []; }).then(function (trips) {
     if (!Array.isArray(trips) || !trips.length) return;
@@ -649,7 +621,7 @@ function tagDownloads(root) {
           var place = [t.municipality, t.province].map(function (x) { return String(x || '').trim(); }).filter(function (x, i, all) { return x && all.indexOf(x) === i; }).join(', ');
           return '<li><a href="/open.html?to=trip/' + esc(t.id) + '">' +
             '<div class="hike-date"><b>' + d.getDate() + '</b><span>' + M[d.getMonth()] + ' ' + d.getFullYear() + '</span></div>' +
-            '<div class="hike-title"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc(place) + '</span></div>' +
+            '<div class="hike-title"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc(place) + (CLOSED[t.mountain_id] ? '. Trail closure reported, ask the organizer first.' : '') + '</span></div>' +
             '<div class="hike-meta">' + esc(t.difficulty ? String(t.difficulty).replace(/^./, function (c) { return c.toUpperCase(); }) : '') + '</div>' +
             '<div class="hike-slots">' + (left === null ? '' : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</div>' +
             '</a></li>';
