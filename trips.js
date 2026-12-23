@@ -31,7 +31,7 @@
     }
     return t.is_overnight ? 'Overnight' : 'Day hike';
   }
-  var q = '/rest/v1/hike_listings?select=id,title,mountain_id,extra_mountain_ids,mountain_name,province,hike_date,return_date,is_overnight,price_per_person,max_group_size,booked_count' +
+  var q = '/rest/v1/hike_listings?select=id,title,mountain_id,extra_mountain_ids,mountain_name,province,hike_date,return_date,is_overnight,max_group_size,booked_count' +
     '&status=eq.published&hike_date=gte.' + today + '&order=hike_date.asc&limit=60' +
     (ids.length ? '&or=(mountain_id.in.(' + ids.join(',') + '),extra_mountain_ids.ov.{' + ids.join(',') + '})' : '');
   fetch(cfg.url + q, { headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (trips) {
@@ -42,8 +42,8 @@
       return '<li data-trip-date="' + esc(t.hike_date) + '"><a href="/open.html?to=trip/' + esc(t.id) + '"><div class="d"><b>' + (+d[2]) + '</b><span>' + M[d[1] - 1] + ' ' + d[0] + '</span></div>' +
         '<div class="t"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc([t.province, length(t)].filter(Boolean).join(', ')) + '</span>' +
         (warn ? '<span class="tag">Trail closure reported. Ask the organizer first.</span>' : '') + '</div>' +
-        '<div class="p"><b>' + (t.price_per_person ? '₱' + Number(t.price_per_person).toLocaleString('en-US') : 'Price in app') + '</b><span>' +
-        (left === null ? (t.price_per_person ? 'per person' : '') : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</span></div></a></li>';
+        // No prices in trip lists (owner, 2026-12-23): the price is on the trip page in the app, next to what it covers.
+        '<div class="p"><span>' + (left === null ? 'Open for details' : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</span></div></a></li>';
     }).join('');
     showEmpty();
     if (note) note.textContent = 'Live from Trekly. Open a trip for its full details.';
