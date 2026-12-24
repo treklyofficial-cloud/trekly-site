@@ -42,8 +42,12 @@
 </main>
 <script>
   // Only places the emails link to; anything else opens Explore.
-  var to = new URLSearchParams(location.search).get('to') || '';
-  if (/^(explore|organize|(trip|mountain|user)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(to)) {
+  var q = new URLSearchParams(location.search), to = q.get('to') || '';
+  // A trip link someone shared: the trip now has its own page, which anyone can read without the app.
+  var shared = /^trip\/([0-9a-f]{8})-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.exec(to);
+  if (shared && q.get('src') === 'share_trip') {
+    location.replace('/t/' + shared[1].toLowerCase() + '/?src=share_trip');
+  } else if (/^(explore|organize|(trip|mountain|user)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(to)) {
     var link = document.getElementById('open');
     link.href = 'trekly://' + to;
     location.href = link.href;

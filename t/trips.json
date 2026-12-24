@@ -1,0 +1,40 @@
+{
+ "trips": {
+  "3020c51f": {
+   "card": "c0d84e06359df361",
+   "date": "2026-12-26",
+   "id": "3020c51f-c7b0-4e03-b827-4d60607fa750",
+   "organizer": "Harmony Escape",
+   "place": "Mt Makalarayap",
+   "state": "open",
+   "updated": "2026-12-10"
+  },
+  "3a63cc3f": {
+   "card": "3b4c9b6f3a1b3208",
+   "date": "2027-02-10",
+   "id": "3a63cc3f-b8d4-4dc6-89b5-0447af2f3681",
+   "organizer": "Maw",
+   "place": "Mt. Madja-as",
+   "state": "open",
+   "updated": "2026-12-10"
+  },
+  "787bebb4": {
+   "card": "2cf70ce69e51da42",
+   "date": "2027-01-09",
+   "id": "787bebb4-a51e-4799-9e9b-2beb985be1b9",
+   "organizer": "Sanie",
+   "place": "Mount Daat",
+   "state": "open",
+   "updated": "2026-12-15"
+  },
+  "fb07c5d7": {
+   "card": "b87e89fdcf40fa89",
+   "date": "2027-02-26",
+   "id": "fb07c5d7-9fa3-47bd-8b59-49d7ace651d9",
+   "organizer": "Sanie",
+   "place": "Mt. Talinis",
+   "state": "open",
+   "updated": "2026-12-10"
+  }
+ }
+}

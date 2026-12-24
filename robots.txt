@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://treklytrail.com/sitemap.xml
+Sitemap: https://treklytrail.com/t/sitemap.xml

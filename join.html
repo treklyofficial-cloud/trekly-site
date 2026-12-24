@@ -37,24 +37,63 @@
   .code strong { font-size: 32px; letter-spacing: 6px; font-weight: 900; }
   a.btn { display: block; background: var(--orange); color: var(--forest); text-decoration: none; font-weight: 900; font-size: 18px; padding: 16px; border-radius: 16px; margin-bottom: 12px; }
   a.alt { display: block; color: var(--gold); font-weight: 700; text-decoration: none; padding: 10px; }
+  a.btn.quiet { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.22); }
+  .who { font-size: 15px; color: rgba(255,255,255,.7); margin: -12px 0 22px; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  /* Buttons for other devices are hidden once the script knows the device; without the script all of them show. */
+  [data-os=ios] [data-for]:not([data-for~=ios]), [data-os=android] [data-for]:not([data-for~=android]), [data-os=desktop] [data-for]:not([data-for~=desktop]) { display: none; }
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="logo-white.png" alt="Trekly" width="120" height="41">
-  <h1>You're invited to a crew hike</h1>
-  <p>Open Trekly to see the plan, who's going, and the packing list.</p>
+  <h1 id="title">You're invited to a crew hike</h1>
+  <p id="lede">Open Trekly to see the plan, who's going, and the packing list.</p>
+  <p class="who" id="who" hidden></p>
   <div class="code" id="codebox" hidden><small>Your crew code</small><strong id="code"></strong></div>
-  <a class="btn" id="open" href="trekly://crew">Open in Trekly</a>
-  <a class="alt" href="/app/?src=crew_invite">Don't have Trekly yet? Download it free</a>
+  <a class="btn" id="open" data-for="ios" href="trekly://crew">Open in Trekly</a>
+  <a class="alt" id="get" data-for="ios desktop" href="/app/?src=crew_invite">Don't have Trekly yet? Download it free</a>
+  <a class="btn quiet" data-for="android" href="/?src=crew_invite#android">Tell me when Trekly is on Android</a>
+  <p class="who" data-for="android">Trekly is on iPhone for now. Ask your friend for the plan in the meantime.</p>
 </main>
+<script src="/config.js"></script>
+<script src="/analytics.js" defer></script>
 <script>
+  var ua = navigator.userAgent || '';
+  document.documentElement.setAttribute('data-os', /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop');
+
   var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   if (c) {
     document.getElementById('code').textContent = c;
     document.getElementById('codebox').hidden = false;
     document.getElementById('open').href = 'trekly://crew/' + c;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#open');
+    if (a && window.gtag) window.gtag('event', 'open_in_app_click', { link_target: 'crew', page_path: location.pathname, transport_type: 'beacon' });
+  }, true);
+
+  // Who invited you, where and when. Trekly answers only with the inviter's first name, the destination, the date and
+  // how many are going. If it does not answer (older server, no connection, wrong code) the page stays as it is.
+  var cfg = window.TREKLY || {};
+  if (c && cfg.url && cfg.anonKey && window.fetch) {
+    fetch(cfg.url + '/rest/v1/rpc/crew_invite_preview', {
+      method: 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: c })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      if (!v || !v.destination || !v.hike_date) return;
+      var p = String(v.hike_date).split('-'), d = new Date(Date.UTC(+p[0], p[1] - 1, +p[2]));
+      var when = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + (+p[2]) + ' ' +
+        ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p[1] - 1];
+      document.getElementById('title').textContent = (v.host ? v.host + ' invited you to ' : "You're invited to ") + v.destination;
+      document.getElementById('lede').textContent = when + '. Open Trekly to see the plan, who\u2019s going, and the packing list.';
+      if (v.going > 0) {
+        var who = document.getElementById('who');
+        who.textContent = v.going + (v.going === 1 ? ' person is going' : ' people are going');
+        who.hidden = false;
+      }
+    }).catch(function () { /* keep the page as it is */ });
   }
 </script>
 </body>

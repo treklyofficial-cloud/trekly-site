@@ -29,15 +29,22 @@
   .small { margin-top: 26px; font-size: 14px; color: rgba(255,255,255,.7); }
   .small a { color: inherit; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  /* A trip address whose page is not built yet is filled in by /t/trip.js; these hide the buttons for other devices. */
+  [data-os=ios] [data-for]:not([data-for~=ios]), [data-os=android] [data-for]:not([data-for~=android]), [data-os=desktop] [data-for]:not([data-for~=desktop]) { display: none; }
 </style>
 </head>
 <body>
 <main>
   <a href="/" aria-label="Trekly home"><img class="logo" src="/logo-white.png" alt="Trekly" width="120" height="41"></a>
+  <div data-trip-fallback>
   <h1>This trail ends here</h1>
   <p>The page you were looking for isn’t on Trekly. It may have moved, or the link may be wrong.</p>
   <a class="btn main" href="/">Go to the home page</a>
   <a class="btn" href="/support">Get help</a>
+  </div>
 </main>
+<script src="/config.js" defer></script>
+<script src="/t/trip.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

@@ -39,7 +39,7 @@
     list.innerHTML = trips.map(function (t) {
       var d = t.hike_date.split('-'), left = t.max_group_size ? Math.max(0, t.max_group_size - (t.booked_count || 0)) : null;
       var warn = [t.mountain_id].concat(t.extra_mountain_ids || []).some(function (id) { return closed[id]; });
-      return '<li data-trip-date="' + esc(t.hike_date) + '"><a href="/open.html?to=trip/' + esc(t.id) + '"><div class="d"><b>' + (+d[2]) + '</b><span>' + M[d[1] - 1] + ' ' + d[0] + '</span></div>' +
+      return '<li data-trip-date="' + esc(t.hike_date) + '"><a href="/t/' + esc(String(t.id).slice(0, 8)) + '/"><div class="d"><b>' + (+d[2]) + '</b><span>' + M[d[1] - 1] + ' ' + d[0] + '</span></div>' +
         '<div class="t"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc([t.province, length(t)].filter(Boolean).join(', ')) + '</span>' +
         (warn ? '<span class="tag">Trail closure reported. Ask the organizer first.</span>' : '') + '</div>' +
         // No prices in trip lists (owner, 2026-12-23): the price is on the trip page in the app, next to what it covers.

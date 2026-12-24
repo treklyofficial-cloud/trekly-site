@@ -1,0 +1,60 @@
+# Rebuilds the trip pages (/t/...) from Trekly's public trip data and publishes them if anything changed.
+# Runs once an hour, when started by hand (Actions tab, "Run workflow"), and when Trekly sends a
+# "trip-changed" signal after an organizer publishes or edits a trip.
+# It only ever touches the t/ folder. Every other page of the site is left alone.
+name: Trip pages
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trip-changed]
+
+permissions:
+  contents: write
+
+# One run at a time; a signal that arrives during a run waits for it instead of racing it.
+concurrency:
+  group: trip-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Picture and QR tools
+        run: pip install --quiet pillow segno
+
+      # The brand typeface for the preview cards. It is fetched here and never stored in this repository.
+      # If the download fails the cards are drawn in a system typeface, and the next run tries again.
+      - name: Brand typeface
+        run: |
+          mkdir -p "$RUNNER_TEMP/fonts"
+          if curl -fsSL --max-time 60 "https://api.fontshare.com/v2/fonts/download/satoshi" -o "$RUNNER_TEMP/satoshi.zip"; then
+            unzip -jo -q "$RUNNER_TEMP/satoshi.zip" '*.ttf' '*.otf' -d "$RUNNER_TEMP/fonts" || true
+          fi
+          ls "$RUNNER_TEMP/fonts" | head -20 || true
+          ls "$RUNNER_TEMP/fonts" | grep -q 'Satoshi-Black' || echo "::warning::Satoshi was not downloaded; new cards use a system typeface this run."
+
+      - name: Build trip pages
+        run: python3 scripts/build_trip_pages.py --fonts "$RUNNER_TEMP/fonts"
+
+      - name: Publish if anything changed
+        run: |
+          git add t
+          if git diff --cached --quiet; then
+            echo "No trip changes."
+            exit 0
+          fi
+          git config user.name "trekly-trip-pages"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Trip pages: update from published trips"
+          git push
