@@ -1,0 +1,1 @@
+const r=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,e=t=>r.test(t)?`https://treklytrail.com/t/${t.slice(0,8).toLowerCase()}/?src=org_web`:`https://treklytrail.com/open.html?to=trip%2F${t}`,o=t=>`https://treklytrail.com/open.html?to=user%2F${t}`;export{o as p,e as t};
