@@ -1,12 +1,11 @@
 {
  "trips": {
   "3020c51f": {
-   "card": "c0d84e06359df361",
    "date": "2026-12-26",
    "id": "3020c51f-c7b0-4e03-b827-4d60607fa750",
    "organizer": "Harmony Escape",
    "place": "Mt Makalarayap",
-   "state": "open",
+   "state": "ended",
    "updated": "2026-12-10"
   },
   "3a63cc3f": {
