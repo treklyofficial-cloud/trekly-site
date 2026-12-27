@@ -1,8 +1,62 @@
-# Website changes for review: 30-day discoverability fixes (2026-12-28)
+# Website changes for review (2026-12-28)
 
-Branch `claude/seo-30day` in `~/trekly-site-seo`, from main d1701b3. Not pushed, not published.
-Generator branch `claude/seo-30day-gen` in `~/Trekly-seo-gen` (commit 8026be8), from claude/organic-discovery 91c58a3.
-Every page fix is made in the generator or the trip builder first, so it survives the next rebuild.
+Branch `claude/seo-30day` in `~/trekly-site-seo`, from live main d1701b3 (still the live tip on 2026-12-28). Not pushed, not published.
+Generator branch `claude/seo-30day-gen` in `~/Trekly-seo-gen`, from claude/organic-discovery 91c58a3.
+Every page is made by the generator or the trip builder, so it survives the next rebuild.
+
+# Part 2: days 31 to 90
+
+## Counts
+
+| | Before | Now |
+|---|---|---|
+| Mountain pages | 28 | 131 (every approved mountain): 69 indexed, 62 noindex |
+| Area pages | 9 | 11 curated + 39 province and region hubs (13 indexed, 26 noindex) + 4 "beginner mountains near" city pages |
+| Guides | 5 | 8 |
+| Organizer pages | 1 | 3 |
+| URLs in the sitemaps | 55 | 121 (117 generated + 4 open trips) |
+| Pages checked by `check_pages.py` | 52 | 206, no problems |
+
+## New pages
+
+| Path | What it is |
+|---|---|
+| `/mountains/<slug>/` x 103 new | A page for every approved mountain. Thin records (short description and no full trail) or records that contradict themselves get a useful page with `noindex`, kept out of the sitemap. Each page now has: the closest mountains by distance (with km), more in the same province, similar difficulty in the same island group, best season with an FAQ, and links to its province, region and area pages. Very short descriptions (under 60 characters) are replaced by a plain sentence from the data, because too many were wrong. |
+| `/hiking/<province>/`, `/hiking/<region>/` x 39 | Province hubs (2 or more mountains) and region hubs (3 or more). Indexed only when 3 or more of their mountains are indexed. Regions use one spelling ("Western Visayas", not "Region VI (Western Visayas)"). Curated areas link down to them, and hubs link up. |
+| `/hiking/beginner-mountains-near-manila/`, `-cebu/`, `-bacolod/`, `-davao/` | Mountains rated 1 to 3 of 9 within 150 km of city hall, closest first, from the data. Straight-line km, says so, and marks mountains "on another island". Manila 31, Bacolod 13, Cebu 5, Davao 3. Also a "difficulty 4" step up and trips to those mountains. |
+| `/guides/join-a-hiking-trip/` | How to join a hiking trip: where to find one (including other sites such as Sama), what to check, how Request to join works (48 hours), paying the organizer directly, the fee line. |
+| `/guides/best-time-to-hike-philippines/` | PAGASA seasons (rainy June to November, dry December to May, cool and hot dry) and typhoon numbers (about 20 a year, peak July to October), plus counts from Trekly's best-season data. Sources: two PAGASA pages. |
+| `/guides/hiking-permits-philippines/` | Who sets the rules (NIPAS law RA 7586 and E-NIPAS RA 11038, management boards, towns), what you may be asked for, counts and examples from Trekly's permit data. Sources: the two laws on Lawphil. |
+| `/organizers/list-your-trips/` | "List your hiking trips for free": four steps, review and the 3-trip rule, join requests, Price on request, 3 live trip pages as samples. |
+| `/organizers/verification/` | "How Trekly verifies organizers": what organizers send, who sees the ID, yearly renewal, what the tick does and does not mean, what hikers should still check. |
+| `sitemap-pages.xml`, `sitemap-mountains.xml`, `sitemap-areas.xml`, `sitemap-guides.xml` | One sitemap per kind of page, each with lastmod. `sitemap.xml` is now an index of these plus `/t/sitemap.xml`. |
+| `scripts/build_cards.py` | Share pictures for mountain pages (`/cards/m/<slug>.png`, 1200 x 630, same design as the trip cards). Drawn by the hourly workflow, which has Pillow and the Satoshi font; until the first run, pages keep the general share picture. Tested in a scratch copy. |
+
+## Changed
+
+| Page or file | Change |
+|---|---|
+| `/guides/hiking-apps-philippines/` | Adds Strava, Wikiloc and Sama. Says plainly that Sama listed 71 open trips on 27 December against Trekly's 4, and that Trekly is not the right pick if you want many trips or to pay online. New FAQ: where to book a trip online. |
+| `/guides/what-to-bring-hiking/` | Title says "day and overnight checklist" (it already covered both). |
+| `/organizers/` | Verification and posting sections shortened, with links to the two new pages. Prices moved to list-your-trips. |
+| `/mountains/` | Lists all 131 by region, highest first, with links to every region and province hub. ItemList markup holds only indexed pages. |
+| `/hiking/beginner-friendly/` | All beginner-rated mountains (indexed first), plus links to the four city pages. |
+| `/` (home) | The 8 mountain cards open the mountain's page here instead of the app. "See all 131 mountain guides". Preloads the first screenshot (faster first paint). Android sign-up sends an event for analytics. |
+| Trip pages `/t/…/` | BreadcrumbList markup. Fixed `endDate`, which a code comment had swallowed in part 1. |
+| `support`, `privacy`, `delete-account` | BreadcrumbList markup. |
+| `404.html` | Adds "Find a mountain" and links to trips, beginner hikes, guides and organizers. Font no longer blocks the first paint. |
+| `robots.txt` | Points only at the sitemap index (which includes the trip sitemap). |
+| `analytics.js` | Seven events once a GA4 ID is set: adds `android_notify_signup`, `faq_open`, `outbound_click`. Still off until the ID is filled in. |
+| `scripts/build_trip_pages.py` | Refreshes trip lists in `/organizers/` sub pages too. |
+| `.github/workflows/trip-pages.yml` | Runs `build_cards.py` and commits `cards/`. |
+| Trip lists | The generator now writes the same "N slots left" text as the hourly builder, so publishing doesn't churn files. |
+
+## For the owner: data to fix in the admin
+
+- Five mountain descriptions name the wrong province. Their pages leave the description out and stay noindex until fixed: Mount Atok ("Misamis Oriental", record says Benguet), Mount Piapayungan ("Bukidnon", record Lanao del Sur), Mount Sinaka ("North Cotabato", record Davao City), Mount Nacolod ("Cebu", record Southern Leyte), Mount Anacuao ("Cagayan", record Aurora). List in `scripts/seo/areas.py` (DESC_PLACE); remove a name once fixed.
+- 62 mountains are noindex because the record is thin. Each one needs a description of 120+ characters or one trail with distance and jump-off point. The list with reasons is in `~/Trekly-seo-gen/scripts/seo/last-run.txt` after each run. Pages turn indexed by themselves on the next generate.
+
+# Part 1: 30-day fixes
 
 ## New pages and files
 
@@ -40,9 +94,16 @@ Every page fix is made in the generator or the trip builder first, so it survive
 
 - The Terms in `privacy.html` still say a 5% booking fee will apply once in-app payments start (no month given). That is legal text, so I left it. Say if you want it reworded to the new fee line.
 - The `claude/seo-aeo-pass` branch's social tags on support, privacy and delete-account were not ported (they are hand-made pages, not generator pages).
-- Three home mountain cards (Guiting-Guiting, Hibok-Hibok, Maculot) still open the app, because those mountains have no page yet.
+- (Fixed in part 2: all eight home mountain cards now open the mountain's page on this site.)
 
-## Checks run
+## Checks run (part 2)
+
+- `check_pages.py` on the generator output (202 pages, 117 sitemap URLs) and on this folder (206 pages, 121 sitemap URLs): no problems. Every JSON-LD block parses, every FAQPage matches the visible questions, every noindex page is out of the sitemap and every other page is in it.
+- Local server: all 126 sitemap entries (the index, 4 child sitemaps, `/t/sitemap.xml` and every URL in them) return 200, plus `/llms.txt`, `/robots.txt`, `/404.html` and two noindex pages.
+- Browser: thin mountain page, Bacolod city page, 404 page and home look right; home cards link to mountain pages; no console errors; layout shift 0.001.
+- `build_trip_pages.py` right after copying: writes nothing.
+
+## Checks run (part 1)
 
 - `check_pages.py` on the generator output and on this folder: 52 pages, 55 sitemap URLs, no problems. All JSON-LD parses.
 - Local server: all 55 sitemap URLs (main and trip sitemaps), `/llms.txt` and a WebP file return 200.

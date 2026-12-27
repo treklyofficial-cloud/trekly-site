@@ -49,9 +49,13 @@ jobs:
       - name: Build trip pages
         run: python3 scripts/build_trip_pages.py --fonts "$RUNNER_TEMP/fonts"
 
+      # Share pictures for the mountain pages, drawn only when a card is missing or its text changed.
+      - name: Mountain cards
+        run: python3 scripts/build_cards.py --fonts "$RUNNER_TEMP/fonts"
+
       - name: Publish if anything changed
         run: |
-          git add t trips hiking mountains organizers index.html
+          git add t trips hiking mountains organizers cards index.html
           if git diff --cached --quiet; then
             echo "No trip changes."
             exit 0

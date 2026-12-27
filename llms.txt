@@ -2,7 +2,7 @@
 
 > Trekly is a hiking app for the Philippines, built in Bacolod City. Hikers use it to find mountains, join trips from verified organizers and record hikes by GPS. Organizers use it to post trips and manage joiners. Free on iPhone; Android is coming. Free for hikers and organizers today. Protected payments are coming.
 
-Trekly has 130+ Philippine mountains in the app. This site has full guides for 28 of them, with trails, jump-off points, permits and closure notices with sources.
+Trekly has 130+ Philippine mountains in the app. This site has full guides for 131 of them, with trails, jump-off points, permits and closure notices with sources.
 
 ## Main pages
 
@@ -18,10 +18,26 @@ Trekly has 130+ Philippine mountains in the app. This site has full guides for 2
 - [Hiking in Cebu](https://treklytrail.com/hiking/cebu/)
 - [Hiking in Panay](https://treklytrail.com/hiking/panay/)
 - [Hiking in Benguet](https://treklytrail.com/hiking/benguet/)
+- [Hiking in Batangas](https://treklytrail.com/hiking/batangas/)
 - [Hiking in Rizal](https://treklytrail.com/hiking/rizal/)
+- [Hiking in Bukidnon](https://treklytrail.com/hiking/bukidnon/)
+- [Hiking in Quezon](https://treklytrail.com/hiking/quezon/)
 - [Hiking in Luzon](https://treklytrail.com/hiking/luzon/)
 - [Hiking in the Visayas](https://treklytrail.com/hiking/visayas/)
 - [Hiking in Mindanao](https://treklytrail.com/hiking/mindanao/)
+- [Hiking in Laguna](https://treklytrail.com/hiking/laguna/)
+- [Hiking in Negros Occidental](https://treklytrail.com/hiking/negros-occidental/)
+- [Hiking in Bicol Region](https://treklytrail.com/hiking/bicol-region/)
+- [Hiking in CALABARZON](https://treklytrail.com/hiking/calabarzon/)
+- [Hiking in Central Luzon](https://treklytrail.com/hiking/central-luzon/)
+- [Hiking in Central Visayas](https://treklytrail.com/hiking/central-visayas/)
+- [Hiking in Cordillera (CAR)](https://treklytrail.com/hiking/cordillera/)
+- [Hiking in Davao Region](https://treklytrail.com/hiking/davao-region/)
+- [Hiking in Eastern Visayas](https://treklytrail.com/hiking/eastern-visayas/)
+- [Hiking in MIMAROPA](https://treklytrail.com/hiking/mimaropa/)
+- [Hiking in Negros Island Region](https://treklytrail.com/hiking/negros-island-region/)
+- [Hiking in Northern Mindanao](https://treklytrail.com/hiking/northern-mindanao/)
+- [Hiking in SOCCSKSARGEN](https://treklytrail.com/hiking/soccsksargen/)
 - [Beginner-friendly hikes](https://treklytrail.com/hiking/beginner-friendly/)
 
 ## Guides
@@ -30,7 +46,10 @@ Trekly has 130+ Philippine mountains in the app. This site has full guides for 2
 - [What to bring on a hike](https://treklytrail.com/guides/what-to-bring-hiking/): A hiking checklist for the Philippines: what to pack for a day hike or overnight climb, how much water to carry, what to wear, and what to leave at home.
 - [Find hiking groups and organizers](https://treklytrail.com/guides/find-hiking-groups/): How to find a hiking group or organizer in the Philippines, what to check before you pay, the questions to ask, and what Trekly’s verified mark means.
 - [Hiking safety](https://treklytrail.com/guides/hiking-safety/): Hiking safety for the Philippines: when to cancel, PAGASA rainfall warnings, volcano alert levels, river crossings, heat, getting lost and who to call.
-- [Hiking apps compared](https://treklytrail.com/guides/hiking-apps-philippines/): Seven hiking apps for the Philippines compared, from AllTrails to Akyat, Bundok and Trekly: what each does well, which phones, and offline maps.
+- [Hiking apps compared](https://treklytrail.com/guides/hiking-apps-philippines/): Hiking apps and trip sites for the Philippines compared, from AllTrails and Strava to Akyat, Bundok, Sama and Trekly: what each does well and which phones.
+- [How to join a hiking trip](https://treklytrail.com/guides/join-a-hiking-trip/): How to join an organized hiking trip in the Philippines: where to find one, what to check before you pay, how joining works on Trekly, and how to get ready.
+- [Best time to hike](https://treklytrail.com/guides/best-time-to-hike-philippines/): The best months to hike in the Philippines: PAGASA’s dry and rainy seasons, the typhoon peak, and the best season Trekly lists for each mountain.
+- [Hiking permits](https://treklytrail.com/guides/hiking-permits-philippines/): How hiking permits, registration and fees work on Philippine mountains: protected areas, local registration, required guides, and how to check before you go.
 
 ## Contact
 

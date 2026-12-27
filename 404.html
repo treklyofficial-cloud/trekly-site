@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-PH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"></noscript>
 <style>
   :root { --forest: #032D23; --orange: #E8843D; --gold: #E8B84B; }
   * { box-sizing: border-box; }
@@ -28,6 +29,7 @@
   a.btn:hover { background: rgba(255,255,255,.16); } a.btn.main:hover { background: #F0954F; }
   .small { margin-top: 26px; font-size: 14px; color: rgba(255,255,255,.7); }
   .small a { color: inherit; }
+  nav.small { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   /* A trip address whose page is not built yet is filled in by /t/trip.js; these hide the buttons for other devices. */
   [data-os=ios] [data-for]:not([data-for~=ios]), [data-os=android] [data-for]:not([data-for~=android]), [data-os=desktop] [data-for]:not([data-for~=desktop]) { display: none; }
@@ -40,7 +42,9 @@
   <h1>This trail ends here</h1>
   <p>The page you were looking for isn’t on Trekly. It may have moved, or the link may be wrong.</p>
   <a class="btn main" href="/">Go to the home page</a>
+  <a class="btn" href="/mountains/">Find a mountain</a>
   <a class="btn" href="/support">Get help</a>
+  <nav class="small" aria-label="Popular pages"><a href="/trips/">Upcoming trips</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/guides/">Guides</a><a href="/organizers/">For organizers</a></nav>
   </div>
 </main>
 <script src="/config.js" defer></script>

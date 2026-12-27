@@ -9,7 +9,7 @@ Writes, inside this site folder:
   t/sitemap.xml                                       open trips only
 And refreshes the trip lists already in the site's pages, so the raw HTML that search engines and AI crawlers read
 never shows ended trips and always has the newest ones, with direct links to /t/<id>/:
-  trips/index.html, hiking/*/, mountains/*/, organizers/   every <div data-trips> list (same rows as trips.js)
+  trips/index.html, hiking/*/, mountains/*/, organizers/**   every <div data-trips> list (same rows as trips.js)
   index.html                                               the home page's "Upcoming hikes" (#hike-box)
 
 Only public data is read, with the same public key the website already uses (config.js). Nothing is invented:
@@ -532,7 +532,8 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
     schema = {
         '@context': 'https://schema.org', '@type': 'Event', '@id': SITE + path, 'url': SITE + path,
         'name': '%s hike, %s' % (place, nice_date(t['hike_date'], weekday=False)),
-        'startDate': t['hike_date'],   # date only: organizers' times are often the night before or overnight 'endDate': t.get('return_date') or t['hike_date'],
+        'startDate': t['hike_date'],   # date only: organizers' times are often the night before or overnight
+        'endDate': t.get('return_date') or t['hike_date'],
         'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'location': {'@type': 'Place', 'name': place, 'address': {k: v for k, v in address.items() if v}},
         'image': [image], 'description': summary(t, organizer),
@@ -546,8 +547,13 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
         schema['offers'] = {'@type': 'Offer', 'price': '%g' % float(t['price_per_person']), 'priceCurrency': 'PHP', 'url': SITE + path,
                             'availability': 'https://schema.org/SoldOut' if state == 'full' else 'https://schema.org/InStock'}
 
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u}
+        for i, (n, u) in enumerate([('Trekly', '/'), ('Hiking trips', '/trips/'), (schema['name'], path)])]}
+    del schema['@context']
+    graph = {'@context': 'https://schema.org', '@graph': [schema, crumbs]}
     body = '<div data-trip="%s" data-state="%s">%s</div>' % (e(t['id']), state, '\n'.join(p for p in parts if p))
-    return shell(path, title + ' | Trekly', desc, image, body, schema, index=(state != 'ended'), app_argument='trekly://trip/%s' % t['id'])
+    return shell(path, title + ' | Trekly', desc, image, body, graph, index=(state != 'ended'), app_argument='trekly://trip/%s' % t['id'])
 
 
 def ended_page(rec, reason):
@@ -726,7 +732,7 @@ BLOCK = re.compile(r'<div data-trips="([^"]*)" data-closed="([^"]*)"(?: data-lim
 def refresh_lists(out, trips, closed_ids):
     """Rewrites the trip lists in the site's other pages. A page is written only when its list changed."""
     changed = []
-    paths = [os.path.join(out, 'trips', 'index.html'), os.path.join(out, 'organizers', 'index.html')]
+    paths = [os.path.join(out, 'trips', 'index.html')] + sorted(glob.glob(os.path.join(out, 'organizers', '**', 'index.html'), recursive=True))
     paths += sorted(glob.glob(os.path.join(out, 'hiking', '*', 'index.html'))) + sorted(glob.glob(os.path.join(out, 'mountains', '*', 'index.html')))
     asof = 'Dates as of %s. Open a trip for its full details.' % nice_date(TODAY, weekday=False)
 
