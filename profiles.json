@@ -1,0 +1,12 @@
+{
+  "_how": "The one place for Trekly's social profiles. Paste the full https address of each real, active profile into its url, leave the rest empty, then run: python3 scripts/apply_profiles.py. Empty ones stay off the site. Never put a guessed address here.",
+  "app_store": "https://apps.apple.com/ph/app/id6841294982",
+  "profiles": [
+    {"name": "Facebook", "url": ""},
+    {"name": "Instagram", "url": ""},
+    {"name": "TikTok", "url": ""},
+    {"name": "YouTube", "url": ""},
+    {"name": "Threads", "url": ""},
+    {"name": "X", "url": ""}
+  ]
+}

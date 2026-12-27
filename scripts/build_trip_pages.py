@@ -7,6 +7,10 @@ Writes, inside this site folder:
   t/trips.json                                        what was written last time, so a trip that ends or is
                                                       withdrawn keeps a page that says so
   t/sitemap.xml                                       open trips only
+And refreshes the trip lists already in the site's pages, so the raw HTML that search engines and AI crawlers read
+never shows ended trips and always has the newest ones, with direct links to /t/<id>/:
+  trips/index.html, hiking/*/, mountains/*/, organizers/   every <div data-trips> list (same rows as trips.js)
+  index.html                                               the home page's "Upcoming hikes" (#hike-box)
 
 Only public data is read, with the same public key the website already uses (config.js). Nothing is invented:
 every fact on a page comes from a field the organizer filled in. A file is rewritten only when its content
@@ -22,6 +26,7 @@ Pillow the page uses the site's general share picture; without segno it leaves t
 """
 import argparse
 import datetime
+import glob
 import hashlib
 import html
 import io
@@ -33,12 +38,18 @@ import sys
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from apply_profiles import social_block  # noqa: E402
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://treklytrail.com'
+APP_ID = '6841294982'
 NAME_LINE = 'Trekly, the hiking app for the Philippines'
 
 # Owner decision, 2026-12-23: trip lists on the website show slots, not prices ("the price is on the trip page in
-# the app, next to what it covers"). The trip page follows that until the owner decides otherwise.
+# the app, next to what it covers"). The trip page follows that until the owner decides otherwise. The Event markup
+# gets "offers" only when the page shows a price. If this is turned on, add price_on_request to TRIP_COLUMNS: a trip
+# with Price on request shows no price and gets no offers.
 SHOW_PRICE = False
 
 # Bump when the page or card design changes, so every page is rewritten on the next run.
@@ -81,10 +92,12 @@ def load():
     """Published and finished trips, their organizers' public names and ID checks, and closed mountains."""
     trips = api('hike_listings?select=%s&status=in.(published,full,completed)&order=hike_date.asc' % TRIP_COLUMNS)
     gids = sorted({t['guide_id'] for t in trips if t.get('guide_id')})
-    names, checked = {}, {}
+    names, checked, kinds = {}, {}, {}
     if gids:
         for g in api('guide_profiles?select=id,display_name,organization_name&id=in.(%s)' % ','.join(gids)):
             names[g['id']] = (g.get('organization_name') or g.get('display_name') or '').strip()
+            # An organizer with a business or club name is an Organization; one who posts under their own name is a Person.
+            kinds[g['id']] = 'Organization' if (g.get('organization_name') or '').strip() else 'Person'
         for gid in gids:
             try:
                 trust = api('rpc/organizer_trust', {'p_guide': gid}) or {}
@@ -92,14 +105,15 @@ def load():
             except (urllib.error.URLError, ValueError):
                 checked[gid] = False     # unknown is shown as not checked
     mids = sorted({m for t in trips for m in [t.get('mountain_id')] + list(t.get('extra_mountain_ids') or []) if m})
-    closed = {}
+    closed, places = {}, {}
     if mids:
-        for m in api('mountains?select=id,name,is_restricted,restriction_reason&id=in.(%s)' % ','.join(mids)):
+        for m in api('mountains?select=id,name,is_restricted,restriction_reason,latitude,longitude&id=in.(%s)' % ','.join(mids)):
             if m.get('is_restricted'):
                 closed[m['id']] = (m.get('restriction_reason') or '').strip()
+            places[m['id']] = m
     # Test accounts never get a page (same rule as the mountain pages).
     trips = [t for t in trips if not re.search(r'\btest\b', names.get(t.get('guide_id'), ''), re.I)]
-    return trips, names, checked, closed
+    return trips, names, checked, closed, kinds, places
 
 
 # ------------------------------------------------------------------------------------------------- wording
@@ -192,16 +206,18 @@ NAV = """<a class="skip" href="#main">Skip to content</a>
       <li><a href="/hiking/beginner-friendly/">Beginner hikes</a></li>
       <li><a href="/trips/">Trips</a></li>
       <li><a href="/guides/">Guides</a></li>
-      <li><a href="/#organizers">For organizers</a></li>
+      <li><a href="/organizers/">For organizers</a></li>
     </ul></nav>
     <a class="btn btn-light" href="/app/?src=trip_nav">Download</a>
   </div>
 </header>"""
 
+# Same links as the footer in scripts/seo/generate_pages.py. The social links come from profiles.json.
 FOOTER = """<footer><div class="wrap">
   <span>© %d Trekly, made in the Philippines</span>
-  <nav aria-label="Footer"><a href="/mountains/">Mountains</a><a href="/trips/">Trips</a><a href="/guides/">Guides</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a></nav>
-</div></footer>""" % PH_NOW.year
+  <nav aria-label="Footer"><a href="/mountains/">Mountains</a><a href="/trips/">Trips</a><a href="/guides/">Guides</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/organizers/">For organizers</a><a href="/about/">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a></nav>
+  <!-- social:start -->%s<!-- social:end -->
+</div></footer>""" % (PH_NOW.year, social_block())
 
 TRIP_CSS = """
 .sub{font-size:20px;color:rgba(255,255,255,.86);margin:16px 0 0;max-width:62ch}
@@ -239,7 +255,7 @@ def base_css():
     return _BASE_CSS
 
 
-def shell(path, title, desc, image, body, schema, index):
+def shell(path, title, desc, image, body, schema, index, app_argument=None):
     url = SITE + path
     head = [
         '<!doctype html>', '<html lang="en-PH">', '<head>', '<meta charset="utf-8">',
@@ -260,6 +276,8 @@ def shell(path, title, desc, image, body, schema, index):
         '<meta name="twitter:description" content="%s">' % e(desc),
         '<meta name="twitter:image" content="%s">' % e(image),
         '<meta name="theme-color" content="#121512">',
+        # Safari's banner: "Open" goes straight to this trip in the app.
+        '<meta name="apple-itunes-app" content="app-id=%s%s">' % (APP_ID, ', app-argument=' + e(app_argument) if app_argument else ''),
         '<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="preconnect" href="https://api.fontshare.com">', '<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>',
         '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap" media="print" onload="this.media=\'all\'">',
@@ -273,12 +291,62 @@ def shell(path, title, desc, image, body, schema, index):
     return '\n'.join(x for x in head if x != '')
 
 
-def mountain_link(t):
-    """The mountain's own page on this site, when it has one."""
-    slug = slugify(place_name(t))
-    if slug and os.path.isfile(os.path.join(HERE, 'mountains', slug, 'index.html')):
-        return '/mountains/%s/' % slug
-    return None
+_SLUGS = None
+_AREAS = None
+BIG_AREAS = ('luzon', 'visayas', 'mindanao')
+
+
+def mountain_ids(t):
+    return [m for m in [t.get('mountain_id')] + list(t.get('extra_mountain_ids') or []) if m]
+
+
+def mountain_links(t):
+    """[(path, name)] for the trip's mountains that have a page on this site. mountains/index.json (written by the
+    SEO generator) maps mountain ids to pages; the place name is the fallback."""
+    global _SLUGS
+    if _SLUGS is None:
+        try:
+            with open(os.path.join(HERE, 'mountains', 'index.json'), encoding='utf-8') as f:
+                _SLUGS = json.load(f)
+        except (OSError, ValueError):
+            _SLUGS = {}
+    out = []
+    for mid in mountain_ids(t):
+        slug = _SLUGS.get(mid)
+        if slug and os.path.isfile(os.path.join(HERE, 'mountains', slug, 'index.html')) and ('/mountains/%s/' % slug) not in [p for p, _ in out]:
+            out.append(('/mountains/%s/' % slug, None))
+    if not out:
+        slug = slugify(place_name(t))
+        if slug and os.path.isfile(os.path.join(HERE, 'mountains', slug, 'index.html')):
+            out.append(('/mountains/%s/' % slug, None))
+    return out
+
+
+def areas():
+    """{slug: (label, set of mountain ids)} from the area pages' own trip lists (data-trips holds the area's mountains)."""
+    global _AREAS
+    if _AREAS is None:
+        _AREAS = {}
+        for path in sorted(glob.glob(os.path.join(HERE, 'hiking', '*', 'index.html'))):
+            slug = os.path.basename(os.path.dirname(path))
+            with open(path, encoding='utf-8') as f:
+                s = f.read()
+            h1 = re.search(r'<h1>(.*?)</h1>', s)
+            ids = re.search(r'<div data-trips="([^"]*)"', s)
+            if h1 and ids and ids.group(1):
+                _AREAS[slug] = (html.unescape(h1.group(1)), set(ids.group(1).split(',')))
+    return _AREAS
+
+
+def area_links(t):
+    """[(path, label)]: the specific area first (Negros, Rizal), then the island group. Falls back to the province name."""
+    mids = set(mountain_ids(t))
+    hit = [(s, a[0]) for s, a in areas().items() if mids & a[1]]
+    if not hit:
+        prov = clean(t.get('province')).lower()
+        hit = [(s, a[0]) for s, a in areas().items() if prov and s not in BIG_AREAS and s.replace('-', ' ') in prov]
+    hit.sort(key=lambda x: x[0] in BIG_AREAS)
+    return [('/hiking/%s/' % s, label) for s, label in hit]
 
 
 def qr_svg(url):
@@ -295,7 +363,53 @@ def section(heading, inner):
     return '<section><div class="wrap"><h2>%s</h2>%s</div></section>' % (e(heading), inner) if inner else ''
 
 
-def trip_page(t, organizer, checked, closed_reason, has_card):
+def shouting(text):
+    """Mostly capital letters, like many inclusions lists."""
+    letters = [c for c in text if c.isalpha()]
+    return len(letters) > 20 and sum(c.isupper() for c in letters) / len(letters) > 0.6
+
+
+def summary(t, organizer):
+    """One plain sentence about the trip, for the Event markup."""
+    place, where, length = place_name(t), clean(t.get('province')), trip_length(t)
+    if length == 'Day hike':
+        kind = 'A day hike'
+    elif length == 'Overnight':
+        kind = 'An overnight hike'
+    else:
+        kind = 'A %s hike' % re.sub(r'(\d+) days?, (\d+) nights?', r'\1-day, \2-night', length)
+    out = '%s to %s%s on %s%s.' % (kind, place, ' in ' + where if where else '', nice_date(t['hike_date'], weekday=False),
+                                    ', organized by ' + organizer if organizer else '')
+    meet = ', '.join(x for x in [clean(t.get('meeting_location')), clock(t.get('assembly_time'))] if x)
+    if meet:
+        out += ' Meet-up: %s.' % meet.rstrip('.')
+    text = clean(t.get('description'))
+    if text and not shouting(text):
+        out += ' ' + text
+    if len(out) > 300:
+        out = out[:297].rsplit(' ', 1)[0] + '...'
+    return out
+
+
+def meta_description(t, organizer):
+    """"Mt X hike on DATE with ORG: length, meet-up TOWN, N slots left. Join on Trekly." Parts drop off to fit 160."""
+    place, length = place_name(t), trip_length(t)
+    meet = clean(t.get('meeting_location'))
+    if len(meet) > 40:
+        meet = meet.split(',')[0].strip()
+    slots = slots_text(t)
+    head = '%s hike on %s%s' % (place, nice_date(t['hike_date']), ' with ' + organizer if organizer else '')
+    parts = [length.lower() if length != 'Day hike' else 'day hike', 'meet-up ' + meet if meet and len(meet) <= 40 else '',
+             slots.lower() if slots != 'Open' else '']
+    parts = [x for x in parts if x]
+    while True:
+        d = '%s: %s. Join on Trekly.' % (head, ', '.join(parts)) if parts else '%s. Join on Trekly.' % head
+        if len(d) <= 160 or not parts:
+            return d[:160]
+        parts.pop()
+
+
+def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization', mountain=None):
     p8, place, state = id8(t), place_name(t), state_of(t)
     path = '/t/%s/' % p8
     where = clean(t.get('province'))
@@ -303,7 +417,7 @@ def trip_page(t, organizer, checked, closed_reason, has_card):
     length = trip_length(t)
     with_org = ' · with %s' % organizer if organizer else ''
     title = '%s · %s%s' % (place, nice_date(t['hike_date'], year=False), with_org)
-    desc = '%s%s. On %s.' % (length, ' in ' + where if where else '', NAME_LINE)
+    desc = meta_description(t, organizer)
     image = SITE + path + 'card.png' if has_card else SITE + '/share.png'
 
     facts = [('Date', when if not (t.get('return_date') and t['return_date'] > t['hike_date'])
@@ -361,9 +475,10 @@ def trip_page(t, organizer, checked, closed_reason, has_card):
     route = [(k, v) for k, v in route if v]
     if route:
         about += '<div class="trail" style="border:0;padding:0"><dl>%s</dl></div>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), e(v)) for k, v in route)
-    ml = mountain_link(t)
-    if ml:
-        about += '<p style="margin-top:18px"><a href="%s">About %s: trails, permits and how to get there</a></p>' % (e(ml), e(place))
+    links = ['<li><a href="%s">About %s: trails, permits and how to get there</a></li>' % (e(p), e(place)) for p, _ in mountain_links(t)[:1]]
+    links += ['<li><a href="%s">%s: mountains, closures and trips</a></li>' % (e(p), e(label)) for p, label in area_links(t)]
+    if links:
+        about += '<ul style="margin-top:18px">%s</ul>' % ''.join(links)
     parts.append(section('About this trip', about))
 
     steps = [s for s in (t.get('itinerary') or []) if isinstance(s, dict) and clean(s.get('title'))]
@@ -413,22 +528,26 @@ def trip_page(t, organizer, checked, closed_reason, has_card):
                  '<div class="row"><a class="btn btn-light" data-app href="/app/?src=trip_page">Download on the App Store</a>'
                  '<a class="btn" style="color:var(--paper)" href="/trips/">More trips</a></div></div></section>' % e(NAME_LINE))
 
+    address = {'@type': 'PostalAddress', 'addressLocality': clean(t.get('municipality')), 'addressRegion': where, 'addressCountry': 'PH'}
     schema = {
         '@context': 'https://schema.org', '@type': 'Event', '@id': SITE + path, 'url': SITE + path,
         'name': '%s hike, %s' % (place, nice_date(t['hike_date'], weekday=False)),
-        'startDate': t['hike_date'], 'endDate': t.get('return_date') or t['hike_date'],
+        'startDate': t['hike_date'],   # date only: organizers' times are often the night before or overnight 'endDate': t.get('return_date') or t['hike_date'],
         'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-        'location': {'@type': 'Place', 'name': place,
-                     'address': {'@type': 'PostalAddress', 'addressRegion': where or None, 'addressCountry': 'PH'}},
-        'image': [image], 'description': clean(t.get('description'))[:300] or desc,
+        'location': {'@type': 'Place', 'name': place, 'address': {k: v for k, v in address.items() if v}},
+        'image': [image], 'description': summary(t, organizer),
     }
+    if mountain and mountain.get('latitude') and mountain.get('longitude'):
+        schema['location']['geo'] = {'@type': 'GeoCoordinates', 'latitude': mountain['latitude'], 'longitude': mountain['longitude']}
     if organizer:
-        schema['organizer'] = {'@type': 'Organization', 'name': organizer}
-    if not where:
-        del schema['location']['address']['addressRegion']
+        schema['organizer'] = {'@type': kind, 'name': organizer}
+    # Offers only when this page shows a price. "Price on request" and hidden prices get none, never an invented one.
+    if SHOW_PRICE and t.get('price_per_person') and not t.get('price_on_request'):
+        schema['offers'] = {'@type': 'Offer', 'price': '%g' % float(t['price_per_person']), 'priceCurrency': 'PHP', 'url': SITE + path,
+                            'availability': 'https://schema.org/SoldOut' if state == 'full' else 'https://schema.org/InStock'}
 
     body = '<div data-trip="%s" data-state="%s">%s</div>' % (e(t['id']), state, '\n'.join(p for p in parts if p))
-    return shell(path, title + ' | Trekly', desc, image, body, schema, index=(state != 'ended'))
+    return shell(path, title + ' | Trekly', desc, image, body, schema, index=(state != 'ended'), app_argument='trekly://trip/%s' % t['id'])
 
 
 def ended_page(rec, reason):
@@ -553,6 +672,104 @@ def card_png(t, organizer, fonts):
     return buf.getvalue()
 
 
+# ---------------------------------------------------------------------------------------------- trip lists
+
+def list_rows(trips, closed_ids):
+    """Rows for a <div data-trips> list. Same design as trips.js and trip_items() in scripts/seo/generate_pages.py.
+    No prices in trip lists (owner, 2026-12-23)."""
+    out = []
+    for t in trips:
+        d = date_of(t['hike_date'])
+        left = slots_left(t)
+        warn = any(i in closed_ids for i in mountain_ids(t))
+        out.append('<li data-trip-date="%s"><a href="/t/%s/"><div class="d"><b>%d</b><span>%s %d</span></div>'
+                   '<div class="t"><b>%s</b><span>%s</span>%s</div><div class="p"><span>%s</span></div></a></li>' % (
+                       e(t['hike_date']), id8(t), d.day, MONTHS[d.month - 1], d.year, e(clean(t.get('mountain_name') or t.get('title'))),
+                       e(', '.join(x for x in [clean(t.get('province')), trip_length(t)] if x)),
+                       '<span class="tag">Trail closure reported. Ask the organizer first.</span>' if warn else '',
+                       'Open for details' if left is None else 'Full' if left == 0 else '%d %s left' % (left, 'slot' if left == 1 else 'slots')))
+    return ''.join(out)
+
+
+HOME_EMPTY = ('<div class="empty"><p>Organizers are setting up their first trips. New climbs appear here and in the app as soon as they’re published.</p>'
+              '<div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div></div>')
+
+
+def home_list(trips, closed_ids):
+    """The home page's "Upcoming hikes", soonest 6. Same design as the home page script and home_hikes() in the generator."""
+    if not trips:
+        return HOME_EMPTY
+    rows = []
+    for t in trips[:6]:
+        d = date_of(t['hike_date'])
+        left = slots_left(t)
+        place = []
+        for x in [t.get('municipality'), t.get('province')]:
+            x = clean(x)
+            if x and x not in place:
+                place.append(x)
+        diff = clean(t.get('difficulty'))
+        rows.append('<li data-trip-date="%s"><a href="/t/%s/"><div class="hike-date"><b>%d</b><span>%s %d</span></div>'
+                    '<div class="hike-title"><b>%s</b><span>%s%s</span></div><div class="hike-meta">%s</div><div class="hike-slots">%s</div></a></li>' % (
+                        e(t['hike_date']), id8(t), d.day, MONTHS[d.month - 1], d.year, e(clean(t.get('mountain_name') or t.get('title'))),
+                        e(', '.join(place)), '. Trail closure reported, ask the organizer first.' if t.get('mountain_id') in closed_ids else '',
+                        e(diff[:1].upper() + diff[1:]), '' if left is None else 'Full' if left == 0 else '%d %s left' % (left, 'slot' if left == 1 else 'slots')))
+    return ('<ul class="hike-list">%s</ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>'
+            % ''.join(rows))
+
+
+BLOCK = re.compile(r'<div data-trips="([^"]*)" data-closed="([^"]*)"(?: data-limit="(\d+)")?>'
+                   r'<ul class="trips"(?: hidden)?>(.*?)</ul><p class="muted" data-trips-asof style="margin-top:14px"(?: hidden)?>(.*?)</p>'
+                   r'(?:<template data-trips-empty><p>(.*?)</p></template>|<p data-trips-empty>(.*?)</p>)</div>', re.S)
+
+
+def refresh_lists(out, trips, closed_ids):
+    """Rewrites the trip lists in the site's other pages. A page is written only when its list changed."""
+    changed = []
+    paths = [os.path.join(out, 'trips', 'index.html'), os.path.join(out, 'organizers', 'index.html')]
+    paths += sorted(glob.glob(os.path.join(out, 'hiking', '*', 'index.html'))) + sorted(glob.glob(os.path.join(out, 'mountains', '*', 'index.html')))
+    asof = 'Dates as of %s. Open a trip for its full details.' % nice_date(TODAY, weekday=False)
+
+    def block(m):
+        ids, closed_attr, limit, rows_now, note, empty_t, empty_p = m.groups()
+        try:
+            shown_closed = set(json.loads(html.unescape(closed_attr)))
+        except ValueError:
+            shown_closed = set()
+        want = set(ids.split(',')) - {''}
+        mine = [t for t in trips if not want or want & set(mountain_ids(t))][:int(limit) if limit else None]
+        rows = list_rows(mine, closed_ids | shown_closed)
+        if rows == rows_now:
+            return m.group(0)
+        empty = empty_t if empty_t is not None else empty_p
+        return ('<div data-trips="%s" data-closed="%s"%s><ul class="trips"%s>%s</ul>'
+                '<p class="muted" data-trips-asof style="margin-top:14px"%s>%s</p>%s</div>' % (
+                    ids, closed_attr, ' data-limit="%s"' % limit if limit else '', '' if mine else ' hidden', rows,
+                    '' if mine else ' hidden', asof if mine else '',
+                    '<template data-trips-empty><p>%s</p></template>' % empty if mine else '<p data-trips-empty>%s</p>' % empty))
+
+    for path in paths:
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding='utf-8') as f:
+            page = f.read()
+        new = BLOCK.sub(block, page)
+        if new != page and write(out, os.path.relpath(path, out), new):
+            changed.append(os.path.relpath(path, out))
+
+    home_path = os.path.join(out, 'index.html')
+    if os.path.isfile(home_path):
+        with open(home_path, encoding='utf-8') as f:
+            home = f.read()
+        cm = re.search(r'var CLOSED = (\{.*?\});', home)
+        home_closed = set(json.loads(cm.group(1))) if cm else set()
+        new = re.sub(r'(<!-- hikes:start -->).*?(<!-- hikes:end -->)',
+                     lambda mm: mm.group(1) + home_list(trips, closed_ids | home_closed) + mm.group(2), home, count=1, flags=re.S)
+        if new != home and write(out, 'index.html', new):
+            changed.append('index.html')
+    return changed
+
+
 # --------------------------------------------------------------------------------------------------- write
 
 def write(out, rel, data):
@@ -588,7 +805,7 @@ def main():
     if can_draw and not brand:
         print('Satoshi was not found in --fonts: new cards are drawn in a system typeface and redrawn once it is there.')
 
-    trips, names, checked, closed = load()
+    trips, names, checked, closed, kinds, places = load()
     manifest_path = os.path.join(out, 't', 'trips.json')
     old = {}
     if os.path.isfile(manifest_path):
@@ -631,7 +848,8 @@ def main():
                 rec['card'] = card_key + '-sys'
                 if write(out, 't/%s/card.png' % p8, card_png(t, organizer, args.fonts)):
                     changed.append('t/%s/card.png' % p8)
-            page = trip_page(t, organizer, checked.get(t.get('guide_id'), False), closed_reason, has_card)
+            page = trip_page(t, organizer, checked.get(t.get('guide_id'), False), closed_reason, has_card,
+                             kinds.get(t.get('guide_id'), 'Person'), places.get(t.get('mountain_id')))
         if write(out, 't/%s/index.html' % p8, page):
             changed.append('t/%s/index.html' % p8)
         new[p8] = rec
@@ -653,6 +871,10 @@ def main():
         changed.append('t/sitemap.xml')
     if write(out, 't/trips.json', json.dumps({'trips': new}, ensure_ascii=False, indent=1, sort_keys=True) + '\n'):
         changed.append('t/trips.json')
+
+    # The trip lists in the other pages: ended trips out, new ones in. Only trips that have a page are listed.
+    listed = [t for t in trips if t.get('status') == 'published' and t['hike_date'] >= TODAY and id8(t) in new]
+    changed += refresh_lists(out, listed, set(closed))
 
     counts = {}
     for r in new.values():

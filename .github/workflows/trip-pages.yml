@@ -1,7 +1,9 @@
 # Rebuilds the trip pages (/t/...) from Trekly's public trip data and publishes them if anything changed.
 # Runs once an hour, when started by hand (Actions tab, "Run workflow"), and when Trekly sends a
 # "trip-changed" signal after an organizer publishes or edits a trip.
-# It only ever touches the t/ folder. Every other page of the site is left alone.
+# It writes the t/ folder, and refreshes the trip lists already in other pages (/trips/, the area and mountain pages,
+# /organizers/ and the home page's "Upcoming hikes"), so their raw HTML never shows ended trips and always has the
+# newest ones. Nothing else on those pages is changed.
 name: Trip pages
 
 on:
@@ -49,7 +51,7 @@ jobs:
 
       - name: Publish if anything changed
         run: |
-          git add t
+          git add t trips hiking mountains organizers index.html
           if git diff --cached --quiet; then
             echo "No trip changes."
             exit 0

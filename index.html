@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trekly: Hiking App for the Philippines, Mountains and Trips</title>
-<meta name="description" content="Trekly is a hiking app for the Philippines. Explore 100+ mountains, join trips from local organizers and record your hikes by GPS. Free on iPhone.">
+<meta name="description" content="Trekly is a hiking app for the Philippines. Explore 130+ mountains, join trips from local organizers and record your hikes by GPS. Free on iPhone.">
 <link rel="canonical" href="https://treklytrail.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trekly">
@@ -27,9 +27,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://treklytrail.com/#org","name":"Trekly","url":"https://treklytrail.com/","logo":"https://treklytrail.com/icon.png","email":"support@treklytrail.com","areaServed":"PH"},
- {"@type":"WebSite","@id":"https://treklytrail.com/#site","url":"https://treklytrail.com/","name":"Trekly","alternateName":["Trekly Philippines","Trekly hiking app","Trekly: Hike Philippines"],"publisher":{"@id":"https://treklytrail.com/#org"},"inLanguage":"en-PH"},
- {"@type":"MobileApplication","name":"Trekly: Hike Philippines","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Find Philippine mountains, join hiking trips from organizers, and record your hikes with GPS.","url":"https://apps.apple.com/ph/app/id6841294982","image":"https://treklytrail.com/icon.png","publisher":{"@id":"https://treklytrail.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}
+ {"@type":"Organization","@id":"https://treklytrail.com/#org","name":"Trekly","alternateName":"Trekly: Hiking Philippines","url":"https://treklytrail.com/","logo":{"@type":"ImageObject","url":"https://treklytrail.com/icon.png","width":1024,"height":1024},"email":"support@treklytrail.com","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Bacolod City","addressRegion":"Negros Occidental","addressCountry":"PH"},"areaServed":"PH","sameAs":["https://apps.apple.com/ph/app/id6841294982"]},
+ {"@type":"WebSite","@id":"https://treklytrail.com/#site","url":"https://treklytrail.com/","name":"Trekly","alternateName":["Trekly: Hiking Philippines","Trekly Philippines","Trekly hiking app"],"publisher":{"@id":"https://treklytrail.com/#org"},"inLanguage":"en-PH"},
+ {"@type":"MobileApplication","@id":"https://treklytrail.com/#app","name":"Trekly: Hiking Philippines","alternateName":["Trekly","Trekly: Hike Philippines"],"operatingSystem":"iOS","applicationCategory":"TravelApplication","description":"Find Philippine mountains, join hiking trips from organizers, and record your hikes with GPS.","url":"https://apps.apple.com/ph/app/id6841294982","installUrl":"https://apps.apple.com/ph/app/id6841294982","image":"https://treklytrail.com/icon.png","publisher":{"@id":"https://treklytrail.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}
 ]}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -166,6 +166,11 @@
   .mtn-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 36px; font-size: 14px; color: rgba(255,255,255,.6); }
   .mtn-foot span { max-width: 62ch; }
   .mtn-foot a { color: var(--paper); }
+  .areas-nav { margin-top: 30px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 22px; }
+  .areas-nav h3 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 0 0 10px; }
+  .area-row { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; font-weight: 700; }
+  .area-row a { color: var(--paper); text-decoration: none; }
+  .area-row a:hover { text-decoration: underline; }
 
   /* Upcoming hikes (live from Trekly, never invented) */
   .hikes { background: var(--paper-2); }
@@ -327,7 +332,7 @@
         <li><a href="#app">The app</a></li>
         <li><a href="#mountains">Mountains</a></li>
         <li><a href="#hikes">Upcoming hikes</a></li>
-        <li><a href="#organizers">For organizers</a></li>
+        <li><a href="/organizers/">For organizers</a></li>
         <li><a href="#android">Android</a></li>
         <li><a class="org-login" href="/organizer/">Organizer login</a></li>
       </ul>
@@ -341,7 +346,7 @@
     <li><a href="#app">The app</a></li>
     <li><a href="#mountains">Mountains</a></li>
     <li><a href="#hikes">Upcoming hikes</a></li>
-    <li><a href="#organizers">For organizers</a></li>
+    <li><a href="/organizers/">For organizers</a></li>
     <li><a href="#android">Android</a></li>
     <li><a href="#faq">Questions</a></li>
     <li><a href="/organizer/">Organizer login</a></li>
@@ -364,20 +369,20 @@
   <div class="hero-inner">
     <div>
       <h1 class="display">Find hiking trails, trips and groups in the Philippines</h1>
-      <p class="lede">Trekly is a free iPhone app with 100+ Philippine mountains, trips from verified organizers, and GPS recording for your own hikes.</p>
+      <p class="lede">Trekly is a free iPhone app with <span data-count="mountains">130+</span> Philippine mountains, trips from verified organizers, and GPS recording for your own hikes.</p>
       <div class="actions">
         <a class="btn btn-light" data-dl href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.6c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.5zM14 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a>
         <a class="link-arrow" href="#app">See the app</a>
       </div>
     </div>
     <div class="phone-wrap">
-      <div class="phone"><div class="screen"><img src="shots/explore.jpg" alt="The Explore screen in Trekly, listing Philippine mountains with their difficulty and elevation" width="645" height="1398" fetchpriority="high"></div></div>
+      <div class="phone"><div class="screen"><picture><source srcset="shots/explore.webp" type="image/webp"><img src="shots/explore.jpg" alt="The Explore screen in Trekly, listing Philippine mountains with their difficulty and elevation" width="645" height="1398" fetchpriority="high"></picture></div></div>
     </div>
   </div>
 </section>
 <div class="hero-facts">
   <ul class="wrap">
-    <li><b>100+</b><span>Philippine mountains to explore</span></li>
+    <li><b data-count="mountains">130+</b><span>Philippine mountains in the app</span></li>
     <li><b>18</b><span>regions, Luzon to Mindanao</span></li>
     <li><b>45</b><span>mountains rated easy or minor climbs</span></li>
   </ul>
@@ -393,18 +398,18 @@
     <div class="show-grid">
       <!-- Keep this list and the images in #stage in the same order. Files live in /shots/. -->
       <ol class="steps" id="steps">
-        <li class="step" data-i="0"><h3>Explore 100+ mountains</h3><p>Search by name or browse by region and difficulty. Each mountain shows its elevation, typical duration and whether you need a permit.</p><div class="phone"><div class="screen"><img src="shots/explore.jpg" alt="The Explore screen listing Philippine mountains" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
-        <li class="step" data-i="1"><h3>Know the mountain before you go</h3><p>Difficulty, trails, weather and summit conditions, plus reports from hikers who were just there.</p><div class="phone"><div class="screen"><img src="shots/mountain.jpg" alt="A mountain page in Trekly with difficulty and weather" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
-        <li class="step" data-i="2"><h3>Plan the hike, or join one</h3><p>Plan a Crew Hike with friends, or reserve a slot on a trip posted by an organizer. Your hikes and reservations stay in one place.</p><div class="phone"><div class="screen"><img src="shots/trips.jpg" alt="The Trips screen in Trekly with a planned crew hike" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
-        <li class="step" data-i="3"><h3>Record every step</h3><p>GPS tracking with distance, time and elevation that keeps going while your phone is locked, and maps you can save for places with no signal.</p><div class="phone"><div class="screen"><img src="shots/record.jpg" alt="Recording a hike in Trekly with time, distance and elevation" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
-        <li class="step" data-i="4"><h3>Every mountain on one map</h3><p>See the mountains near you on the map, open any of them for details, or start recording right from there.</p><div class="phone"><div class="screen"><img src="shots/map.jpg" alt="The Trekly map of the Philippines with mountain pins" width="645" height="1398" loading="lazy" decoding="async"></div></div></li>
+        <li class="step" data-i="0"><h3>Explore <span data-count="mountains">130+</span> mountains</h3><p>Search by name or browse by region and difficulty. Each mountain shows its elevation, typical duration and whether you need a permit.</p><div class="phone"><div class="screen"><picture><source srcset="shots/explore.webp" type="image/webp"><img src="shots/explore.jpg" alt="The Explore screen listing Philippine mountains" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
+        <li class="step" data-i="1"><h3>Know the mountain before you go</h3><p>Difficulty, trails, weather and summit conditions, plus reports from hikers who were just there.</p><div class="phone"><div class="screen"><picture><source srcset="shots/mountain.webp" type="image/webp"><img src="shots/mountain.jpg" alt="A mountain page in Trekly with difficulty and weather" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
+        <li class="step" data-i="2"><h3>Plan the hike, or join one</h3><p>Plan a Crew Hike with friends, or reserve a slot on a trip posted by an organizer. Your hikes and reservations stay in one place.</p><div class="phone"><div class="screen"><picture><source srcset="shots/trips.webp" type="image/webp"><img src="shots/trips.jpg" alt="The Trips screen in Trekly with a planned crew hike" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
+        <li class="step" data-i="3"><h3>Record every step</h3><p>GPS tracking with distance, time and elevation that keeps going while your phone is locked, and maps you can save for places with no signal.</p><div class="phone"><div class="screen"><picture><source srcset="shots/record.webp" type="image/webp"><img src="shots/record.jpg" alt="Recording a hike in Trekly with time, distance and elevation" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
+        <li class="step" data-i="4"><h3>Every mountain on one map</h3><p>See the mountains near you on the map, open any of them for details, or start recording right from there.</p><div class="phone"><div class="screen"><picture><source srcset="shots/map.webp" type="image/webp"><img src="shots/map.jpg" alt="The Trekly map of the Philippines with mountain pins" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
       </ol>
       <div class="stage" aria-hidden="true"><div class="phone"><div class="screen" id="stage">
-        <img src="shots/explore.jpg" alt="" width="645" height="1398" decoding="async" class="on">
-        <img src="shots/mountain.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
-        <img src="shots/trips.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
-        <img src="shots/record.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
-        <img src="shots/map.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy">
+        <picture><source srcset="shots/explore.webp" type="image/webp"><img src="shots/explore.jpg" alt="" width="645" height="1398" decoding="async" class="on"></picture>
+        <picture><source srcset="shots/mountain.webp" type="image/webp"><img src="shots/mountain.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy"></picture>
+        <picture><source srcset="shots/trips.webp" type="image/webp"><img src="shots/trips.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy"></picture>
+        <picture><source srcset="shots/record.webp" type="image/webp"><img src="shots/record.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy"></picture>
+        <picture><source srcset="shots/map.webp" type="image/webp"><img src="shots/map.jpg" alt="" width="645" height="1398" decoding="async" loading="lazy"></picture>
       </div></div></div>
     </div>
   </div>
@@ -430,24 +435,22 @@
     </div>
     <div class="mtn-foot">
       <span>Difficulty uses Trekly’s 1–9 scale. Distance is for the trail named on each card. Always check access rules, permits and weather before you go.</span>
-      <a class="link-arrow right" href="/mountains/">See all mountains</a>
+      <a class="link-arrow right" href="/mountains/">See all 28 mountain guides</a>
     </div>
+    <nav class="areas-nav" aria-label="Hiking by area"><h3>Hiking by area</h3><!-- areas:start --><ul class="area-row"><li><a href="/hiking/negros/">Negros</a></li><li><a href="/hiking/cebu/">Cebu</a></li><li><a href="/hiking/panay/">Panay</a></li><li><a href="/hiking/benguet/">Benguet</a></li><li><a href="/hiking/rizal/">Rizal</a></li><li><a href="/hiking/luzon/">Luzon</a></li><li><a href="/hiking/visayas/">The Visayas</a></li><li><a href="/hiking/mindanao/">Mindanao</a></li><li><a href="/hiking/beginner-friendly/">Beginner-friendly hikes</a></li></ul><!-- areas:end --></nav>
   </div>
 </section>
 
-<!-- UPCOMING HIKES: loaded live from published trips. Nothing is shown that Trekly doesn't have. -->
+<!-- UPCOMING HIKES: written into the HTML from published trips (scripts/seo/generate_pages.py, and every hour by the site's
+     scripts/build_trip_pages.py), then refreshed live by the script below. Nothing is shown that Trekly doesn't have. -->
 <section class="hikes" id="hikes">
   <div class="wrap">
     <div class="head">
       <div><h2 class="display">Upcoming hikes</h2></div>
       <p>Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly. <a href="/trips/" style="color:inherit">See all trips and how to join</a></p>
     </div>
-    <div id="hike-box" aria-live="polite">
-      <div class="empty">
-        <p>Organizers are setting up their first trips. New climbs appear here and in the app as soon as they’re published.</p>
-        <div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>
-      </div>
-    </div>
+    <div id="hike-box" aria-live="polite"><!-- hikes:start --><ul class="hike-list"><li data-trip-date="2027-01-06"><a href="/t/578d3f26/"><div class="hike-date"><b>6</b><span>Jan 2027</span></div><div class="hike-title"><b>Laiban Trilogy</b><span>Tanay, Rizal</span></div><div class="hike-meta">Moderate</div><div class="hike-slots">1 slot left</div></a></li><li data-trip-date="2027-01-09"><a href="/t/787bebb4/"><div class="hike-date"><b>9</b><span>Jan 2027</span></div><div class="hike-title"><b>Mount Daat</b><span>Bacolod City, Negros Occidental</span></div><div class="hike-meta">Easy</div><div class="hike-slots">70 slots left</div></a></li><li data-trip-date="2027-02-10"><a href="/t/3a63cc3f/"><div class="hike-date"><b>10</b><span>Feb 2027</span></div><div class="hike-title"><b>Mt. Madja-as</b><span>Antique</span></div><div class="hike-meta">Very Difficult</div><div class="hike-slots">24 slots left</div></a></li><li data-trip-date="2027-02-26"><a href="/t/fb07c5d7/"><div class="hike-date"><b>26</b><span>Feb 2027</span></div><div class="hike-title"><b>Mt. Talinis</b><span>Valencia City, Negros Oriental</span></div><div class="hike-meta">Very Difficult</div><div class="hike-slots">70 slots left</div></a></li></ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div><!-- hikes:end --></div>
+    <template id="hike-empty"><div class="empty"><p>Organizers are setting up their first trips. New climbs appear here and in the app as soon as they’re published.</p><div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div></div></template>
   </div>
 </section>
 
@@ -460,7 +463,7 @@
       <a class="btn btn-dark" style="margin-top:18px" data-dl href="/app/">Get Trekly for iPhone</a>
     </div>
     <ul class="benefits">
-      <li><div><b>Discover trails</b><span>Browse 100+ mountains by region and difficulty, with maps and the trails up each one.</span></div></li>
+      <li><div><b>Discover trails</b><span>Browse <span data-count="mountains">130+</span> mountains by region and difficulty, with maps and the trails up each one.</span></div></li>
       <li><div><b>Find upcoming hikes</b><span>See trips from organizers with the date, meeting point, requirements and cancellation terms up front.</span></div></li>
       <li><div><b>Explore mountains</b><span>Elevation, typical duration, permits and weather for each mountain, plus trail reports from hikers.</span></div></li>
       <li><div><b>Connect with organizers</b><span>Look for the verified mark: it means Trekly checked the organizer’s ID. Ask questions in the trip chat before you go.</span></div></li>
@@ -480,6 +483,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center">
         <a class="btn btn-sun" href="mailto:support@treklytrail.com?subject=Partner%20with%20Trekly">Partner with Trekly</a>
         <a class="btn btn-outline" href="/organizer/">Organizer website</a>
+        <a class="link-arrow right" href="/organizers/">How it works</a>
         <a class="link-arrow right" data-dl data-suffix="_org" href="/app/">Apply in the app</a>
       </div>
       <p class="how"><b>How to start:</b> download Trekly and tap “Lead hikes? Become an organizer”, or sign up on the <a href="/organizer/" style="color:inherit">organizer website</a> from any phone or computer, Android included. Verify with your ID and a live selfie. Once Trekly approves you, you can publish trips. Agencies and clubs can email us to talk about bringing their team.</p>
@@ -566,7 +570,8 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Trekly, made in the Philippines</span>
-    <nav aria-label="Footer"><a href="/mountains/">Mountains</a><a href="/trips/">Hiking trips</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/guides/">Hiking guides</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@treklytrail.com">support@treklytrail.com</a></nav>
+    <nav aria-label="Footer"><a href="/mountains/">Mountains</a><a href="/trips/">Hiking trips</a><a href="/hiking/beginner-friendly/">Beginner hikes</a><a href="/guides/">Hiking guides</a><a href="/organizers/">For organizers</a><a href="/about/">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/privacy#terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@treklytrail.com">support@treklytrail.com</a></nav>
+    <!-- social:start --><!-- social:end -->
   </div>
 </footer>
 
@@ -604,32 +609,35 @@ function tagDownloads(root) {
 })();
 
 // ---------- Upcoming hikes: published, future trips only, straight from Trekly ----------
+// The list is already in the HTML. This drops trips whose date has passed, then swaps in today's list.
 (function () {
+  var box = document.getElementById('hike-box');
+  var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // today in the Philippines
+  function empty() { box.innerHTML = document.getElementById('hike-empty').innerHTML; tagDownloads(box); }
+  [].forEach.call(box.querySelectorAll('li[data-trip-date]'), function (li) { if (li.getAttribute('data-trip-date') < today) li.remove(); });
+  if (box.querySelector('.hike-list') && !box.querySelector('li[data-trip-date]')) empty();
   var cfg = window.TREKLY || {};
   if (!cfg.url || !cfg.anonKey || !window.fetch) return;
-  var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // today in the Philippines
   var h = { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey };
   var q = cfg.url + '/rest/v1/hike_listings?select=id,title,mountain_id,mountain_name,province,municipality,hike_date,difficulty,max_group_size,booked_count' +
     '&status=eq.published&hike_date=gte.' + today + '&order=hike_date.asc&limit=6';
-  fetch(q, { headers: h }).then(function (r) { return r.ok ? r.json() : []; }).then(function (trips) {
-    if (!Array.isArray(trips) || !trips.length) return;
+  fetch(q, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).then(function (trips) {
+    if (!Array.isArray(trips)) return;
+    if (!trips.length) return empty();
     // Organizer names are not public to logged-out visitors, so the list shows the trip only.
-    (function () {
-        var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        var html = '<ul class="hike-list">' + trips.map(function (t) {
-          var d = new Date(t.hike_date + 'T00:00:00'), left = t.max_group_size ? Math.max(0, t.max_group_size - (t.booked_count || 0)) : null;
-          var place = [t.municipality, t.province].map(function (x) { return String(x || '').trim(); }).filter(function (x, i, all) { return x && all.indexOf(x) === i; }).join(', ');
-          return '<li><a href="/open.html?to=trip/' + esc(t.id) + '">' +
-            '<div class="hike-date"><b>' + d.getDate() + '</b><span>' + M[d.getMonth()] + ' ' + d.getFullYear() + '</span></div>' +
-            '<div class="hike-title"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc(place) + (CLOSED[t.mountain_id] ? '. Trail closure reported, ask the organizer first.' : '') + '</span></div>' +
-            '<div class="hike-meta">' + esc(t.difficulty ? String(t.difficulty).replace(/^./, function (c) { return c.toUpperCase(); }) : '') + '</div>' +
-            '<div class="hike-slots">' + (left === null ? '' : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</div>' +
-            '</a></li>';
-        }).join('') + '</ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>';
-        var box = document.getElementById('hike-box');
-        box.innerHTML = html; tagDownloads(box);
-    })();
-  }).catch(function () { /* keep the honest empty state */ });
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    box.innerHTML = '<ul class="hike-list">' + trips.map(function (t) {
+      var d = t.hike_date.split('-'), left = t.max_group_size ? Math.max(0, t.max_group_size - (t.booked_count || 0)) : null;
+      var place = [t.municipality, t.province].map(function (x) { return String(x || '').trim(); }).filter(function (x, i, all) { return x && all.indexOf(x) === i; }).join(', ');
+      return '<li data-trip-date="' + esc(t.hike_date) + '"><a href="/t/' + esc(String(t.id).slice(0, 8).toLowerCase()) + '/">' +
+        '<div class="hike-date"><b>' + (+d[2]) + '</b><span>' + M[d[1] - 1] + ' ' + d[0] + '</span></div>' +
+        '<div class="hike-title"><b>' + esc(t.mountain_name || t.title) + '</b><span>' + esc(place) + (CLOSED[t.mountain_id] ? '. Trail closure reported, ask the organizer first.' : '') + '</span></div>' +
+        '<div class="hike-meta">' + esc(t.difficulty ? String(t.difficulty).replace(/^./, function (c) { return c.toUpperCase(); }) : '') + '</div>' +
+        '<div class="hike-slots">' + (left === null ? '' : left === 0 ? 'Full' : left + (left === 1 ? ' slot left' : ' slots left')) + '</div>' +
+        '</a></li>';
+    }).join('') + '</ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div>';
+    tagDownloads(box);
+  }).catch(function () { /* keep the list that is in the page */ });
 })();
 
 // ---------- Android email sign-up (Trekly's launch list, tagged android; never an account) ----------

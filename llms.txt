@@ -1,0 +1,38 @@
+# Trekly: Hiking Philippines
+
+> Trekly is a hiking app for the Philippines, built in Bacolod City. Hikers use it to find mountains, join trips from verified organizers and record hikes by GPS. Organizers use it to post trips and manage joiners. Free on iPhone; Android is coming. Free for hikers and organizers today. Protected payments are coming.
+
+Trekly has 130+ Philippine mountains in the app. This site has full guides for 28 of them, with trails, jump-off points, permits and closure notices with sources.
+
+## Main pages
+
+- [Home](https://treklytrail.com/): what the app does
+- [Mountains to climb in the Philippines](https://treklytrail.com/mountains/): every mountain guide on this site
+- [Upcoming hiking trips](https://treklytrail.com/trips/): trips from organizers, each with its own page
+- [For organizers](https://treklytrail.com/organizers/): verification, how trips go live, fees
+- [About Trekly](https://treklytrail.com/about/)
+
+## Hiking by area
+
+- [Hiking in Negros](https://treklytrail.com/hiking/negros/)
+- [Hiking in Cebu](https://treklytrail.com/hiking/cebu/)
+- [Hiking in Panay](https://treklytrail.com/hiking/panay/)
+- [Hiking in Benguet](https://treklytrail.com/hiking/benguet/)
+- [Hiking in Rizal](https://treklytrail.com/hiking/rizal/)
+- [Hiking in Luzon](https://treklytrail.com/hiking/luzon/)
+- [Hiking in the Visayas](https://treklytrail.com/hiking/visayas/)
+- [Hiking in Mindanao](https://treklytrail.com/hiking/mindanao/)
+- [Beginner-friendly hikes](https://treklytrail.com/hiking/beginner-friendly/)
+
+## Guides
+
+- [Beginner hiking guide](https://treklytrail.com/guides/beginner-hiking/): How to prepare for your first hike in the Philippines: choose an easy mountain, train, pack, check the weather and permits, and know what happens on the day.
+- [What to bring on a hike](https://treklytrail.com/guides/what-to-bring-hiking/): A hiking checklist for the Philippines: what to pack for a day hike or overnight climb, how much water to carry, what to wear, and what to leave at home.
+- [Find hiking groups and organizers](https://treklytrail.com/guides/find-hiking-groups/): How to find a hiking group or organizer in the Philippines, what to check before you pay, the questions to ask, and what Trekly’s verified mark means.
+- [Hiking safety](https://treklytrail.com/guides/hiking-safety/): Hiking safety for the Philippines: when to cancel, PAGASA rainfall warnings, volcano alert levels, river crossings, heat, getting lost and who to call.
+- [Hiking apps compared](https://treklytrail.com/guides/hiking-apps-philippines/): Seven hiking apps for the Philippines compared, from AllTrails to Akyat, Bundok and Trekly: what each does well, which phones, and offline maps.
+
+## Contact
+
+- support@treklytrail.com
+- App Store: https://apps.apple.com/ph/app/id6841294982
