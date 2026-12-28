@@ -1,8 +1,52 @@
-# Website changes for review (2026-12-28)
+# Website changes for review (2026-12-28, part 3 on 2026-12-29)
 
-Branch `claude/seo-30day` in `~/trekly-site-seo`, from live main d1701b3 (still the live tip on 2026-12-28). Not pushed, not published.
-Generator branch `claude/seo-30day-gen` in `~/Trekly-seo-gen`, from claude/organic-discovery 91c58a3.
+Branch `claude/seo-30day` in `~/trekly-site-seo`. Based on d1701b3; live main d9d9277 was merged in on 2026-12-29 (commit 0212758), so it merges into main without conflicts today. Not pushed, not published.
+Generator branch `claude/seo-30day-gen` in `~/Trekly-seo-gen`, from claude/organic-discovery 91c58a3 (part 3 is commit 3cb214c).
 Every page is made by the generator or the trip builder, so it survives the next rebuild.
+
+# Part 3: full audit implementation (2026-12-29)
+
+## Counts
+
+215 pages checked (88 noindex), 130 sitemap URLs (was 206 and 121). New: /trails/, /hiking/, /hiking/near-bacolod/, /o/ and 5 organizer pages. 2 province hubs became indexed because they now carry 5+ trails (24 hubs noindex, was 26).
+
+## New pages
+
+- `/o/` and `/o/<name>/`, built hourly by `scripts/build_trip_pages.py`: one page per organizer with a trip on Trekly (open, full or finished). Shows only what the organizer published on their Trekly profile (name or organization name, bio, trip types, experience, Facebook link if they gave one) plus their open trips, Trekly ID check and counts from `organizer_trust()`. Phone numbers, emails and links typed into a bio are removed. Never an ID, phone, document or anything private. Indexed only when the ID check is done and a trip is open to join; listed in `/o/sitemap.xml`. ProfilePage + Person/Organization + BreadcrumbList markup. Pages of organizers who no longer have a trip are deleted on the next run. Today: Sanie, Maw, Stephanie Candido (indexed), Harmony Escape, Jorel Dizon (noindex, no open trip).
+- `/trails/`: all 79 trails that have a distance and jump-off point, by island group, with gain, typical time and jump-off.
+- `/hiking/`: the index of every area, city, region and province page plus trails, trips, organizers and guides. Hub breadcrumbs now go Trekly / Hiking / ..., matching the URL.
+- `/hiking/near-bacolod/`: every difficulty within 150 km of Bacolod City Hall, Negros first, then Panay and Guimaras "across the strait", with closures, trails, trips and organizers.
+
+## Changed
+
+- Answer to "What is Trekly?": one text (`site_pages.WHAT_IS`) used word for word on the home page FAQ, /about/ and llms.txt. check_pages fails if a copy drifts. Same for the fee line.
+- Home hero lede says it in one line: "The hiking platform for the Philippines. Find trails on 130+ mountains, join upcoming hikes and hiking groups, and record your climbs. Organizers publish their trips here for free." Second link "See upcoming hikes", and a new "Organizers: publish your trips" link. Hero numbers are counted from data on each generate (16 regions, 60 rated 1 to 3; the old "18 regions" and "45" were not what the data says).
+- "Reserve a slot" wording replaced with the app's "Request to join" on every page, guide, FAQ and trip page.
+- Area, province and region pages: a trail table and "Organizers who post trips in X" links. Mountain pages: organizer links when an organizer has posted a trip there. Negros title now says "mountains, trails and upcoming trips".
+- Trip builder: a multi-day trip whose first day has passed is "started" (closed to joining, noindex, not listed, no Event), like "ended". Trip pages link the organizer page; Event organizer has a url. The address in trip markup no longer uses the town the organizer typed when the mountain has coordinates (Mount Daat was marked "Bacolod City").
+- Share tags (og:title, og:description, og:image, twitter:card), description and canonical added to support, privacy, delete-account, 404 and /app/. `index.html` links in privacy and open.html now go to `/`; home links to `/privacy` and `/support` without `.html`.
+- Security: a meta Content-Security-Policy on every built page and the hand-made pages (self, Supabase, Fontshare fonts, Google Analytics only; object-src none, base-uri self, form-action self). Tested: Supabase calls work, other hosts are blocked, no console errors. GitHub Pages cannot send real headers; HSTS, X-Frame-Options/frame-ancestors, X-Content-Type-Options and Permissions-Policy need a proxy such as Cloudflare in front of the site.
+- robots.txt explains why private pages use noindex, not Disallow, and lists /o/sitemap.xml via the index.
+- Analytics (`analytics.js`): new `join_intent_click` ("Open this trip in Trekly"), `trip_view` (with state), `organizer_page_view`; trip_id on every trip-page event. `outbound_click` removed because GA4 enhanced measurement already counts outbound clicks (no double counting). Advertising features off; nothing loads when the browser sends Global Privacy Control or Do Not Track.
+- check_pages: share tags on every page, heading order, fee line wording, the What-is answer, organizer pages and their sitemap.
+- Workflow commits `o/` too.
+
+## For the owner
+
+- Tell organizers that each one with a trip now gets a public page on treklytrail.com built from their public profile. There is no opt-out switch yet; adding one is a database change (a column on guide_profiles and a check in the builder), not done here.
+- Data: Mt. Pulag's description says 2,926 m, its elevation field says 2,928 m. Pick one in the admin.
+- The five wrong-province descriptions and the 62 thin records below still stand.
+- Search Console: verify the domain with a DNS TXT record (Domain property), then submit `https://treklytrail.com/sitemap.xml`. Needs the domain registrar login.
+- GA4: paste the measurement ID into `config.js` (`ga4: "G-..."`). The organizer website (/organizer/, organizer-web repo) has no analytics of its own, so finished organizer sign-ups are counted in the admin.
+
+## Checks run (part 3)
+
+- Generator check_pages: 205 pages (86 noindex), 122 sitemap URLs, no problems. Site check_pages: 215 pages (88 noindex), 130 sitemap URLs, no problems.
+- Trip builder run twice after the copy and after merging main: 0 files rewritten on the second run.
+- Local server: all 130 sitemap URLs plus 12 extra pages returned 200 (extensionless /support, /privacy, /delete-account only work on GitHub Pages).
+- Browser, desktop and 375 px mobile: home, a trip page, an organizer page, near-Bacolod, /trails/; no console errors, no sideways scroll, trips load on the home page. Home LCP 324 ms, CLS 0; Mt. Pulag page CLS 0.013, 24 KB HTML.
+- validator.schema.org: trip page (Event, BreadcrumbList), organizer page (ProfilePage), mountain page (TouristAttraction/Mountain, WebPage, FAQPage), home (Organization, WebSite, MobileApplication): 0 errors, 0 warnings.
+- Google Rich Results Test (code): trip Event eligible, 1 valid item; optional "offers" (prices hidden on purpose) and "performer" missing.
 
 # Part 2: days 31 to 90
 
