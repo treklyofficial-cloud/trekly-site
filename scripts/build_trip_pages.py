@@ -543,6 +543,7 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
                  '<a class="btn" style="color:var(--paper)" href="/trips/">More trips</a></div></div></section>' % e(NAME_LINE))
 
     address = {'@type': 'PostalAddress', 'addressLocality': clean(t.get('municipality')), 'addressRegion': where, 'addressCountry': 'PH'}
+    address = {k: v for k, v in address.items() if v}
     schema = {
         '@context': 'https://schema.org', '@type': 'Event', '@id': SITE + path, 'url': SITE + path,
         'name': '%s hike, %s' % (place, nice_date(t['hike_date'], weekday=False)),
@@ -554,6 +555,9 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
     }
     if mountain and mountain.get('latitude') and mountain.get('longitude'):
         schema['location']['geo'] = {'@type': 'GeoCoordinates', 'latitude': mountain['latitude'], 'longitude': mountain['longitude']}
+        # Organizers often type the town they leave from as the municipality; with the mountain's own coordinates the
+        # province is enough, so the markup never puts the mountain in the wrong town.
+        schema['location']['address'].pop('addressLocality', None)
     if organizer:
         schema['organizer'] = {'@type': kind, 'name': organizer}
         if ORG_SLUGS.get(t.get('guide_id')):
