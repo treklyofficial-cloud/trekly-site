@@ -88,13 +88,17 @@ def api(path, body=None):
         return json.load(r)
 
 
+PROFILES, TRUST = {}, {}   # public organizer profile fields and organizer_trust() answers, filled by load()
+
+
 def load():
     """Published and finished trips, their organizers' public names and ID checks, and closed mountains."""
     trips = api('hike_listings?select=%s&status=in.(published,full,completed)&order=hike_date.asc' % TRIP_COLUMNS)
     gids = sorted({t['guide_id'] for t in trips if t.get('guide_id')})
     names, checked, kinds = {}, {}, {}
     if gids:
-        for g in api('guide_profiles?select=id,display_name,organization_name&id=in.(%s)' % ','.join(gids)):
+        for g in api('guide_profiles?select=id,display_name,organization_name,bio,trip_types,hiking_since,facebook_url&id=in.(%s)' % ','.join(gids)):
+            PROFILES[g['id']] = g
             names[g['id']] = (g.get('organization_name') or g.get('display_name') or '').strip()
             # An organizer with a business or club name is an Organization; one who posts under their own name is a Person.
             kinds[g['id']] = 'Organization' if (g.get('organization_name') or '').strip() else 'Person'
@@ -102,6 +106,7 @@ def load():
             try:
                 trust = api('rpc/organizer_trust', {'p_guide': gid}) or {}
                 checked[gid] = trust.get('verified') is True
+                TRUST[gid] = trust
             except (urllib.error.URLError, ValueError):
                 checked[gid] = False     # unknown is shown as not checked
     mids = sorted({m for t in trips for m in [t.get('mountain_id')] + list(t.get('extra_mountain_ids') or []) if m})
@@ -180,10 +185,12 @@ def slots_text(t):
 
 
 def state_of(t):
-    """open, full or ended."""
+    """open, full, started (day 1 has passed on a trip that is not over: joining is closed) or ended."""
     last = t.get('return_date') or t['hike_date']
     if t.get('status') == 'completed' or last < TODAY:
         return 'ended'
+    if t['hike_date'] < TODAY:
+        return 'started'
     return 'full' if (t.get('status') == 'full' or slots_left(t) == 0) else 'open'
 
 
@@ -243,6 +250,10 @@ TRIP_CSS = """
 _BASE_CSS = None
 
 
+# The same policy as the generated pages (Trekly-seo-gen generate_pages.py): GitHub Pages cannot send headers.
+CSP_META = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://www.googletagmanager.com; style-src \'self\' \'unsafe-inline\' https://api.fontshare.com; font-src \'self\' data: https://api.fontshare.com https://cdn.fontshare.com; img-src \'self\' data: https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com; connect-src \'self\' https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'; upgrade-insecure-requests">'
+
+
 def base_css():
     """The site's shared styles, taken from the trips page so trip pages always match the rest of the site."""
     global _BASE_CSS
@@ -260,6 +271,7 @@ def shell(path, title, desc, image, body, schema, index, app_argument=None):
     head = [
         '<!doctype html>', '<html lang="en-PH">', '<head>', '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+        CSP_META,
         '<title>%s</title>' % e(title),
         '<meta name="description" content="%s">' % e(desc),
         '<link rel="canonical" href="%s">' % e(url),
@@ -432,8 +444,10 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
 
     by = ''
     if organizer:
+        oslug = ORG_SLUGS.get(t.get('guide_id'))
         by = '<p class="by">Organized by <b>%s</b>%s</p>' % (
-            e(organizer), '<span class="ok">ID checked by Trekly</span>' if checked else '')
+            '<a href="/o/%s/" style="color:inherit">%s</a>' % (e(oslug), e(organizer)) if oslug else e(organizer),
+            '<span class="ok">ID checked by Trekly</span>' if checked else '')
 
     qr = qr_svg(SITE + path + '?src=trip_qr')
     actions = (
@@ -444,7 +458,7 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
         '<a class="btn btn-ghost" href="/trips/">See all trips</a>'
         '</div>'
         '%s'
-        '<p class="fine" data-for="ios desktop">You reserve a slot in the Trekly app, free on iPhone. The organizer then contacts you in the trip chat.</p>'
+        '<p class="fine" data-for="ios desktop">You tap “Request to join” in the Trekly app, free on iPhone. The organizer then contacts you in the trip chat.</p>'
         '<p class="fine" data-for="android">Trekly is on iPhone for now. You can read the whole trip here, and leave your email to hear when the Android app is ready.</p>'
     ) % (e(t['id']), '<div class="qr">%s<p>On a computer? Scan this with your phone to open the trip there.</p></div>' % qr if qr else '')
 
@@ -461,7 +475,7 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
     parts = [hero]
     if closed_reason is not None:
         parts.append('<section><div class="wrap"><div class="alert"><b>Trail closure reported for this mountain.</b>%s '
-                     'Ask the organizer before you reserve.</div></div></section>' % e(closed_reason))
+                     'Ask the organizer before you join.</div></div></section>' % e(closed_reason))
 
     about = ''
     photos = [p for p in (t.get('photos') or []) if isinstance(p, str) and p.startswith('https://')]
@@ -519,7 +533,7 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
 
     parts.append(section('How joining works',
                          '<ol><li>Read the date, meeting place, requirements and cancellation terms on this page.</li>'
-                         '<li>Reserve a slot in the Trekly app.</li>'
+                         '<li>Tap “Request to join” in the Trekly app.</li>'
                          '<li>The organizer contacts you in the trip chat and you pay them directly. Trekly doesn’t take or hold your payment.</li></ol>'
                          '<p>Organizers are independent. “ID checked” means Trekly checked the organizer’s ID. It is not a guarantee of safety. '
                          'New to joining? Read <a href="/guides/find-hiking-groups/">how to find a hiking group or organizer</a>.</p>'))
@@ -542,6 +556,8 @@ def trip_page(t, organizer, checked, closed_reason, has_card, kind='Organization
         schema['location']['geo'] = {'@type': 'GeoCoordinates', 'latitude': mountain['latitude'], 'longitude': mountain['longitude']}
     if organizer:
         schema['organizer'] = {'@type': kind, 'name': organizer}
+        if ORG_SLUGS.get(t.get('guide_id')):
+            schema['organizer']['url'] = SITE + '/o/%s/' % ORG_SLUGS[t['guide_id']]
     # Offers only when this page shows a price. "Price on request" and hidden prices get none, never an invented one.
     if SHOW_PRICE and t.get('price_per_person') and not t.get('price_on_request'):
         schema['offers'] = {'@type': 'Offer', 'price': '%g' % float(t['price_per_person']), 'priceCurrency': 'PHP', 'url': SITE + path,
@@ -560,7 +576,8 @@ def ended_page(rec, reason):
     """A trip that is over, or that can no longer be read: a short page from what was written before."""
     p8, place = rec['id'][:8], rec['place']
     path = '/t/%s/' % p8
-    line = 'This trip has ended.' if reason == 'ended' else 'This trip is no longer open. The organizer may have changed or withdrawn it.'
+    line = {'ended': 'This trip has ended.', 'started': 'This trip has started, so joining is closed.'}.get(
+        reason, 'This trip is no longer open. The organizer may have changed or withdrawn it.')
     when = nice_date(rec['date'])
     slug = slugify(place)
     more = ''
@@ -578,6 +595,135 @@ def ended_page(rec, reason):
             ) % (e(place), e(place), e(when), e(' · with ' + rec['organizer'] if rec.get('organizer') else ''), e(line), more, e(NAME_LINE))
     return shell(path, '%s · %s | Trekly' % (place, nice_date(rec['date'], year=False)), '%s On %s.' % (line, NAME_LINE),
                  SITE + '/share.png', body, None, index=False)
+
+
+# ---------------------------------------------------------------------------------------------- organizers
+
+ORG_SLUGS = {}   # guide id -> /o/<slug>/, for organizers who have posted a trip on Trekly
+CONTACT = re.compile(r'(\+?63|0)9\d{2}[\s.-]?\d{3}[\s.-]?\d{4}|[\w.+-]+@[\w-]+\.[\w.]+|https?://\S+|www\.\S+', re.I)
+
+
+def public_bio(text):
+    """The organizer's own bio, without phone numbers, emails or links typed into it: contact goes through the app."""
+    parts = re.split(r'(?<=[.!?])\s+', clean(text))
+    return ' '.join(p for p in parts if p and not CONTACT.search(p))
+
+
+def since_text(code):
+    code = clean(code).replace('_', ' ')
+    return ('Hiking for ' + code.replace('over ', 'over ').replace(' to ', ' to ')) if code else ''
+
+
+def org_month(iso):
+    try:
+        d = datetime.date.fromisoformat((iso or '')[:10])
+    except ValueError:
+        return ''
+    return '%s %d' % (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+                       'November', 'December'][d.month - 1], d.year)
+
+
+def assign_org_slugs(trips, names):
+    """An address for every organizer with a trip on Trekly (open, full or finished): /o/<name>/."""
+    ORG_SLUGS.clear()
+    used = set()
+    for gid in sorted({t['guide_id'] for t in trips if t.get('guide_id')}):
+        base = slugify(names.get(gid, '')) or 'organizer'
+        slug = base if base not in used else '%s-%s' % (base, gid[:4])
+        used.add(slug)
+        ORG_SLUGS[gid] = slug
+
+
+def organizer_page(gid, name, kind, checked, upcoming, closed_ids):
+    """A public organizer page: only what the organizer published on their Trekly profile and their published trips.
+    Never an ID, phone number, email or document. Indexed only when the ID check is done and a trip is open to join."""
+    slug = ORG_SLUGS[gid]
+    path = '/o/%s/' % slug
+    prof, trust = PROFILES.get(gid, {}), TRUST.get(gid, {})
+    bio = public_bio(prof.get('bio'))
+    types = [clean(x) for x in (prof.get('trip_types') or []) if clean(x)]
+    done = int(trust.get('completed_trips') or 0)
+    index = bool(checked and upcoming)
+    facts = [('Trekly ID check', 'Done' if checked else 'Not yet'),
+             ('Organizer on Trekly since', org_month(trust.get('organizer_since'))),
+             ('Experience', since_text(prof.get('hiking_since'))),
+             ('Trips finished on Trekly', str(done)),
+             ('Open trips', str(len(upcoming)))]
+    fb = clean(prof.get('facebook_url'))
+    fb = fb if re.match(r'^https://(www\.|m\.)?facebook\.com/\S+$', fb) else ''
+    where = sorted({clean(t.get('province')) for t in upcoming if clean(t.get('province'))})
+    desc = ('%s organizes hiking trips on Trekly%s. %s' % (
+        name, ' in ' + ', '.join(where[:3]) if where else '',
+        ('%d open trip%s to join, ID checked by Trekly.' % (len(upcoming), '' if len(upcoming) == 1 else 's')) if index
+        else 'See their trips and how joining works.'))[:158]
+    if len(desc) < 70:
+        desc = (desc + ' Request to join in the Trekly app.')[:158]
+    title = '%s, hiking organizer | Trekly' % name
+    body = ['<div class="hero"><div class="wrap">'
+            '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trekly</a></li><li><a href="/o/">Organizers</a></li>'
+            '<li><span aria-current="page">%s</span></li></ol></nav>'
+            '<h1>%s</h1><p class="sub">Hiking organizer on Trekly%s</p>%s'
+            '<dl class="facts">%s</dl></div></div>' % (
+                e(name), e(name), '<span class="ok">ID checked by Trekly</span>' if checked else '',
+                '<p class="sub">%s</p>' % e(', '.join(types)) if types else '',
+                ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), e(v)) for k, v in facts if v))]
+    if bio:
+        body.append('<section><div class="wrap"><h2>About %s</h2><p>%s</p><p class="fine" style="color:inherit;opacity:.7">In the organizer’s own words, from their Trekly profile.</p>%s</div></section>' % (
+            e(name), e(bio), '<p><a href="%s" rel="nofollow noopener">%s on Facebook</a></p>' % (e(fb), e(name)) if fb else ''))
+    elif fb:
+        body.append('<section><div class="wrap"><p><a href="%s" rel="nofollow noopener">%s on Facebook</a></p></div></section>' % (e(fb), e(name)))
+    rows = list_rows(upcoming, closed_ids)
+    body.append('<section id="trips"><div class="wrap"><h2>Trips you can join</h2>%s</div></section>' % (
+        '<ul class="trips">%s</ul>' % rows if rows else
+        '<p>%s has no open trips right now. <a href="/trips/">See all upcoming trips</a>.</p>' % e(name)))
+    body.append('<section><div class="wrap"><h2>How joining works</h2><p>Open a trip, read its plan and terms, and tap “Request to join” in the Trekly app. '
+                'The organizer reaches out in the trip chat to arrange payment, and you pay them directly. Organizers are independent: the ID check means '
+                'Trekly checked who they are, not that Trekly runs the trip. <a href="/organizers/verification/">How Trekly verifies organizers</a>.</p></div></section>')
+    body.append('<section class="cta"><div class="wrap"><h2>Find your trail. Find your people.</h2>'
+                '<p>%s: mountain details, upcoming trips from organizers and GPS hike recording on iPhone.</p>'
+                '<div class="row"><a class="btn btn-light" data-app href="/app/?src=organizer_page">Download on the App Store</a>'
+                '<a class="btn" style="color:var(--paper)" href="/o/">All organizers</a></div></div></section>' % e(NAME_LINE))
+    who = {'@type': kind, '@id': SITE + path + '#organizer', 'name': name, 'url': SITE + path}
+    if bio:
+        who['description'] = bio
+    if fb:
+        who['sameAs'] = [fb]
+    graph = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ProfilePage', '@id': SITE + path, 'url': SITE + path, 'name': title, 'inLanguage': 'en-PH', 'mainEntity': {'@id': who['@id']}},
+        who,
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u}
+                                                         for i, (n, u) in enumerate([('Trekly', '/'), ('Organizers', '/o/'), (name, path)])]}]}
+    return shell(path, title, desc, SITE + '/share.png', '\n'.join(body), graph, index=index), index
+
+
+def organizers_index(entries):
+    """/o/: every organizer with a trip on Trekly, those with open trips first."""
+    path = '/o/'
+    title = 'Hiking organizers in the Philippines on Trekly | Trekly'
+    desc = ('Independent hiking organizers and groups who post trips on Trekly, with their open trips and whether Trekly checked their ID. '
+            'Join a climb in the app.')[:158]
+    lis = ''.join('<li><a href="/o/%s/"><b>%s</b><span>%s</span></a></li>' % (
+        e(x['slug']), e(x['name']), e(', '.join(b for b in [
+            '%d open trip%s' % (x['open'], '' if x['open'] == 1 else 's') if x['open'] else 'No open trips right now',
+            'ID checked by Trekly' if x['checked'] else '', ', '.join(x['where'][:2])] if b))) for x in entries)
+    body = ('<div class="hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trekly</a></li>'
+            '<li><span aria-current="page">Organizers</span></li></ol></nav><h1>Hiking organizers on Trekly</h1>'
+            '<p class="sub">Independent organizers and groups who post their trips on Trekly. Open one to see their trips and profile. '
+            'Run trips yourself? <a href="/organizers/" style="color:inherit">List them for free</a>.</p></div></div>'
+            '<section><div class="wrap"><ul class="list">%s</ul></div></section>'
+            '<section><div class="wrap"><h2>How organizers get listed</h2><p>An organizer appears here once they post a trip on Trekly. To post, they sign up on '
+            'the organizer website or in the app and verify with a government ID and a live selfie, and Trekly approves them before their first trip goes live. '
+            'Each page shows only what the organizer published on their Trekly profile and their trips: never a phone number, an ID or a document. '
+            '<a href="/organizers/verification/">How verification works</a>.</p></div></section>'
+            '<section><div class="wrap"><h2>Before you join</h2><p>The ID check means Trekly checked who an organizer is. It is not a safety guarantee. '
+            'Read each trip’s plan and terms, and see <a href="/guides/find-hiking-groups/">how to find hiking groups and organizers</a>.</p></div></section>') % lis
+    graph = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', '@id': SITE + path, 'url': SITE + path, 'name': title, 'description': desc, 'inLanguage': 'en-PH',
+         'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(entries), 'itemListElement': [
+             {'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/o/%s/' % x['slug'], 'name': x['name']} for i, x in enumerate(entries)]}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Trekly', 'item': SITE + '/'},
+                                                         {'@type': 'ListItem', 'position': 2, 'name': 'Organizers', 'item': SITE + path}]}]}
+    return shell(path, title, desc, SITE + '/share.png', body, graph, index=any(x['index'] for x in entries))
 
 
 # ---------------------------------------------------------------------------------------------------- card
@@ -812,6 +958,7 @@ def main():
         print('Satoshi was not found in --fonts: new cards are drawn in a system typeface and redrawn once it is there.')
 
     trips, names, checked, closed, kinds, places = load()
+    assign_org_slugs(trips, names)
     manifest_path = os.path.join(out, 't', 'trips.json')
     old = {}
     if os.path.isfile(manifest_path):
@@ -824,14 +971,14 @@ def main():
         if p8 in seen:
             print('SKIPPED %s: another trip already has the address /t/%s/' % (t['id'], p8))
             continue
-        if state == 'ended' and p8 not in old:
+        if state in ('ended', 'started') and p8 not in old:
             continue                      # a past trip that never had a page does not need one now
         seen.add(p8)
         organizer = names.get(t.get('guide_id'), '')
         rec = {'id': t['id'], 'place': place_name(t), 'date': t['hike_date'], 'organizer': organizer, 'state': state,
                'updated': (t.get('updated_at') or '')[:10]}
-        if state == 'ended':
-            page = ended_page(rec, 'ended')
+        if state in ('ended', 'started'):
+            page = ended_page(rec, state)
         else:
             mids = [t.get('mountain_id')] + list(t.get('extra_mountain_ids') or [])
             closed_reason = next((closed[m] for m in mids if m in closed), None)
@@ -881,6 +1028,29 @@ def main():
     # The trip lists in the other pages: ended trips out, new ones in. Only trips that have a page are listed.
     listed = [t for t in trips if t.get('status') == 'published' and t['hike_date'] >= TODAY and id8(t) in new]
     changed += refresh_lists(out, listed, set(closed))
+
+    # Organizer pages (/o/): one per organizer with a trip on Trekly; pages of organizers who no longer have one are removed.
+    entries, keep = [], set()
+    for gid, slug in ORG_SLUGS.items():
+        mine = [t for t in listed if t.get('guide_id') == gid]
+        page, indexed = organizer_page(gid, names.get(gid, ''), kinds.get(gid, 'Person'), checked.get(gid, False), mine, set(closed))
+        keep.add(slug)
+        if write(out, 'o/%s/index.html' % slug, page):
+            changed.append('o/%s/index.html' % slug)
+        entries.append({'slug': slug, 'name': names.get(gid, ''), 'open': len(mine), 'checked': checked.get(gid, False), 'index': indexed,
+                        'where': sorted({clean(t.get('province')) for t in mine if clean(t.get('province'))})})
+    entries.sort(key=lambda x: (-x['open'], not x['checked'], x['name'].lower()))
+    if write(out, 'o/index.html', organizers_index(entries)):
+        changed.append('o/index.html')
+    for d in glob.glob(os.path.join(out, 'o', '*', '')):
+        if os.path.basename(os.path.dirname(d)) not in keep:
+            import shutil
+            shutil.rmtree(d)
+            changed.append(os.path.relpath(d, out))
+    o_urls = ['  <url><loc>%s/o/</loc></url>' % SITE] if any(x['index'] for x in entries) else []
+    o_urls += ['  <url><loc>%s/o/%s/</loc></url>' % (SITE, x['slug']) for x in entries if x['index']]
+    if write(out, 'o/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % '\n'.join(o_urls)):
+        changed.append('o/sitemap.xml')
 
     counts = {}
     for r in new.values():

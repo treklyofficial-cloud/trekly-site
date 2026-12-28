@@ -6,39 +6,56 @@
 //   open_in_app_click   any link to /open.html (open a mountain or trip in the app)
 //   trip_page_click     any link to a trip's own page (/t/...); param link_target = the trip's short id
 //   android_notify_signup the home page's Android email form succeeded; param already_listed = true for a repeat
+//   join_intent_click   "Open this trip in Trekly" on a trip page (the step before "Request to join" in the app); param trip_id
+//   trip_view           a trip page was opened; params trip_id, trip_state (open, full, started, ended, gone)
+//   organizer_page_view an organizer's page (/o/<name>/) was opened; param organizer = the page's address
 //   faq_open            a question opened in the home page's FAQ; param question = its text (first 100 characters)
-//   outbound_click      a link to another website; param link_domain = its host (mailto and tel links are not counted)
-// Event names match marketing/seo/monthly-seo-checklist.md in the app repo. Mark android_notify_signup and
-// organizer_site_click as key events in GA4.
-// The privacy policy already says the website uses Google Analytics (site commit 0540757).
+// Every event on a trip page also carries trip_id. Links to other websites are not tracked here: GA4's enhanced
+// measurement already records them as "click" events (outbound=true), and tracking them twice would double count.
+// Event names match marketing/seo/monthly-seo-checklist.md in the app repo. Mark android_notify_signup,
+// organizer_site_click, app_download_click and join_intent_click as key events in GA4.
+// Privacy: no advertising features (Google signals and ad personalization off, ad consent denied), and nothing loads
+// when the browser sends Global Privacy Control or Do Not Track. The privacy policy says the website uses Google
+// Analytics (site commit 0540757).
 (function () {
   var id = (window.TREKLY || {}).ga4;
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   window.gtag('js', new Date());
-  window.gtag('config', id, { anonymize_ip: true });
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var trip = (location.pathname.match(/^\/t\/([0-9a-f]{8})\/?$/) || [])[1];
+  var extra = function (o) { if (trip) o.trip_id = trip; o.page_path = location.pathname; return o; };
+  if (trip) {
+    var st = document.querySelector('[data-trip]');
+    window.gtag('event', 'trip_view', extra({ trip_state: st ? st.getAttribute('data-state') : 'ended' }));
+  } else if (/^\/o\/[^/]+\/$/.test(location.pathname)) {
+    window.gtag('event', 'organizer_page_view', { organizer: location.pathname.split('/')[2], page_path: location.pathname });
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var u;
     try { u = new URL(a.href, location.href); } catch (err) { return; }
-    if (u.origin !== location.origin) {
-      if (/^https?:$/.test(u.protocol)) window.gtag('event', 'outbound_click', { link_domain: u.hostname, page_path: location.pathname, transport_type: 'beacon' });
+    if (u.protocol === 'trekly:') {
+      if (trip) window.gtag('event', 'join_intent_click', extra({ transport_type: 'beacon' }));
       return;
     }
+    if (u.origin !== location.origin) return;
     if (u.pathname === '/app/' || u.pathname === '/app') {
-      window.gtag('event', 'app_download_click', { link_source: u.searchParams.get('src') || 'site', page_path: location.pathname, transport_type: 'beacon' });
+      window.gtag('event', 'app_download_click', extra({ link_source: u.searchParams.get('src') || 'site', transport_type: 'beacon' }));
     } else if (u.pathname === '/organizer/' || u.pathname === '/organizer') {
-      window.gtag('event', 'organizer_site_click', { page_path: location.pathname, transport_type: 'beacon' });
+      window.gtag('event', 'organizer_site_click', extra({ transport_type: 'beacon' }));
     } else if (/^\/t\/[0-9a-f]{8}\/?$/.test(u.pathname)) {
       window.gtag('event', 'trip_page_click', { link_target: u.pathname.split('/')[2], page_path: location.pathname, transport_type: 'beacon' });
     } else if (u.pathname === '/open.html') {
-      window.gtag('event', 'open_in_app_click', { link_target: (u.searchParams.get('to') || '').split('/')[0], page_path: location.pathname, transport_type: 'beacon' });
+      window.gtag('event', 'open_in_app_click', extra({ link_target: (u.searchParams.get('to') || '').split('/')[0], transport_type: 'beacon' }));
     }
   }, true);
   document.addEventListener('click', function (e) {

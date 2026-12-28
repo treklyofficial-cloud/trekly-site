@@ -1,6 +1,10 @@
 # Trekly: Hiking Philippines
 
-> Trekly is a hiking app for the Philippines, built in Bacolod City. Hikers use it to find mountains, join trips from verified organizers and record hikes by GPS. Organizers use it to post trips and manage joiners. Free on iPhone; Android is coming. Free for hikers and organizers today. Protected payments are coming.
+> Trekly is a hiking platform for the Philippines. Hikers use the free iPhone app to find mountains and trails, join upcoming hikes from verified organizers, plan hikes with friends and record their own by GPS. Organizers publish trips and manage joiners from the app or the organizer website.
+
+Trekly is built in Bacolod City and covers mountains across Luzon, the Visayas and Mindanao. Global trail apps focus on maps and navigation. Trekly focuses on Philippine mountains and group trips: each trip has a date, a plan and an organizer whose ID Trekly checked, and mountain pages show permits and closures with their sources.
+
+Fees: Free for hikers and organizers today. Protected payments are coming. Android is coming.
 
 Trekly has 130+ Philippine mountains in the app. This site has full guides for 131 of them, with trails, jump-off points, permits and closure notices with sources.
 
@@ -9,6 +13,9 @@ Trekly has 130+ Philippine mountains in the app. This site has full guides for 1
 - [Home](https://treklytrail.com/): what the app does
 - [Mountains to climb in the Philippines](https://treklytrail.com/mountains/): every mountain guide on this site
 - [Upcoming hiking trips](https://treklytrail.com/trips/): trips from organizers, each with its own page
+- [Hiking in the Philippines](https://treklytrail.com/hiking/): every area, trail and city page
+- [Hiking trails in the Philippines](https://treklytrail.com/trails/): every trail with distance and jump-off point
+- [Hiking organizers](https://treklytrail.com/o/): organizers with trips on Trekly
 - [For organizers](https://treklytrail.com/organizers/): verification, how trips go live, fees
 - [About Trekly](https://treklytrail.com/about/)
 
@@ -27,6 +34,8 @@ Trekly has 130+ Philippine mountains in the app. This site has full guides for 1
 - [Hiking in Mindanao](https://treklytrail.com/hiking/mindanao/)
 - [Hiking in Laguna](https://treklytrail.com/hiking/laguna/)
 - [Hiking in Negros Occidental](https://treklytrail.com/hiking/negros-occidental/)
+- [Hiking in Negros Oriental](https://treklytrail.com/hiking/negros-oriental/)
+- [Hiking in Pampanga](https://treklytrail.com/hiking/pampanga/)
 - [Hiking in Bicol Region](https://treklytrail.com/hiking/bicol-region/)
 - [Hiking in CALABARZON](https://treklytrail.com/hiking/calabarzon/)
 - [Hiking in Central Luzon](https://treklytrail.com/hiking/central-luzon/)

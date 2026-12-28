@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com; img-src 'self' data: https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Trekly: Hiking App for the Philippines, Mountains and Trips</title>
 <meta name="description" content="Trekly is a hiking app for the Philippines. Explore 130+ mountains, join trips from local organizers and record your hikes by GPS. Free on iPhone.">
 <link rel="canonical" href="https://treklytrail.com/">
@@ -370,10 +371,11 @@
   <div class="hero-inner">
     <div>
       <h1 class="display">Find hiking trails, trips and groups in the Philippines</h1>
-      <p class="lede">Trekly is a free iPhone app with <span data-count="mountains">130+</span> Philippine mountains, trips from verified organizers, and GPS recording for your own hikes.</p>
+      <p class="lede">The hiking platform for the Philippines. Find trails on <span data-count="mountains">130+</span> mountains, join upcoming hikes and hiking groups, and record your climbs. Organizers publish their trips here for free.</p>
       <div class="actions">
         <a class="btn btn-light" data-dl href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.6c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.5zM14 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a>
-        <a class="link-arrow" href="#app">See the app</a>
+        <a class="link-arrow" href="#hikes">See upcoming hikes</a>
+        <a class="link-arrow" href="/organizers/list-your-trips/">Organizers: publish your trips</a>
       </div>
     </div>
     <div class="phone-wrap">
@@ -384,8 +386,8 @@
 <div class="hero-facts">
   <ul class="wrap">
     <li><b data-count="mountains">130+</b><span>Philippine mountains in the app</span></li>
-    <li><b>18</b><span>regions, Luzon to Mindanao</span></li>
-    <li><b>45</b><span>mountains rated easy or minor climbs</span></li>
+    <li><b data-count="regions">16</b><span>regions, Luzon to Mindanao</span></li>
+    <li><b data-count="easy">60</b><span>beginner-friendly mountains, rated 1–3 of 9</span></li>
   </ul>
 </div>
 
@@ -401,7 +403,7 @@
       <ol class="steps" id="steps">
         <li class="step" data-i="0"><h3>Explore <span data-count="mountains">130+</span> mountains</h3><p>Search by name or browse by region and difficulty. Each mountain shows its elevation, typical duration and whether you need a permit.</p><div class="phone"><div class="screen"><picture><source srcset="shots/explore.webp" type="image/webp"><img src="shots/explore.jpg" alt="The Explore screen listing Philippine mountains" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
         <li class="step" data-i="1"><h3>Know the mountain before you go</h3><p>Difficulty, trails, weather and summit conditions, plus reports from hikers who were just there.</p><div class="phone"><div class="screen"><picture><source srcset="shots/mountain.webp" type="image/webp"><img src="shots/mountain.jpg" alt="A mountain page in Trekly with difficulty and weather" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
-        <li class="step" data-i="2"><h3>Plan the hike, or join one</h3><p>Plan a Crew Hike with friends, or reserve a slot on a trip posted by an organizer. Your hikes and reservations stay in one place.</p><div class="phone"><div class="screen"><picture><source srcset="shots/trips.webp" type="image/webp"><img src="shots/trips.jpg" alt="The Trips screen in Trekly with a planned crew hike" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
+        <li class="step" data-i="2"><h3>Plan the hike, or join one</h3><p>Plan a Crew Hike with friends, or request to join a trip posted by an organizer. Your hikes and requests stay in one place.</p><div class="phone"><div class="screen"><picture><source srcset="shots/trips.webp" type="image/webp"><img src="shots/trips.jpg" alt="The Trips screen in Trekly with a planned crew hike" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
         <li class="step" data-i="3"><h3>Record every step</h3><p>GPS tracking with distance, time and elevation that keeps going while your phone is locked, and maps you can save for places with no signal.</p><div class="phone"><div class="screen"><picture><source srcset="shots/record.webp" type="image/webp"><img src="shots/record.jpg" alt="Recording a hike in Trekly with time, distance and elevation" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
         <li class="step" data-i="4"><h3>Every mountain on one map</h3><p>See the mountains near you on the map, open any of them for details, or start recording right from there.</p><div class="phone"><div class="screen"><picture><source srcset="shots/map.webp" type="image/webp"><img src="shots/map.jpg" alt="The Trekly map of the Philippines with mountain pins" width="645" height="1398" loading="lazy" decoding="async"></picture></div></div></li>
       </ol>
@@ -448,7 +450,7 @@
   <div class="wrap">
     <div class="head">
       <div><h2 class="display">Upcoming hikes</h2></div>
-      <p>Trips published by organizers on Trekly. Reserve your slot in the app, then pay your organizer directly. <a href="/trips/" style="color:inherit">See all trips and how to join</a></p>
+      <p>Trips published by organizers on Trekly. Request to join in the app, then pay your organizer directly. <a href="/trips/" style="color:inherit">See all trips and how to join</a></p>
     </div>
     <div id="hike-box" aria-live="polite"><!-- hikes:start --><ul class="hike-list"><li data-trip-date="2027-01-06"><a href="/t/578d3f26/"><div class="hike-date"><b>6</b><span>Jan 2027</span></div><div class="hike-title"><b>Laiban Trilogy</b><span>Tanay, Rizal</span></div><div class="hike-meta">Moderate</div><div class="hike-slots">1 slot left</div></a></li><li data-trip-date="2027-01-09"><a href="/t/787bebb4/"><div class="hike-date"><b>9</b><span>Jan 2027</span></div><div class="hike-title"><b>Mount Daat</b><span>Bacolod City, Negros Occidental</span></div><div class="hike-meta">Easy</div><div class="hike-slots">70 slots left</div></a></li><li data-trip-date="2027-02-10"><a href="/t/3a63cc3f/"><div class="hike-date"><b>10</b><span>Feb 2027</span></div><div class="hike-title"><b>Mt. Madja-as</b><span>Antique</span></div><div class="hike-meta">Very Difficult</div><div class="hike-slots">24 slots left</div></a></li><li data-trip-date="2027-02-26"><a href="/t/fb07c5d7/"><div class="hike-date"><b>26</b><span>Feb 2027</span></div><div class="hike-title"><b>Mt. Talinis</b><span>Valencia City, Negros Oriental</span></div><div class="hike-meta">Very Difficult</div><div class="hike-slots">70 slots left</div></a></li></ul><div class="cta"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div><!-- hikes:end --></div>
     <template id="hike-empty"><div class="empty"><p>Organizers are setting up their first trips. New climbs appear here and in the app as soon as they’re published.</p><div class="act"><a class="btn btn-dark" data-dl data-suffix="_hikes" href="/app/">Find your next hike</a></div></div></template>
@@ -513,7 +515,7 @@
           <button class="btn btn-dark" type="submit">Notify me</button>
           <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <p class="msg" id="notify-msg" role="status" aria-live="polite"></p>
-          <p class="fine" id="notify-fine">One email when Trekly is on Android. This doesn’t create a Trekly account. See our <a href="privacy.html">privacy policy</a>.</p>
+          <p class="fine" id="notify-fine">One email when Trekly is on Android. This doesn’t create a Trekly account. See our <a href="/privacy">privacy policy</a>.</p>
         </form>
       </div>
     </div>
@@ -540,15 +542,15 @@
   <div class="wrap faq-grid">
     <div class="side">
       <h2 class="display">Frequently asked questions</h2>
-      <p>Something else? Email <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> or visit <a href="support.html">Support</a>.</p>
+      <p>Something else? Email <a href="mailto:support@treklytrail.com">support@treklytrail.com</a> or visit <a href="/support">Support</a>.</p>
     </div>
     <div>
-      <div class="qa"><h3><button type="button" aria-expanded="false">What is Trekly?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Trekly is a hiking app for the Philippines. Find mountains, join trips run by independent organizers, record your hikes by GPS, plan with friends and share what you saw on the trail. See <a href="/guides/hiking-apps-philippines/">how it compares with other hiking apps</a>.</p></div></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false">Is Trekly free?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Yes. Trekly is free to download, and finding mountains, joining trips, recording hikes and the community are free. Hiker Premium is an optional subscription with extras after your hikes, such as summit visibility forecasts and detailed hike analytics.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false">What is Trekly?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Trekly is a hiking platform for the Philippines. Hikers use the free iPhone app to find mountains and trails, join upcoming hikes from verified organizers, plan hikes with friends and record their own by GPS. Organizers publish trips and manage joiners from the app or the organizer website. See <a href="/guides/hiking-apps-philippines/">how it compares with other hiking apps</a>.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false">Is Trekly free?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Free for hikers and organizers today. Protected payments are coming. Downloading Trekly, finding mountains, joining trips, recording hikes and the community cost nothing. Hiker Premium is an optional subscription with extras after your hikes, such as summit visibility forecasts and detailed hike analytics.</p></div></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false">Is Trekly available on Android?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Not yet. Trekly is on iPhone first. <a href="#android">Leave your email</a> and we’ll send you one message when it’s on Android.</p></div></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false">How do I find hiking trips?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Open Trips in the app to see upcoming climbs from organizers, or open a mountain to see the trips going there. Each trip shows the date, meeting point, requirements and the organizer’s cancellation terms before you reserve.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false">How do I find hiking trips?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Open Trips in the app to see upcoming climbs from organizers, or open a mountain to see the trips going there. Each trip shows the date, meeting point, requirements and the organizer’s cancellation terms before you ask to join.</p></div></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false">Are organizers verified?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Organizers verify with a government ID and a live selfie, and Trekly approves them before they can publish trips. The verified mark means Trekly checked the organizer’s ID. It isn’t a guarantee of safety, so read the trip details and ask questions in the trip chat.</p></div></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false">How does booking work?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Reserve a slot in the app. Your organizer then contacts you in the trip chat to arrange payment, and you pay the organizer directly. Trekly doesn’t take or hold your payment. Prices, cancellation and refunds are set by each organizer.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false">How does joining a trip work?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Tap “Request to join” on a trip. Your organizer then reaches out in the trip chat to arrange payment, and you pay them directly. Trekly doesn’t take or hold your payment. Prices, cancellation and refunds are set by each organizer.</p></div></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false">Can beginners use Trekly?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Yes. In Explore, tap “New to hiking?” to show easy mountains only. Starting with an organized trip is a good idea, and always check the weather and access rules.</p></div></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false">Can I explore mountains without joining an organized hike?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Yes. You can browse mountains and trails, save the ones you like, plan a Crew Hike with your friends and record your own hike. Some mountains require permits or a registered guide, so check each mountain’s details first.</p></div></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false">How do I become an organizer?<i aria-hidden="true"></i></button></h3><div class="a"><div><p>Download Trekly and tap “Lead hikes? Become an organizer”, or sign up on the <a href="/organizer/">organizer website</a> from any browser (Android too). Verify with your ID and a live selfie. Once Trekly approves you, you can publish trips. Travel agencies and clubs can also email <a href="mailto:support@treklytrail.com?subject=Partner%20with%20Trekly">support@treklytrail.com</a>.</p></div></div></div>

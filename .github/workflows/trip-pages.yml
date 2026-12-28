@@ -55,7 +55,7 @@ jobs:
 
       - name: Publish if anything changed
         run: |
-          git add t trips hiking mountains organizers cards index.html
+          git add t o trips hiking mountains organizers cards index.html
           if git diff --cached --quiet; then
             echo "No trip changes."
             exit 0

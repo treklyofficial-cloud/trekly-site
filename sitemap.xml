@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://treklytrail.com/sitemap-pages.xml</loc><lastmod>2026-12-28</lastmod></sitemap>
-  <sitemap><loc>https://treklytrail.com/sitemap-mountains.xml</loc><lastmod>2026-12-28</lastmod></sitemap>
-  <sitemap><loc>https://treklytrail.com/sitemap-areas.xml</loc><lastmod>2026-12-28</lastmod></sitemap>
-  <sitemap><loc>https://treklytrail.com/sitemap-guides.xml</loc><lastmod>2026-12-28</lastmod></sitemap>
+  <sitemap><loc>https://treklytrail.com/sitemap-pages.xml</loc><lastmod>2026-12-29</lastmod></sitemap>
+  <sitemap><loc>https://treklytrail.com/sitemap-mountains.xml</loc><lastmod>2026-12-29</lastmod></sitemap>
+  <sitemap><loc>https://treklytrail.com/sitemap-areas.xml</loc><lastmod>2026-12-29</lastmod></sitemap>
+  <sitemap><loc>https://treklytrail.com/sitemap-guides.xml</loc><lastmod>2026-12-29</lastmod></sitemap>
   <sitemap><loc>https://treklytrail.com/t/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://treklytrail.com/o/sitemap.xml</loc></sitemap>
 </sitemapindex>

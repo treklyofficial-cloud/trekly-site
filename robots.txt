@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 
-# A sitemap index: one sitemap per kind of page, plus /t/sitemap.xml for trip pages.
+# Private and app-only pages (/organizer/, /app/, /open.html, /join.html, /email.html, /links/, ended trips) are kept out
+# of search with <meta name="robots" content="noindex"> in each page, not with Disallow here: a Disallow would stop
+# search engines from reading that noindex, and the bare address could still be listed.
+
+# A sitemap index: one sitemap per kind of page, plus /t/sitemap.xml (trips) and /o/sitemap.xml (organizers).
 Sitemap: https://treklytrail.com/sitemap.xml
