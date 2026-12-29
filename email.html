@@ -11,19 +11,28 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #fff; color: #032D23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 40px 20px; -webkit-font-smoothing: antialiased; }
-  main { max-width: 440px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 23px; font-weight: 700; margin-bottom: 36px; }
-  .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  h1 { font-size: 26px; line-height: 32px; margin: 0 0 16px; }
-  p { font-size: 16px; line-height: 25px; color: #2f3a36; margin: 0 0 20px; }
-  button { display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 700; padding: 15px; border-radius: 10px; margin-bottom: 12px; cursor: pointer; border: 1px solid #1E6B3A; background: #1E6B3A; color: #fff; }
-  button.second { background: #fff; color: #1E6B3A; }
+  body { margin: 0; background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 40px 20px; -webkit-font-smoothing: antialiased; }
+  main { max-width: 480px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; margin-bottom: 32px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  h1 { font-size: 26px; line-height: 32px; margin: 0 0 12px; letter-spacing: -0.3px; }
+  h2 { font-size: 13px; line-height: 18px; color: #6E6E73; font-weight: 600; margin: 28px 0 8px; }
+  p { font-size: 16px; line-height: 24px; color: #3A3A3C; margin: 0 0 20px; }
+  button { font: inherit; cursor: pointer; border-radius: 12px; }
+  .primary { display: block; width: 100%; font-size: 16px; font-weight: 600; padding: 14px; margin-bottom: 12px; border: 1px solid #1E6B3A; background: #1E6B3A; color: #fff; }
+  .list { background: #F5F5F7; border-radius: 14px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #E5E5EA; }
+  .row:first-child { border-top: 0; }
+  .row .label { flex: 1; font-size: 15px; line-height: 20px; }
+  .row .label small { display: block; color: #6E6E73; font-size: 13px; }
+  .row .state { font-size: 14px; color: #6E6E73; }
+  .row button { font-size: 14px; font-weight: 600; padding: 7px 12px; border: 1px solid #1E6B3A; background: #fff; color: #17572F; }
+  .quiet { background: #fff; border: 1px solid #E5E5EA; color: #3A3A3C; display: block; width: 100%; padding: 12px; font-size: 15px; font-weight: 600; margin-top: 20px; }
   button:disabled { opacity: .5; cursor: default; }
-  small { display: block; font-size: 13px; line-height: 20px; color: #66736d; margin-top: 24px; }
-  a { color: #1E6B3A; }
+  small.foot { display: block; font-size: 13px; line-height: 20px; color: #6E6E73; margin-top: 28px; }
+  a { color: #17572F; }
   :focus-visible { outline: 3px solid #E8B84B; outline-offset: 3px; }
-  [hidden] { display: none; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -33,42 +42,106 @@
     <h1 id="title">One moment…</h1>
     <p id="text"></p>
   </div>
-  <button id="one" hidden></button>
-  <button id="all" class="second" hidden>Stop all emails like this</button>
-  <small>Sign-up codes, password resets and messages about your trips are not affected. You can switch emails back on in Trekly under Settings → Notifications.<br><a href="mailto:support@treklytrail.com">Help &amp; support</a></small>
+  <button id="one" class="primary" hidden></button>
+  <div id="prefs" hidden></div>
+  <button id="all" class="quiet" hidden>Stop every email I can switch off</button>
+  <small class="foot">Sign-up codes, password resets, booking confirmations, payments and changes to your trips always come by email. This page can only switch emails off; to switch one back on, or to sign up for news, open Trekly and go to Settings, then Notifications.<br><a href="mailto:support@treklytrail.com">Help and support</a> · <a href="/privacy.html">Privacy</a></small>
 </main>
 <script>
 (function () {
   var API = 'https://fgafzbgmfnmzfftbwfxb.supabase.co/functions/v1/email-unsubscribe';
-  var LABELS = { comeback: 'these reminders', followed_trips: 'emails about people you follow', mountain_open: 'mountain reopening emails', people: 'people suggestions' };
+  // Same categories as email_unsubscribe() (migrations 20261590 and 20261676). 'org' rows show only for organizers.
+  var GROUPS = [
+    { title: 'Trip emails', rows: [
+      ['reminders', 'Trip reminders', '3 days, 1 day and a few hours before'],
+      ['messages', 'Messages from organizers', 'When you haven’t read the trip chat'],
+      ['reviews', 'New reviews', 'When a joiner reviews your trip', 'org'],
+      ['org_announcements', 'Announcements for organizers', 'Changes that affect your trips', 'org'],
+      ['requests', 'Hike requests', 'New offers and questions, or new requests for organizers']] },
+    { title: 'Reminders and suggestions', rows: [
+      ['comeback', 'Reminders to get back out', ''], ['followed_trips', 'Trips from people you follow', ''],
+      ['mountain_open', 'Mountains reopening', ''], ['people', 'People you may know', '']] },
+    { title: 'News and tips', marketing: true, rows: [
+      ['mkt_tips', 'Getting started', ''], ['mkt_trips', 'Hikes to discover', ''],
+      ['mkt_digest', 'Monthly highlights', ''], ['mkt_organizer', 'Organizer tips and news', '', 'org']] }
+  ];
+  var LABELS = { comeback: 'these reminders', followed_trips: 'emails about people you follow', mountain_open: 'mountain reopening emails',
+    people: 'people suggestions', reminders: 'trip reminder emails', messages: 'organizer message emails', reviews: 'review emails',
+    org_announcements: 'organizer announcements', requests: 'hike request emails', marketing: 'news and tips', mkt_tips: 'getting started tips',
+    mkt_trips: 'emails about hikes to discover', mkt_digest: 'monthly highlights', mkt_organizer: 'organizer tips and news' };
   var q = new URLSearchParams(location.search), token = q.get('t') || '', type = q.get('type') || '';
   history.replaceState(null, '', location.pathname);   // keep the token out of the address bar
   var title = document.getElementById('title'), text = document.getElementById('text');
-  var one = document.getElementById('one'), all = document.getElementById('all');
-
+  var one = document.getElementById('one'), all = document.getElementById('all'), prefs = document.getElementById('prefs');
+  var busy = false;
   function show(h, p) { title.textContent = h; text.textContent = p; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function call(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (r.status === 404) return { ok: false }; if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  function invalid() { one.hidden = all.hidden = true; show('This link doesn’t work', 'Open the newest email from Trekly, or switch emails off in the app under Settings → Notifications.'); }
-  function offline() { show('That didn’t save', 'Check your connection and try again.'); one.disabled = all.disabled = false; }
+  function invalid() { one.hidden = all.hidden = prefs.hidden = true; show('This link doesn’t work', 'Open the newest email from Trekly, or change your emails in the app under Settings, then Notifications.'); }
+  function offline() { busy = false; show('That didn’t save', 'Check your connection and try again.'); one.disabled = all.disabled = false; }
+  var LIFECYCLE = ['comeback', 'followed_trips', 'mountain_open', 'people'];
+  function isOn(s, key) {
+    if (key.indexOf('mkt_') === 0) return !!s.marketing && s[key] !== false;
+    if (LIFECYCLE.indexOf(key) >= 0 && s.all === false) return false;
+    return s[key] !== false;
+  }
+  function drawList(s) {
+    prefs.replaceChildren();
+    if (s.launch_list) { prefs.hidden = true; return; }
+    GROUPS.forEach(function (g) {
+      prefs.appendChild(el('h2', '', g.title));
+      var box = el('div', 'list');
+      if (g.marketing) {
+        var r = el('div', 'row'); var l = el('div', 'label', 'News and tips from Trekly');
+        l.appendChild(el('small', '', s.marketing ? 'You said yes in the app' : 'Off unless you turn it on in the app'));
+        r.appendChild(l);
+        if (s.marketing) { var b = el('button', '', 'Turn off'); b.onclick = function () { stop('marketing'); }; r.appendChild(b); }
+        else r.appendChild(el('span', 'state', 'Off'));
+        box.appendChild(r);
+      }
+      g.rows.forEach(function (row) {
+        if (row[3] === 'org' && !s.organizer) return;
+        if (g.marketing && !s.marketing) return;
+        if (row[0] === 'requests' && !(row[0] in s)) return;   // a server before 20261676
+        var on = isOn(s, row[0]);
+        var r = el('div', 'row'); var l = el('div', 'label', row[1]); if (row[2]) l.appendChild(el('small', '', row[2]));
+        r.appendChild(l);
+        if (on) { var b = el('button', '', 'Turn off'); b.setAttribute('aria-label', 'Turn off ' + row[1]); b.onclick = function () { stop(row[0]); }; r.appendChild(b); }
+        else r.appendChild(el('span', 'state', 'Off'));
+        box.appendChild(r);
+      });
+      prefs.appendChild(box);
+    });
+    prefs.hidden = false;
+  }
   function draw(s) {
+    busy = false;
     var label = LABELS[type];
-    if (!s.all) { one.hidden = all.hidden = true; show('You’re unsubscribed', 'Trekly won’t send you any more reminder or discovery emails.'); return; }
-    one.hidden = !label || !s[type];
-    all.hidden = false;
     one.disabled = all.disabled = false;
+    if (s.launch_list) {
+      one.hidden = true; all.hidden = !s.all; prefs.hidden = true;
+      if (!s.all) show('You’re unsubscribed', 'Trekly won’t email this address again.'); else show('Stop emails from Trekly?', 'No sign-in needed.');
+      return;
+    }
+    one.hidden = !label || !isOn(s, type);
     if (label) one.textContent = 'Stop ' + label;
-    if (label && !s[type]) show('You’re unsubscribed', 'Trekly won’t send you ' + label + ' any more.');
-    else show('Stop these emails?', 'No sign-in needed.');
+    all.hidden = false;
+    if (label && !isOn(s, type)) show('You’re unsubscribed', 'Trekly won’t send you ' + label + ' any more. Everything else is below.');
+    else if (label) show('Stop these emails?', 'One tap, no sign-in needed. Or choose below.');
+    else show('Your email settings', 'Switch off anything you don’t want. No sign-in needed.');
+    drawList(s);
   }
   function stop(category) {
+    if (busy) return; busy = true;
     one.disabled = all.disabled = true;
     call({ action: 'unsubscribe', token: token, type: category }).then(function (s) {
       if (!s.ok) return invalid();
       if (category === 'all') type = '';
       draw(s);
+      if (category === 'all') show('Done', 'You’ll only get emails about your own bookings, trips and account.');
     }).catch(offline);
   }
   one.onclick = function () { stop(type); };
